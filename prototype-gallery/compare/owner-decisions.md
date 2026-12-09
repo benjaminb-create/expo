@@ -52,3 +52,6 @@ Bugs fixed without a question: message field hidden behind the bottom bar; AI di
 ## 9 Dec: painted cards
 - Owner: the prototype's plain dark cards are too ugly. Chosen direction: painted cards. The app already owns 210 painted cards (withinCardDeck, origin-card-N.webp, 360x562); Home's deck now shows them instead of plain text. No image-tool credits spent. Quote kept as screen-reader text. Preview only.
 - Ceiling edge on tall phones softened (no visible seam).
+
+## 9 Dec: card back, share, save
+- Owner: the painted cards have a back, can be shared (SMS etc.) and favourites can be saved. Home deck now has three round buttons on each card (right side): turn over (shows the card's action, plus the practice link where one exists), save (guests see "Sign in to save cards"), share (the app's existing share sheet: image + app link). Reuses withinCardBacks, withinCardCollection and ShareCard. Preview only; tests green.
