@@ -1,6 +1,6 @@
 # Slow tide
 
-*Sleep · about 1,400 words (around 12–14 minutes read slowly aloud) · draft v1 for owner approval*
+*Sleep · about 1,400 words (around 12–14 minutes read slowly aloud) · approved by owner 9 Dec 2026*
 
 ---
 

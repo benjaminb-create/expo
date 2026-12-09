@@ -1,6 +1,6 @@
 # Coming home to yourself
 
-*Read · E-book · Chapter 1 of 6 · about 1,600 words (around 8 minutes to read) · draft v1 for owner approval*
+*Read · E-book · Chapter 1 of 6 · about 1,600 words (around 8 minutes to read) · approved by owner 9 Dec 2026*
 
 ---
 
