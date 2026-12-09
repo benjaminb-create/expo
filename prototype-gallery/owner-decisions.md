@@ -389,3 +389,15 @@ Found in the app: Lesson 1 player already exists at /arrive (Stage1LessonPlayer,
   5. "Open library" goes to /audiobook until the library page is built in part g.
   6. The rest of the old Home (next step, daily rhythm, Orion companion, sky link) is not on the new Home, as in the prototype. The next step lives on Journey.
   7. On Home the 3 keys are the bar at the bottom of the screen, not keys placed in the room. They have the same function and look as in the prototype; exact placement is checked in Phase 5.
+
+## 9 Dec: Phase 3d Journey (flag withinControlRoom)
+- New files: components/ControlRoomJourney (+ .module.css) and helpers/controlRoomJourney.spec.tsx. In pages/arrive.tsx the lesson list switches to Journey only when the flag is on. The lesson player is unchanged.
+- 4/4 Journey tests and 10 existing Stage 1 and control room specs are green. The typecheck is clean.
+- Floot checkpoint: "Control room Journey". Rollback: the checkpoint "Control room Home: carousel" (49b08df7).
+- Decisions Claude made:
+  1. The ring and counts show done/36. Only lessons 1–6 of each week are counted; Reflection time and the stage closing are not.
+  2. A new member sees "Start · Stage 1 · Week 1", the lesson title, "Lesson 1 · about 35 min" (the app's figure) and Start. The button then says "Pick up where you left off" or "Continue".
+  3. The stage path and stage texts come from the prototype. Stage 2 shows "Finish Stage 1 to open Stage 2."; Stages 3–5 show "Being written."
+  4. Tapping Stage 1 shows all lessons. Open and finished lessons are links; locked ones show the app's own unlock rule ("Opens <date>" or "Opens after the one before it").
+  5. Left out of the prototype's Journey: the Wins card, because it shows "5 days this week", which is a streak (the no-streak rule). Also left out for now: Always open, In progress and Saved. Those come with part g, if you want them.
+  6. The pre-check (3 questions before the first lesson) still appears above Journey for a new member.
