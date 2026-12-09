@@ -1,6 +1,6 @@
 # The quiet hour
 
-*Listen · Audiobook · Chapter 4 of 8 · about 1,450 words (around 11 minutes read aloud) · draft v1 for owner approval*
+*Listen · Audiobook · Chapter 4 of 8 · about 1,450 words (around 11 minutes read aloud) · approved by owner 9 Dec 2026*
 
 ---
 
@@ -148,9 +148,13 @@ Then she wrote the date, and underneath, in her own hand:
 
 ---
 
+*If a loss is weighing on you, you don't have to carry it alone. Talk to someone you trust or your doctor, or write to Orion. In a crisis, call 112.*
+
+---
+
 **Notes for owner review (not shown to members)**
 - Skills shown, not taught: one small step at a time (one box per evening), a when-then plan on the fridge ("When the candle is lit, I open one box. Only one."), naming and rating a feeling ("Scared, about an eight") and a slow out-breath before opening the box marked DAD. This echoes the e-book's chapter 3, "Small steps that stick".
 - Nora misses an evening after a late shift in a storm. She notices the old critical voice, doesn't agree with it, and starts again the next day ("That wasn't failing. That was a Wednesday."). There are no streaks, day counts or catching up.
-- Grief: the box holds his scarf, mended reading glasses, letters (one of them her childhood postcard) and a garden notebook. Many entries end with "Quiet time", which links to the bench under the apple tree from chapter 3. Nora cries, and nothing is fixed: "He was still gone." No advice and no therapy language. Nothing is said about how he died. Because this chapter goes deeper into grief, a short support note after the chapter is proposed (needs your approval, as it is new member-facing text): *"If a loss is weighing on you, you don't have to carry it alone. Talk to someone you trust or your doctor, or write to Orion. In a crisis, call 112."*
+- Grief: the box holds his scarf, mended reading glasses, letters (one of them her childhood postcard) and a garden notebook. Many entries end with "Quiet time", which links to the bench under the apple tree from chapter 3. Nora cries, and nothing is fixed: "He was still gone." No advice and no therapy language. Nothing is said about how he died. Because this chapter goes deeper into grief, a short support note is shown after the chapter (approved 9 Dec 2026): *"If a loss is weighing on you, you don't have to carry it alone. Talk to someone you trust or your doctor, or write to Orion. In a crisis, call 112."*
 - Small sign of progress at the end: the flat feels like hers, and she writes her own first line in his notebook. Three boxes, including PHOTOS, stay taped for later chapters.
 - No new named characters. People who appear: Nora, Jens, her mother (in memory), the piano neighbour (heard only), and passengers at the office (unnamed). No brands or trademarks.
