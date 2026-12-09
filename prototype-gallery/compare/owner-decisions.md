@@ -107,3 +107,11 @@ Bugs fixed without a question: message field hidden behind the bottom bar; AI di
 ## Audit fix 4 — Home icons / Orion figure size (9 Dec)
 Owner choice: **keep the no-crop decision.** Room painting is never cropped, fitted to phone width, all four orbs visible.
 Consequence accepted: Orion figure ≈65 % and icons ≈⅔ of the prototype's size. No geometry change made. Audit findings 1–5 closed (fix 1 = redirect, deletion of old /my-journey still needs a separate explicit yes).
+
+## Menu bar on every page (9 Dec)
+Owner: "Jeg vil gerne have at menubaren er på alle siderne."
+- Control room on: bar (My Journey, Home Screen, Orion AI) is no longer hidden during a lesson/practice or when signed out (WithinShell `barHidden`). Home keeps its keys in the room's table edge (they are the bar). Flag off: unchanged.
+- Spec: helpers/controlRoomTabBarEverywhere.spec.tsx (red first, then green). Checkpoint 7777be14.
+- Open: Explore (/programmes) is still the old universe look; in my emulated phone its layout viewport was 1883 px tall, so the fixed bar sat below the visible area. Pre-existing, device check for Orion.
+## Old /my-journey deletion (9 Dec)
+Owner: "Slet" (delete without moving saved items). NOT executed yet: the file is also the flag-off (live) app and 11 specs import it. Delete at cutover, when the control room flag becomes permanent; until then every link already lands on /arrive.
