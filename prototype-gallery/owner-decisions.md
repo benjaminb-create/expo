@@ -366,3 +366,10 @@ Found in the app: Lesson 1 player already exists at /arrive (Stage1LessonPlayer,
 9. Progress stays on the device as today (no database change, so nothing gated).
 10. Call: the dock is drawn inside the call dialog; Orion 2.1x larger via the overlay CSS; OrionAvatar untouched.
 11. About 30 specs pin today's dock and Home: they are updated test-first, behind the flag, both flag states tested.
+
+## 9 Dec: Phase 1 halted at WithinShell
+- Built and green, flag OFF: withinControlRoomFlag, controlRoomArt, ControlRoomBackdrop, plus Lesson 1 test audio. Floot checkpoint 3946b277 "Control room parts (flag off)".
+- The spec withinControlRoomShell.spec.tsx is still red, as intended.
+- The new dock and background must go into components/WithinShell.tsx. Claude Code's safety filter refused three of seven edits to that protected file.
+- Claude rolled back its own partial edits. WithinShell is unchanged, and the 7 dock and backdrop specs are green.
+- Needs from the owner: an explicit "yes, edit WithinShell.tsx for the control room" in chat, or a change to the session permissions.
