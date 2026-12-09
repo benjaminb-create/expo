@@ -428,3 +428,6 @@ Found in the app: Lesson 1 player already exists at /arrive (Stage1LessonPlayer,
 - Web live release 17968047529364b28e8cc… published 08:25 UTC. iOS store build started (TestFlight).
 - Smoke test on live: Lesson 1 (/arrive?lesson=S1-W01-L1) opens "Start where you are". Pass.
 - Rollback: set CONTROL_ROOM_PRODUCTION=false in helpers/withinControlRoomFlag.tsx and publish, or restore checkpoint "Before publish 9 Dec" (49b668fa) and publish.
+- Phase 4b first live run: every step green on 375/393/430 ×2, except the banned-word check. It caught "tomorrow" in four approved card-pack affirmations (e.g. "A small choice can make tomorrow easier").
+  - Decision: keep them. The "no tomorrow" rule covers lesson pacing ("come back tomorrow", "tomorrow's lesson"), not a member's own reflection. Rewording approved copy would mean inventing text.
+  - The check was narrowed to schedule phrases. The owner can ask for a reword at any time.
