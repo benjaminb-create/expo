@@ -29,3 +29,8 @@ Bugs fixed without a question: message field hidden behind the bottom bar; AI di
 ### Chat — ⋯ menu follow-up (owner, 9 Dec 2026)
 - Add an "Orion AI" group in Profile now with: Conversations, Memory & privacy, Report a problem. "Conversations" opens the chat with the history panel open; rename/delete stays on each conversation row there. Then remove ⋯ in the same Chat round.
 - "New conversation" becomes the first row of the Conversations list. The existing "Start new" button still shows in chat when a conversation ends.
+
+## 9 Dec — Profile (preview only)
+- Light setting (Automatic / Always day / Always evening) drives the sky and Home.
+- ORIGIN apps list, owner's final order: BREATH, PERFORMANCE, WITHIN, CONNECT, each with his own logo. WITHIN reads "You are here", the others "Coming soon".
+- CONNECT is back on the Profile list only; this supersedes #71 for that list.
