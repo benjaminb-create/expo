@@ -433,3 +433,11 @@ Found in the app: Lesson 1 player already exists at /arrive (Stage1LessonPlayer,
   - The check was narrowed to schedule phrases. The owner can ask for a reword at any time.
 - Phase 4b re-run on live: ALL GREEN, 48/48 steps (3 sizes × 2 runs).
 - iOS store build is live in App Store Connect/TestFlight at 08:41:59 UTC (09:42 Danish time). It is native build 8 of 300 this month. Floot reports no Apple build number, so it is the newest build in TestFlight dated 9 Dec.
+
+## 9 Dec: Owner answer: lesson pace
+
+- Owner: "Efter den forrige eventuelt med lidt lys og konfetti."
+- Built (red/green): a Stage 1 lesson opens as soon as the previous one is done. There is no calendar wait and no "opens on" date (helpers/stage1Progress.tsx).
+- The done moment gets a warm light bloom and 18 pieces of confetti in the palette (CSS only, aria-hidden). Under reduced motion only a still glow is shown.
+- Specs: stage1Progress, stage1LessonPlayer and useStage1 were updated. 126 related specs are green and the typecheck is clean.
+- Floot checkpoint: "Lessons open right after the previous one + light and confetti on finish". Not published yet.
