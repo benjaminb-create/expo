@@ -352,3 +352,17 @@ WINS_LIVE_IN_PRODUCTION stays false until the owner says otherwise.
 - Lesson 1 in the prototype: the approved lesson1v3 comic (4 steps, 16 pages) embedded as Liquid Glass over the control room. Journey starts fresh: 0 of 36, "Lesson 1 · about 30 min".
 - Lesson 1 test audio: the untouched ElevenLabs voice plus pauses only, no underlay, built from clips we already had (no new credits). Welcome 32 s, story 10 min with captions that follow the voice, exercise b "Three pages" 5 min. To be swapped when the new voice clone is recorded.
 - Published as prototype version 1796781277-5f00 (rollback: 1796780391-e193).
+
+## 9 Dec: Phase 0 mapping + Phase 1 architecture (Claude decided; owner can change any line)
+Found in the app: Lesson 1 player already exists at /arrive (Stage1LessonPlayer, 4 screens, the same 16-page comic with 4 exercises). Missing: Lesson 1 audio, the control-room look, the new dock and the Home carousel. TestFlight is built from Floot (last iOS build live 8 Dec, 293 builds left this month).
+1. Prototype (9 Dec) wins over the 8 Dec plan where they differ. No streaks are built (the 8 Dec plan had a Wins streak; owner rule "no streaks" wins).
+2. Protected files: use the owner's 8 Dec yes for WithinShell*, Universe*, WithinHomeSky*. Observatoriet, OrionAvatar, WithinEntryBoundary and the billing file stay untouched.
+3. New sub-flag `withinControlRoom` (only when the universe is on). Off = the app exactly as today. Rollback = flag off.
+4. Dock: Home, Journey (/arrive), Orion. Visible on every page, also in Orion chat and inside the call. Account opens from an avatar top right; Sky from the window in the room; programmes from the Library card.
+5. Journey count: "0 of 36" counts the 36 lessons; the 6 Reflection times are shown but not counted.
+6. Lesson length: show the app's own calculated length (today "about 35 min"), not the prototype's 30, so the number is honest.
+7. Lessons keep opening one per day as today (existing approved pacing). Locked lessons keep today's approved wording. OPEN FOR OWNER: should lessons open one per day, or right after the one before?
+8. Lesson 1 test audio (welcome, story with captions, exercise b) goes into the existing player for S1-W01-D1 only.
+9. Progress stays on the device as today (no database change, so nothing gated).
+10. Call: the dock is drawn inside the call dialog; Orion 2.1x larger via the overlay CSS; OrionAvatar untouched.
+11. About 30 specs pin today's dock and Home: they are updated test-first, behind the flag, both flag states tested.
