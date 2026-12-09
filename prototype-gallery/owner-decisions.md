@@ -346,3 +346,9 @@ WINS_LIVE_IN_PRODUCTION stays false until the owner says otherwise.
 - The control room is the background on every page: the sky keeps drifting and the stars twinkle everywhere, active orbs keep their light on every page, and the inside of an orb keeps moving even after it is used (just without light).
 - 130/130 tests pass. Artifact version 1796780072-628f.
 - OWNER 9 Dec: orb light in chat may stay dimmed. The room is seen from exactly the same angle and height on every page as on home (no shifted or zoomed views, also in the call). 157/157 tests pass.
+
+## 9 Dec: decisions made by Claude (owner can change any of these)
+- Call: Orion grows to 2.1× while the control room stays still; the icon bar shows during the call too. Rollback: remove `#v-call.on .callw .cor` scale and the `hide` toggle in go().
+- Lesson 1 in the prototype: the approved lesson1v3 comic (4 steps, 16 pages) embedded as Liquid Glass over the control room. Journey starts fresh: 0 of 36, "Lesson 1 · about 30 min".
+- Lesson 1 test audio: the untouched ElevenLabs voice plus pauses only, no underlay, built from clips we already had (no new credits). Welcome 32 s, story 10 min with captions that follow the voice, exercise b "Three pages" 5 min. To be swapped when the new voice clone is recorded.
+- Published as prototype version 1796781277-5f00 (rollback: 1796780391-e193).
