@@ -373,3 +373,6 @@ Found in the app: Lesson 1 player already exists at /arrive (Stage1LessonPlayer,
 - The new dock and background must go into components/WithinShell.tsx. Claude Code's safety filter refused three of seven edits to that protected file.
 - Claude rolled back its own partial edits. WithinShell is unchanged, and the 7 dock and backdrop specs are green.
 - Needs from the owner: an explicit "yes, edit WithinShell.tsx for the control room" in chat, or a change to the session permissions.
+- 9 Dec, after the owner's yes in chat: the WithinShell edits are in. 10/10 specs are green and the typecheck is clean. Floot checkpoint 1c833c86 "Control room backdrop + 3-place dock". The flag is still OFF in production.
+- Rollback for this step: restore Floot checkpoint 3946b277.
+- Checking the visual (does the dock cover the chat field?) needs a signed-in preview. It is moved to Phase 5 (screenshots on 3 iPhone sizes).
