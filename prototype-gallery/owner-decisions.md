@@ -376,3 +376,16 @@ Found in the app: Lesson 1 player already exists at /arrive (Stage1LessonPlayer,
 - 9 Dec, after the owner's yes in chat: the WithinShell edits are in. 10/10 specs are green and the typecheck is clean. Floot checkpoint 1c833c86 "Control room backdrop + 3-place dock". The flag is still OFF in production.
 - Rollback for this step: restore Floot checkpoint 3946b277.
 - Checking the visual (does the dock cover the chat field?) needs a signed-in preview. It is moved to Phase 5 (screenshots on 3 iPhone sizes).
+
+## 9 Dec: Phase 3c Home carousel (flag withinControlRoom)
+- New files: components/ControlRoomHome (+ .module.css) and helpers/controlRoomHome.spec.tsx. pages/_index.tsx switches to the new Home only when the flag is on.
+- 7/7 tests are green, 7 existing Home and thought specs still pass, and the typecheck is clean.
+- Floot checkpoint: "Control room Home: carousel". Rollback: the checkpoint before it (1c833c86).
+- Decisions Claude made (change any of them if you disagree):
+  1. The copy is the prototype's English copy: "Thought for today", "Reflect", "Listen & read · Sleep", "Open library", "Swipe up for the next card". The prototype is approved, so this counts as approved text. Danish, Spanish and German come later.
+  2. The greeting has no name ("Good morning/afternoon/evening"). The prototype's "Sam" was sample text.
+  3. "Reflect" opens today's whole thought, with audio, reflect and act, in a glass sheet. The existing thought feature is reused unchanged.
+  4. The deck holds all 210 approved reflection cards as text, one per swipe up or down. Sharing and saving stay on /reflection-cards.
+  5. "Open library" goes to /audiobook until the library page is built in part g.
+  6. The rest of the old Home (next step, daily rhythm, Orion companion, sky link) is not on the new Home, as in the prototype. The next step lives on Journey.
+  7. On Home the 3 keys are the bar at the bottom of the screen, not keys placed in the room. They have the same function and look as in the prototype; exact placement is checked in Phase 5.
