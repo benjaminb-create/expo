@@ -25,3 +25,7 @@ Owner answers:
 3. **Empty chat:** keep the big Orion in the middle with "What's on your mind?" (owner chose the app's way, not the prototype's dim Orion).
 4. **Consent screen:** same wording (legally approved), set in a clear glass card, left-aligned, buttons at the bottom.
 Bugs fixed without a question: message field hidden behind the bottom bar; AI disclaimer line hidden behind the bar.
+
+### Chat — ⋯ menu follow-up (owner, 9 Dec 2026)
+- Add an "Orion AI" group in Profile now with: Conversations, Memory & privacy, Report a problem. "Conversations" opens the chat with the history panel open; rename/delete stays on each conversation row there. Then remove ⋯ in the same Chat round.
+- "New conversation" becomes the first row of the Conversations list. The existing "Start new" button still shows in chat when a conversation ends.
