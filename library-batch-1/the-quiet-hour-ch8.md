@@ -1,6 +1,6 @@
 # The quiet hour
 
-*Listen · Audiobook · Chapter 8 of 8 · about 1,400 words (around 11 minutes read aloud) · draft v1 for owner approval*
+*Listen · Audiobook · Chapter 8 of 8 · about 1,400 words (around 11 minutes read aloud) · approved by owner 9 Dec 2026*
 
 ---
 
@@ -131,6 +131,8 @@ Then she went and found her father's notebook, and wrote the date, and underneat
 *The end.*
 
 ---
+
+*If a loss is weighing on you, you don't have to carry it alone. Talk to someone you trust or your doctor, or write to Orion. In a crisis, call 112.*
 
 **Notes for owner review (not shown to members)**
 - Set in mid-January, some weeks after chapter 7, on the morning of the first frost (chapter 1 had the air "just before the first frost").
