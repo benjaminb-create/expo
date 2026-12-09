@@ -441,3 +441,19 @@ Found in the app: Lesson 1 player already exists at /arrive (Stage1LessonPlayer,
 - The done moment gets a warm light bloom and 18 pieces of confetti in the palette (CSS only, aria-hidden). Under reduced motion only a still glow is shown.
 - Specs: stage1Progress, stage1LessonPlayer and useStage1 were updated. 126 related specs are green and the typecheck is clean.
 - Floot checkpoint: "Lessons open right after the previous one + light and confetti on finish". Not published yet.
+
+## 9 Dec: Owner answer: investigation follow-up (option A)
+
+- Owner chose A: the live app stays as it is. All fixes are built in preview. A new publish happens only after the owner approves side-by-side images (prototype vs app).
+- Order of work:
+  1. Prototype-as-truth screenshot comparison
+  2. Home
+  3. Lesson
+  4. Journey
+  5. Chat
+  6. Profile
+  7. Library
+  8. Thought/Cards
+  9. P0/P1 fixes
+  10. New Phase 4b
+- From now on every design doubt goes to the owner as a question with options and a recommendation.
