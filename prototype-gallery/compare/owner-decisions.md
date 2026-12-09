@@ -14,4 +14,5 @@ Owner answers (all four recommendations):
 4. **Top:** hide the logo bar on My Journey and show the first-letter circle to the profile, as on Home.
 5. **"Always open"** = the Compass practices: Box breathing 3 min, 5-4-3-2-1 senses 3 min, Sleep wind-down 10 min, plus Evening check-in.
 Built in preview only (Floot checkpoint "Journey in prototype look (preview only)"). Comparison: `cmp-05-my-journey.png`, lower part `app-05-my-journey-lower.png`.
+6. **Tile pictures (9 Dec):** owner asked for pictures now. Higgsfield (1 credit) and Floot AI credits were both empty, so the owner chose Claude-drawn flat style B SVGs. Sources in `journey-art/`. Can be swapped for painted images later.
 Built in preview only. Publish waits for the owner's yes.
