@@ -35,3 +35,4 @@ Bugs fixed without a question: message field hidden behind the bottom bar; AI di
 - ORIGIN apps list, owner's final order: BREATH, PERFORMANCE, WITHIN, CONNECT, each with his own logo. WITHIN reads "You are here", the others "Coming soon".
 - CONNECT is back on the Profile list only; this supersedes #71 for that list.
 - Owner 9 Dec: the old account cards (Account & preferences, notifications, sign-up details, privacy/export/deletion) moved from Profile into Settings (control room only). Profile keeps header, Light, rows, ORIGIN apps, Orion AI group and Sign out.
+- Owner 9 Dec: "Universe: on" badge removed in the control room. Bottom bar is three equal places, labels My Journey / Home Screen / Orion AI in that order, one line. Sign out is a readable pill above the bar.
