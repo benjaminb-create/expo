@@ -461,3 +461,6 @@ Found in the app: Lesson 1 player already exists at /arrive (Stage1LessonPlayer,
 ## 9 Dec: Step 2 Home done in preview (not published)
 - Home rebuilt 1:1 from the prototype; the bar is hidden on Home, and the keys sit in the table edge. Floot checkpoint "Home rebuilt 1:1 from prototype (preview only)".
 - Side-by-side: prototype-gallery/compare/cmp-01-home.png (diff 0.056). Awaiting the owner's approval of the image. Live is unchanged.
+
+## 9 Dec: Owner approved Home (A)
+- Home approved as shown in compare/cmp-01-home.png. It waits for the combined publish after all screens are approved. Next: Lesson (step 3).
