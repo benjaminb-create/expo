@@ -44,3 +44,7 @@ Bugs fixed without a question: message field hidden behind the bottom bar; AI di
 ## 9 Dec: room fit + web access
 - Room painting is never cropped: full 768x1344 fitted to phone width (all four orbs visible at 360-430 px), anchored to the floor, ceiling continued above on taller phones. Same geometry in ControlRoomBackdrop and ControlRoomHome. Preview only, not published.
 - Owner wants the app available only as an app, not on the website. Chosen: unpublish web. NOT executed: the iOS app is served by the same published deployment (originwithin.floot.app, within.originwithin.me), so unpublishing may break the app. Needs explicit yes after dependency check; rollback = republish release 17968047529364b28e8cc-67a8-4414-8e2e-86c3193ab66d.
+
+## 9 Dec: Thought/Cards
+- Thought for today stays a glass card over the room (owner: "Behold glaskortet"). Cards stay as the swipe-up deck on Home (owner: "Behold bunken på Home"). No separate Thought or Cards page.
+- Web "app only" (unpublish/blocker page) postponed by owner to a later time. Nothing changed on the live site.
