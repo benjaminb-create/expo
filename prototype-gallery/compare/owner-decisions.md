@@ -115,3 +115,6 @@ Owner: "Jeg vil gerne have at menubaren er på alle siderne."
 - Open: Explore (/programmes) is still the old universe look; in my emulated phone its layout viewport was 1883 px tall, so the fixed bar sat below the visible area. Pre-existing, device check for Orion.
 ## Old /my-journey deletion (9 Dec)
 Owner: "Slet" (delete without moving saved items). NOT executed yet: the file is also the flag-off (live) app and 11 specs import it. Delete at cutover, when the control room flag becomes permanent; until then every link already lands on /arrive.
+
+## Old /my-journey: deletion at cutover APPROVED (9 Dec)
+Owner: "Ja, gør det i overgangen." Delete pages/my-journey.tsx (+ my-journey.module.css, the 11 importing specs, links to /my-journey) in the same change that makes the control room permanent. Saved reflections/letters/week review disappear from the UI with it (owner accepted). Not before cutover; no publish without a separate explicit yes.
