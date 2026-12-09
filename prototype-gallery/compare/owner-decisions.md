@@ -48,3 +48,7 @@ Bugs fixed without a question: message field hidden behind the bottom bar; AI di
 ## 9 Dec: Thought/Cards
 - Thought for today stays a glass card over the room (owner: "Behold glaskortet"). Cards stay as the swipe-up deck on Home (owner: "Behold bunken på Home"). No separate Thought or Cards page.
 - Web "app only" (unpublish/blocker page) postponed by owner to a later time. Nothing changed on the live site.
+
+## 9 Dec: painted cards
+- Owner: the prototype's plain dark cards are too ugly. Chosen direction: painted cards. The app already owns 210 painted cards (withinCardDeck, origin-card-N.webp, 360x562); Home's deck now shows them instead of plain text. No image-tool credits spent. Quote kept as screen-reader text. Preview only.
+- Ceiling edge on tall phones softened (no visible seam).
