@@ -17,3 +17,11 @@ Built in preview only (Floot checkpoint "Journey in prototype look (preview only
 6. **Tile pictures (9 Dec):** owner asked for pictures now. Higgsfield (1 credit) and Floot AI credits were both empty, so the owner chose Claude-drawn flat style B SVGs. Sources in `journey-art/`. Can be swapped for painted images later.
 **9 Dec: owner APPROVED My Journey (with the drawn tile pictures). Next: Chat.**
 Built in preview only. Publish waits for the owner's yes.
+
+## Chat (#80 step 5) — 9 Dec 2026
+Owner answers:
+1. **Call:** as the prototype. A small gold "Call" in the top pill; one tap starts the call. The big "Call Orion" button and "Hold to call" are removed.
+2. **⋯ menu:** removed. History and settings live in Profile only (anything that exists only in the menu must be moved to Profile first, nothing lost).
+3. **Empty chat:** keep the big Orion in the middle with "What's on your mind?" (owner chose the app's way, not the prototype's dim Orion).
+4. **Consent screen:** same wording (legally approved), set in a clear glass card, left-aligned, buttons at the bottom.
+Bugs fixed without a question: message field hidden behind the bottom bar; AI disclaimer line hidden behind the bar.
