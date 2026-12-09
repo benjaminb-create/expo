@@ -4,4 +4,4 @@
 - Side-by-side: `cmp-02-lesson.png` (Arrive 0.108, Listen 0.205, The story 0.196 diff).
 - Kept on purpose: the AI-voice label ("AI voice · Orion") stays visible — AI disclosure is required.
 - Breathing ring: see below (owner B).
-- Owner approved, then changed to B (9 Dec): lesson approved + breathing ring. Owner approved the prototype wording; ring built for Lesson 1 (Floot checkpoint "Lesson 1 breathing ring (preview only)"), Arrive diff 0.104. Waits for the combined publish. Next: Journey.
+- Owner approved, then changed to B (9 Dec): lesson approved + breathing ring. Owner approved the prototype wording; ring built for Lesson 1 (Floot checkpoint "Lesson 1 breathing ring (preview only)"), Arrive diff 0.104. Waits for the combined publish. Owner approved the ring (9 Dec): "det er godkendt". Next: Journey.
