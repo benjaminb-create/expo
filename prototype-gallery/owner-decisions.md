@@ -345,3 +345,4 @@ WINS_LIVE_IN_PRODUCTION stays false until the owner says otherwise.
 - Items keep different heights on purpose: Thought and Library stay at their size, the card deck is tall. Inside the deck you swipe up/down to the next card.
 - The control room is the background on every page: the sky keeps drifting and the stars twinkle everywhere, active orbs keep their light on every page, and the inside of an orb keeps moving even after it is used (just without light).
 - 130/130 tests pass. Artifact version 1796780072-628f.
+- OWNER 9 Dec: orb light in chat may stay dimmed. The room is seen from exactly the same angle and height on every page as on home (no shifted or zoomed views, also in the call). 157/157 tests pass.
