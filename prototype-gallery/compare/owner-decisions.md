@@ -57,3 +57,8 @@ Bugs fixed without a question: message field hidden behind the bottom bar; AI di
 - Owner: the painted cards have a back, can be shared (SMS etc.) and favourites can be saved. Home deck now has three round buttons on each card (right side): turn over (shows the card's action, plus the practice link where one exists), save (guests see "Sign in to save cards"), share (the app's existing share sheet: image + app link). Reuses withinCardBacks, withinCardCollection and ShareCard. Preview only; tests green.
 - Owner 9 Dec: card turned over becomes clear glass (painting hidden, room shows through), buttons move to a row at the bottom; the painted front gets a glass rim. Preview only.
 - Owner chose "make the call 1:1 with the prototype first" (text buttons Mute / End / Chat, Listening pill). Next task.
+
+## 9 Dec: call 1:1 with the prototype (preview only)
+- Control-room call now: title "Orion AI", gold "Listening" pill under it, glass card with Orion's latest line, round text buttons Mute / End / Chat (Chat = write instead). AI-voice label stays. Captions toggle removed in this look only; the non-control-room call is unchanged.
+- Specs green: controlRoomCall, orionCallUniverse, orionCallServiceEnd, orionLoops, controlRoomChat. Typecheck clean.
+- NOT verified on a real call (needs mic/WebRTC): the owner or Orion must check on a device that no nav bar shows during the call.
