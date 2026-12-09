@@ -1,6 +1,6 @@
 # The quiet hour
 
-*Listen · Audiobook · Chapter 2 of 8 · about 1,450 words (around 11 minutes read aloud) · draft v1 for owner approval*
+*Listen · Audiobook · Chapter 2 of 8 · about 1,450 words (around 11 minutes read aloud) · approved by owner 9 Dec 2026*
 
 ---
 
