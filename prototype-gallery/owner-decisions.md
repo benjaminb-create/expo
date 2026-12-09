@@ -414,3 +414,10 @@ Found in the app: Lesson 1 player already exists at /arrive (Stage1LessonPlayer,
   4. On Journey the week count does not wrap, and the page heading shows no focus box.
   5. Lesson 1 shows "Week 1 is coming soon" on the preview only. The live app opens Lesson 1 with the same fixture, and the Stage 1 logic spec gives "open". Check: the same Playwright test against the live app right after publishing. If Lesson 1 is not open there, roll back at once.
 - Floot checkpoint: "Control room: call in the room, Home header, Journey layout". Rollback: the checkpoint "Control room Journey" (ea6a83bc).
+
+## 9 Dec: Phase 6 publish (owner's yes on 9 Dec: publish + new TestFlight build)
+- QA before publish: all 740 spec files green. One spec (packageABatch1 A3) was out of date: it tested "no recording" on Lesson 1, which now has the approved test audio. It moved to Lesson 2, which has no recording; the rule is unchanged. The typecheck is clean. The string scan found no "Day N", "tomorrow" or "today's lesson"; "streak" appears only as "no streak".
+- Rollback logged BEFORE publish:
+  - Floot checkpoint "Before publish 9 Dec: control room off in production, 740/740 specs green" (= the app as now, with the control room off in prod).
+  - Fastest rollback: set CONTROL_ROOM_PRODUCTION=false in helpers/withinControlRoomFlag.tsx and publish again. The previous live release is 179674824242751b5356a (8 Dec).
+- Smoke test right after publish: Lesson 1 opens on the live app (Playwright with prod calls answered locally), and Home shows the control room. If either fails: roll back at once.
