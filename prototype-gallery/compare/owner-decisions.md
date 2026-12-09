@@ -62,3 +62,8 @@ Bugs fixed without a question: message field hidden behind the bottom bar; AI di
 - Control-room call now: title "Orion AI", gold "Listening" pill under it, glass card with Orion's latest line, round text buttons Mute / End / Chat (Chat = write instead). AI-voice label stays. Captions toggle removed in this look only; the non-control-room call is unchanged.
 - Specs green: controlRoomCall, orionCallUniverse, orionCallServiceEnd, orionLoops, controlRoomChat. Typecheck clean.
 - NOT verified on a real call (needs mic/WebRTC): the owner or Orion must check on a device that no nav bar shows during the call.
+
+## 9 Dec: audiobook and e-book pages (preview only)
+- Owner chose "prototype frame + our player". Control-room look: round glass back button, gold eyebrow, swipeable chapter pills (the app's real 20 chapters), player in a glass card. E-book page: same head with the title. Nothing invented; prototype chapter text is not used.
+- Specs green: controlRoomReaderHead (new), originAudiobook, originAudiobookProgress. Typecheck clean.
+- NOT verified: e-book reader body (mock has no book access, shows Sign in), and a real audio play. Reader card (WithinBookReader) not restyled yet.
