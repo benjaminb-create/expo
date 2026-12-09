@@ -36,3 +36,7 @@ Bugs fixed without a question: message field hidden behind the bottom bar; AI di
 - CONNECT is back on the Profile list only; this supersedes #71 for that list.
 - Owner 9 Dec: the old account cards (Account & preferences, notifications, sign-up details, privacy/export/deletion) moved from Profile into Settings (control room only). Profile keeps header, Light, rows, ORIGIN apps, Orion AI group and Sign out.
 - Owner 9 Dec: "Universe: on" badge removed in the control room. Bottom bar is three equal places, labels My Journey / Home Screen / Orion AI in that order, one line. Sign out is a readable pill above the bar.
+
+## 9 Dec — Library (preview only)
+- Owner: Library is not a separate page. It is the third card in Home's swipe row, next to Thought for today. Once it is in focus you swipe up through the content.
+- Content is only the app's real material: audiobook Return to Yourself, e-book Return to Yourself, then every ORIGIN Sleep Series 01 recording (22 cards). Nothing invented; the prototype's "The quiet hour" and "Coming home to yourself" are placeholders and are not used.
