@@ -77,3 +77,8 @@ Bugs fixed without a question: message field hidden behind the bottom bar; AI di
 - ALL STEPS GREEN, NO PAGE ERRORS: Home, card flip/back, Library, Journey, Lesson 1, Orion chat (dock), Profile, audiobook page (head + pills), e-book page (head), banned-word scan on 6 routes (Day N, streak, tomorrow, today's lesson, [[MISSING), dock has 3 keys. Script: compare/walk-preview-9dec.js.
 - NOT covered (needs a device or real account): lesson played to the end, real audio, real call/mic, nav bar during call, e-book with real book access, progress surviving an app restart, crisis route in chat/call, side-by-side images for every screen.
 - So 4b is NOT approved as the plan defines it. It is a green smoke test, not the full pass.
+
+## 9 Dec: audit fix 1, old /my-journey (owner: "Slet det")
+- Owner was warned that the old page holds saved reflections, letters to self, check-in, history and Orion's week review, and that /arrive does not show them. Answer: "Slet det".
+- Done as the reversible reading: with the control room on, /my-journey redirects to /arrive (all old links land in the new look). No file deleted and no stored data touched. The old page still renders with the control room off. Full file deletion is NOT done (many specs and the non-room app use it); needs a separate explicit yes.
+- Rollback: Floot checkpoint 4731ae28 "[preview] E-book reader: chapter pills and glass card" (state before this change).
