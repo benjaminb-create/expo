@@ -431,3 +431,5 @@ Found in the app: Lesson 1 player already exists at /arrive (Stage1LessonPlayer,
 - Phase 4b first live run: every step green on 375/393/430 ×2, except the banned-word check. It caught "tomorrow" in four approved card-pack affirmations (e.g. "A small choice can make tomorrow easier").
   - Decision: keep them. The "no tomorrow" rule covers lesson pacing ("come back tomorrow", "tomorrow's lesson"), not a member's own reflection. Rewording approved copy would mean inventing text.
   - The check was narrowed to schedule phrases. The owner can ask for a reword at any time.
+- Phase 4b re-run on live: ALL GREEN, 48/48 steps (3 sizes × 2 runs).
+- iOS store build is live in App Store Connect/TestFlight at 08:41:59 UTC (09:42 Danish time). It is native build 8 of 300 this month. Floot reports no Apple build number, so it is the newest build in TestFlight dated 9 Dec.
