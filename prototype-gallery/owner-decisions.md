@@ -401,3 +401,16 @@ Found in the app: Lesson 1 player already exists at /arrive (Stage1LessonPlayer,
   4. Tapping Stage 1 shows all lessons. Open and finished lessons are links; locked ones show the app's own unlock rule ("Opens <date>" or "Opens after the one before it").
   5. Left out of the prototype's Journey: the Wins card, because it shows "5 days this week", which is a streak (the no-streak rule). Also left out for now: Always open, In progress and Saved. Those come with part g, if you want them.
   6. The pre-check (3 questions before the first lesson) still appears above Journey for a new member.
+
+## 9 Dec: Parts e–g, Phase 5 QA (flag withinControlRoom)
+- Part f (call): new spec helpers/controlRoomCall.spec.tsx (red, then green). In the control room the call shows the painted room behind it (dimmed), and Orion stands about 2.1x larger (min(92vw, 30rem); smaller with captions on and on short screens). Flag off: the nebula call is unchanged. orionCallUniverse stays green.
+- Part e (lesson player): no new code. The lesson player already runs over the room, because /arrive is not a "session" route, so the room and dock show behind the glass card.
+- Part g (profile, cards, library): no new pages. Profile = /account; cards = the deck slide on Home; library = /audiobook. The "Always open / In progress / Saved" sections stay out (see decision 5 above).
+- Visual check method: a Playwright run against the preview with a member fixture. EVERY request to the prod Supabase host is intercepted locally and answered with test data, so nothing reaches prod and no test account was made (prod auth is gated). /orion and /audiobook check membership on the server and send the fixture to sign-in. Those two are covered by specs and the owner's phone test.
+- Decisions Claude made:
+  1. The call keeps the prototype: no dock during the call (the earlier "dock on chat and call" note is replaced for the call).
+  2. On Home the brand header is hidden in the control room; the greeting and profile button take its place (prototype). Other pages keep the header.
+  3. The Home cards have a minimum height of 13.5rem, so the thought text never slides under the Reflect button on a 375×667 phone.
+  4. On Journey the week count does not wrap, and the page heading shows no focus box.
+  5. Lesson 1 shows "Week 1 is coming soon" on the preview only. The live app opens Lesson 1 with the same fixture, and the Stage 1 logic spec gives "open". Check: the same Playwright test against the live app right after publishing. If Lesson 1 is not open there, roll back at once.
+- Floot checkpoint: "Control room: call in the room, Home header, Journey layout". Rollback: the checkpoint "Control room Journey" (ea6a83bc).
