@@ -67,3 +67,8 @@ Bugs fixed without a question: message field hidden behind the bottom bar; AI di
 - Owner chose "prototype frame + our player". Control-room look: round glass back button, gold eyebrow, swipeable chapter pills (the app's real 20 chapters), player in a glass card. E-book page: same head with the title. Nothing invented; prototype chapter text is not used.
 - Specs green: controlRoomReaderHead (new), originAudiobook, originAudiobookProgress. Typecheck clean.
 - NOT verified: e-book reader body (mock has no book access, shows Sign in), and a real audio play. Reader card (WithinBookReader) not restyled yet.
+
+## 9 Dec: e-book reader card (preview only)
+- Control room look: chapter pills replace the dropdown, the dark reading theme is a glass card with cream text; the paper theme and A-/A+/theme/bookmark tools stay. Flag off: unchanged (spec proves both).
+- Specs green: controlRoomBookReader (new), controlRoomReaderHead, withinEpubReader. Typecheck clean.
+- NOT seen on screen: the mock account has no book access. Needs a check with a real member account. Open nit: audiobook head has an empty row beside the back button.
