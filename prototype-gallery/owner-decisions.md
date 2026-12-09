@@ -339,3 +339,9 @@ WINS_LIVE_IN_PRODUCTION stays false until the owner says otherwise.
 - My Journey: sage path + star in crescent (key3-journey). Home Screen: silver house in crescent (key3-home).
 - Orion AI: gold crescent with wave ribbons (right), star inside, exactly two speech bubbles; back bubble has three dots, front bubble is empty (key3-orion-two-v2). No glow.
 - Installed in prototype, 58/58 tests pass. Artifact republished as version 1796779146-7622.
+
+## OWNER 9 Dec 2026: home carousel + living control room
+- Carousel zone runs from about 8.6% to 51% of the screen: one item in the middle, a peek of the next on each side.
+- Items keep different heights on purpose: Thought and Library stay at their size, the card deck is tall. Inside the deck you swipe up/down to the next card.
+- The control room is the background on every page: the sky keeps drifting and the stars twinkle everywhere, active orbs keep their light on every page, and the inside of an orb keeps moving even after it is used (just without light).
+- 130/130 tests pass. Artifact version 1796780072-628f.
