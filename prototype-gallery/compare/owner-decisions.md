@@ -82,3 +82,10 @@ Bugs fixed without a question: message field hidden behind the bottom bar; AI di
 - Owner was warned that the old page holds saved reflections, letters to self, check-in, history and Orion's week review, and that /arrive does not show them. Answer: "Slet det".
 - Done as the reversible reading: with the control room on, /my-journey redirects to /arrive (all old links land in the new look). No file deleted and no stored data touched. The old page still renders with the control room off. Full file deletion is NOT done (many specs and the non-room app use it); needs a separate explicit yes.
 - Rollback: Floot checkpoint 4731ae28 "[preview] E-book reader: chapter pills and glass card" (state before this change).
+
+## 9 Dec: audit fix 2, Orion consent screen (preview only)
+- Problem: first-time consent text ran up under the header (card centred itself out of view), body type was large, list bullets missing.
+- Fix (control room only): the card is a named region (role=region, aria-label = consent title, tabindex 0 so the keyboard can scroll it), starts directly under the header, scrolls inside itself (max-height fits above the composer at 375x667, 390x844, 430x932), compact type, bullets back, small Orion. Text unchanged. Flag off: unchanged.
+- Specs green: controlRoomChat (new test, red first), orionConsentV3, orionConsentV3EsDe, orionReadiness, orionHistory, packageBBatch1. Typecheck clean. Images: audit-fix2-consent-before.png / -after.png.
+- Not changed: the disabled composer under the card (it is the existing pre-consent state; prototype 03 shows only the normal chat).
+- Rollback: checkpoint e507031e (audit fix 1).
