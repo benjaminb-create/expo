@@ -421,3 +421,10 @@ Found in the app: Lesson 1 player already exists at /arrive (Stage1LessonPlayer,
   - Floot checkpoint "Before publish 9 Dec: control room off in production, 740/740 specs green" (= the app as now, with the control room off in prod).
   - Fastest rollback: set CONTROL_ROOM_PRODUCTION=false in helpers/withinControlRoomFlag.tsx and publish again. The previous live release is 179674824242751b5356a (8 Dec).
 - Smoke test right after publish: Lesson 1 opens on the live app (Playwright with prod calls answered locally), and Home shows the control room. If either fails: roll back at once.
+
+## 9 Dec: Phase 6 published
+
+- CONTROL_ROOM_PRODUCTION=true; checkpoint "Control room ON in production (publish 9 Dec)".
+- Web live release 17968047529364b28e8cc… published 08:25 UTC. iOS store build started (TestFlight).
+- Smoke test on live: Lesson 1 (/arrive?lesson=S1-W01-L1) opens "Start where you are". Pass.
+- Rollback: set CONTROL_ROOM_PRODUCTION=false in helpers/withinControlRoomFlag.tsx and publish, or restore checkpoint "Before publish 9 Dec" (49b668fa) and publish.
