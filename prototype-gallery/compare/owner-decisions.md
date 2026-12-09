@@ -103,3 +103,7 @@ Bugs fixed without a question: message field hidden behind the bottom bar; AI di
 - Fix 5: audiobook head is now the prototype's band: back button and "Return to Yourself" on one row, gold eyebrow under it (no empty row). The page keeps exactly one h1 (card title steps down to h2 and is visually hidden in the room look, still its accessible name). Flag off: unchanged.
 - Specs green: controlRoomAudiobookHead (new, red first), controlRoomReaderHead, universeArchive, originAudiobook, originAudiobookProgress, controlRoomBookReader, controlRoomJourney, controlRoomProfile. Typecheck clean. Image: audit-fix5-audiobook-after.png.
 - Rollback: checkpoint 3642e984 (audit fix 3), before that 02a3e75a (fix 2), e507031e (fix 1).
+
+## Audit fix 4 — Home icons / Orion figure size (9 Dec)
+Owner choice: **keep the no-crop decision.** Room painting is never cropped, fitted to phone width, all four orbs visible.
+Consequence accepted: Orion figure ≈65 % and icons ≈⅔ of the prototype's size. No geometry change made. Audit findings 1–5 closed (fix 1 = redirect, deletion of old /my-journey still needs a separate explicit yes).
