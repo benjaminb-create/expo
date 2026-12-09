@@ -89,3 +89,10 @@ Bugs fixed without a question: message field hidden behind the bottom bar; AI di
 - Specs green: controlRoomChat (new test, red first), orionConsentV3, orionConsentV3EsDe, orionReadiness, orionHistory, packageBBatch1. Typecheck clean. Images: audit-fix2-consent-before.png / -after.png.
 - Not changed: the disabled composer under the card (it is the existing pre-consent state; prototype 03 shows only the normal chat).
 - Rollback: checkpoint e507031e (audit fix 1).
+
+## 9 Dec: audit fix 3, dark column behind Journey and Profile (preview only)
+- Cause: the page wrapper of ControlRoomJourney and ControlRoomProfile carried a dark vertical gradient and rounded bottom corners (a legibility aid added earlier). The prototype has none.
+- Fix: removed that background from both wrappers. Cards keep their own glass. Room look only (these components render only with the control room on).
+- Check: jsdom cannot see CSS, so the red/green was the browser probe (compare/probe-column-9dec.js): before, a gradient element sat between the cards and the shell; after, only the glass cards are there. Specs green: controlRoomJourney, controlRoomProfile, controlRoomChat, controlRoomMyJourneyRedirect. Images: audit-fix3-*-after.png.
+- Watch on device: gold section labels ("Stages", "ORIGIN apps") now sit straight on the room image; fine on the mock, check on a bright day-mode phone.
+- Rollback: checkpoint 02a3e75a (audit fix 2).
