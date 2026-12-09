@@ -12,4 +12,6 @@ Owner answers (all four recommendations):
 2. **Dock tab "My Journey"** opens the My Journey list in the control room (not the old sky). The sky still exists.
 3. **Sections under Stages** ("Always open", "In progress", "Saved") built from real app data only. A section with nothing in it is hidden. Nothing invented.
 4. **Top:** hide the logo bar on My Journey and show the first-letter circle to the profile, as on Home.
+5. **"Always open"** = the Compass practices: Box breathing 3 min, 5-4-3-2-1 senses 3 min, Sleep wind-down 10 min, plus Evening check-in.
+Built in preview only (Floot checkpoint "Journey in prototype look (preview only)"). Comparison: `cmp-05-my-journey.png`, lower part `app-05-my-journey-lower.png`.
 Built in preview only. Publish waits for the owner's yes.
