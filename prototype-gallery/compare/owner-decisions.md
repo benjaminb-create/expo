@@ -5,3 +5,11 @@
 - Kept on purpose: the AI-voice label ("AI voice · Orion") stays visible — AI disclosure is required.
 - Breathing ring: see below (owner B).
 - Owner approved, then changed to B (9 Dec): lesson approved + breathing ring. Owner approved the prototype wording; ring built for Lesson 1 (Floot checkpoint "Lesson 1 breathing ring (preview only)"), Arrive diff 0.104. Waits for the combined publish. Owner approved the ring (9 Dec): "det er godkendt". Next: Journey.
+
+## My Journey (#80 step 4) — 9 Dec 2026
+Owner answers (all four recommendations):
+1. **Wins card without a streak:** keep the card, count wins in total and show the constellations. No days and no empty stars.
+2. **Dock tab "My Journey"** opens the My Journey list in the control room (not the old sky). The sky still exists.
+3. **Sections under Stages** ("Always open", "In progress", "Saved") built from real app data only. A section with nothing in it is hidden. Nothing invented.
+4. **Top:** hide the logo bar on My Journey and show the first-letter circle to the profile, as on Home.
+Built in preview only. Publish waits for the owner's yes.
