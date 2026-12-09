@@ -72,3 +72,8 @@ Bugs fixed without a question: message field hidden behind the bottom bar; AI di
 - Control room look: chapter pills replace the dropdown, the dark reading theme is a glass card with cream text; the paper theme and A-/A+/theme/bookmark tools stay. Flag off: unchanged (spec proves both).
 - Specs green: controlRoomBookReader (new), controlRoomReaderHead, withinEpubReader. Typecheck clean.
 - NOT seen on screen: the mock account has no book access. Needs a check with a real member account. Open nit: audiobook head has an empty row beside the back button.
+
+## 9 Dec: Phase 4b v2 in preview (3 sizes 375/393/430 x 2 runs)
+- ALL STEPS GREEN, NO PAGE ERRORS: Home, card flip/back, Library, Journey, Lesson 1, Orion chat (dock), Profile, audiobook page (head + pills), e-book page (head), banned-word scan on 6 routes (Day N, streak, tomorrow, today's lesson, [[MISSING), dock has 3 keys. Script: compare/walk-preview-9dec.js.
+- NOT covered (needs a device or real account): lesson played to the end, real audio, real call/mic, nav bar during call, e-book with real book access, progress surviving an app restart, crisis route in chat/call, side-by-side images for every screen.
+- So 4b is NOT approved as the plan defines it. It is a green smoke test, not the full pass.
