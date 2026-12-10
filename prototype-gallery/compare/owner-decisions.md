@@ -262,3 +262,16 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Ikke ændret: siderne før login (`/start`, `/account` og `/membership` i `WithinEntryFrame`) fik deres glaskort i fase 2 og har ikke fået sløret.
 - Test: helpers/controlRoomVeil.spec.tsx (først rød, så grøn). Otte andre kontrolrum- og support-specs er grønne, og typecheck er ren.
 - Skærmbilleder: r2-support-10dec-top/-bottom.png og r2-privacy-10dec-top/-bottom.png.
+
+## 10. dec. 2026: R1 og R2 tjekket på iPhone-simulatoren
+
+- Ejerens valg: "Tjek R1+R2 på iPhone-simulatoren".
+- Testet på iPhone 17 med iOS 27.2 i Safari, via Floots preview-link i fuldskærm. Agent-linket blev hængende på "loading the app".
+- /support:
+  - Krisekortet er mørkt og uigennemsigtigt.
+  - 112, 911, 999 og 000 er runde knapper.
+  - "Denmark: Livslinien 70 201 201" og "UK & Ireland: Samaritans 116 123 (free)" er knapper i fuld bredde.
+  - Telefonen står på dansk region, så Livslinien kommer først.
+  - Bunden af siden ligger på sløret, og orberne er dæmpede.
+- Skærmbilleder på ejerens Mac i Desktop/ORIGIN-simulator-10dec: r12-support-1.png, r12-support-3.png, r12-support-4.png og r12-support-fs.png.
+- Bagefter blev tryk-værktøjet og simulatoren lukket ned.
