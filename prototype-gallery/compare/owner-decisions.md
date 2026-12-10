@@ -466,3 +466,10 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - Efter, ved tastatur (Enter): titlen har fokus, og rammen er `solid 2px`.
 - De 3 Clarity-specs er grønne.
 - Skærmbilleder: p4-focus-before-tap-10dec.png og p4-focus-after-tap-10dec.png.
+
+## 10. dec. 2026: fase 4, fuld testkørsel
+
+- Ejerens valg: "Re-run the full suite (Recommended)".
+- Alle 767 spec-filer er kørt i preview i 39 bundter af 20, hook-specs inklusive. Resultat: 766 grønne og 1 rød.
+- Den røde fil, `helpers/controlRoomHome.spec.tsx`, fejlede på en timeout på 2000 ms. Det skete, mens maskinen var fuldt optaget af de parallelle bundter. Filen er kørt alene to gange bagefter, og begge gange var den grøn. Vurdering: en ustabil test under belastning, ikke en fejl i koden.
+- Ingen kode er ændret i dette trin.
