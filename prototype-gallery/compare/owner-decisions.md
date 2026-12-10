@@ -185,3 +185,10 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Logget ind er /account uændret. Med kontrolrums-flaget slået fra er siden også uændret.
 - Test: `accountControlRoom` (ny) var rød (2 af 4 fejlede) og er nu grøn. 12 konto- og indgangs-specs er grønne, typecheck er ren. Skærmbillede: `account-rum-10dec.png`. På 375×667 skal man scrolle lidt for at se Privacy og Support.
 - Floot-checkpoint "Phase 2: signed-out /account in the painted control room". Intet er publiceret.
+
+## 10. dec. 2026: fase 2, /account-create i det malede rum (kun preview)
+- Ejer valgte "/account-create i rummet". Opret konto står i det samme rum. Følgende står på ét mørkt glaskort: overskrift, tekst, de 3 trin, alle felter, samtykkerne, kodeordsreglerne, aftale-boksen, knappen og "Already have an account? Sign in". Felter, tekster, samtykker og validering er uændrede.
+- **Fejl fundet og rettet (min egen):** Da /start og /account fik `data-entry-look="room"`, mistede de reglerne for universet, nemlig ravfarvede fejl og den animation, man kommer ind på siden med. Rum-siderne har nu `data-entry-look="universe room"`, og CSS'en matcher `~="universe"` (base.css, account-create, ClarityPreview, FirstLight). Opret konto beholder også den grønne hovedknap i rummet.
+- Test: `accountCreateControlRoom` (ny) var rød og er nu grøn. De tre rum-specs blev rettet til "universe room": først røde, så grønne. 23 relaterede specs er grønne, typecheck er ren.
+- Set i 393×852, øverst og nederst: `account-create-rum-10dec-top.png` og `-bottom.png`. Nederst over konsollen er glasset lidt gennemsigtigt i den hovedløse browser. Det skal tjekkes på simulatoren.
+- Floot-checkpoint "Phase 2: /account-create in the painted room; room keeps universe rules". Intet er publiceret.
