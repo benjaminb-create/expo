@@ -192,3 +192,11 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Test: `accountCreateControlRoom` (ny) var rød og er nu grøn. De tre rum-specs blev rettet til "universe room": først røde, så grønne. 23 relaterede specs er grønne, typecheck er ren.
 - Set i 393×852, øverst og nederst: `account-create-rum-10dec-top.png` og `-bottom.png`. Nederst over konsollen er glasset lidt gennemsigtigt i den hovedløse browser. Det skal tjekkes på simulatoren.
 - Floot-checkpoint "Phase 2: /account-create in the painted room; room keeps universe rules". Intet er publiceret.
+
+## 10. dec. 2026: fase 2, /membership i det malede rum (kun preview)
+- Ejer valgte "/membership i rummet". Medlemskabssiden står i det samme rum. Hele tilbuddet står på ét mørkt glaskort: overskrift, tekst, "What you get today", "What's free, and what's paid", Continue, Questions og Details. Luk-knappen (×) står i toppen uden for kortet. Tekst, priser og knapper er uændrede.
+- Med kontrolrums-flaget slået fra er siden uændret.
+- Test: `membershipControlRoom` (ny) var rød (2 fejlede) og er nu grøn. 20 medlemskabs- og checkout-specs er grønne, typecheck er ren.
+- Skærmbilleder i 393×852: `membership-rum-10dec-top.png` og `-bottom.png`. Siden kræver login, så de er taget med en falsk lokal session og mockede konto-tjek i den hovedløse browser. Derfor står "We could not verify your membership" på billedet; det er mocken, ikke appen. Der blev ikke gemt data på serveren.
+- Bemærket: teksten nævner stadig CONNECT ("all four ORIGIN apps"). Det hører under de åbne tekstrettelser (vilkår og CONNECT), ikke under dette skridt.
+- Floot-checkpoint "Phase 2: /membership in the painted room (preview)". Intet er publiceret.
