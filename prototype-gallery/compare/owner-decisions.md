@@ -520,3 +520,18 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - JS-hukommelse: fra 179–186 MB til 156 MB.
   - Efter swipe til kort 21 har kortet alle tre knapper synlige, og "Del" åbner delearket.
 - Skærmbilleder: p5-deck-after-10dec-card1.png og p5-deck-after-10dec-card21.png. Udseendet er det samme som før.
+
+## 10. dec. 2026: fase 5, Orion-sprite tjekket og tre billeder under 200 KB
+
+- Ejerens valg: "All of them" (sprite, de tre billeder, 10-minutters måling og telefonpause, i den rækkefølge).
+- **Orion-sprite (822 KB):** målt i browseren og ingen ændring. Den hentes én gang, første gang Orion vises, og derefter kommer den fra browserens cache med 0 bytes, både når man skifter side og efter genindlæsning. CDN'et sender ingen `cache-control`, kun ETag og Last-Modified. Browseren cacher alligevel, men at sætte `cache-control` er en Floot-hostingindstilling og ikke noget i vores kode. Spriten hentes kun på Orions sider, ikke på Hjem.
+- **Tre billeder (ændret i preview, Floot-checkpoint "Phase 5: compass rose and two universe plates under 200 KB"):**
+  - Kompasrosen er gået fra 265 til 177 KB.
+  - Udforsk-pladen til telefon er gået fra 261 til 181 KB.
+  - Min rejse-pladen til telefon er gået fra 230 til 184 KB.
+  - Pixelstørrelsen er den samme. Rosen kan ikke skelnes fra originalen. I Udforsk-pladen er der lidt færre af de svageste småstjerner, men det ses kun ved 1:1 nærbillede.
+  - De gamle filer er ikke slettet.
+- Test først: den nye `helpers/universeImageWeight.spec.tsx` fejlede først og er nu grøn. Sammen med 4 andre relevante specs er der 5 grønne. Typecheck er ren.
+- Browser: Kompasset henter de nye filer, og de gamle bliver ikke hentet. Det gælder både med og uden kontrolrummet.
+- Fundet undervejs (ikke ændret): Kompasset henter alle fire universplader på én gang, ca. 625 KB, selvom det kun viser én. Det er et muligt næste punkt.
+- Skærmbilleder: p5-rose-after-10dec.png og før/efter-nærbillederne p5-rose-before-after-10dec.png, p5-plate-explore-before-after-10dec.png og p5-plate-journey-before-after-10dec.png.
