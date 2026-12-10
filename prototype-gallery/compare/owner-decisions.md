@@ -356,3 +356,20 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Test først: `helpers/phase4DeadRoutes.spec.tsx` (4 tests) fejlede (siden fandtes ikke) og er nu grøn. Desuden grønne: withinPracticeJourney, withinNinetyJourney, withinGuestEntryFour, kompassetMove, universeCameraMap, orionSceneLibrary, withinMoonSessionRead, withinMoonIgnite og withinSkyPage. Typecheck ren.
 - Målt i preview med testkontoen: alle tre stier lander på `/programmes` med overskriften "Explore". `?day=999` viser stadig "Practice not found."
 - Skærmbilleder: p4-guided-before-10dec.png (404) og p4-guided-after-10dec.png (Udforsk).
+
+## 10. dec. 2026: fase 4, medlemsteksten lover kun WITHIN
+
+- Ejerens valg: først "Membership + history only", derefter "Use the existing WITHIN-only line (Recommended)".
+- Bygget i preview (Floot-checkpoint "Phase 4: membership copy promises only WITHIN"):
+  - `/membership`, velkomstslide 3 og `/start` viser nu den eksisterende linje "Membership unlocks additional content in ORIGIN WITHIN." Den er allerede oversat til DA, ES og DE. Den gamle tekst "all four ORIGIN apps…" vises ikke længere.
+  - FAQ-spørgsmålet "Do I get BREATH, PERFORMANCE and CONNECT?" er fjernet i alle sprog.
+  - `/account-history` siger nu "…account returns from your ORIGIN programmes and practices…" i stedet for at nævne RESET, BREATH og PERFORMANCE.
+- Ikke ændret, efter ejerens valg eller fordi det følger vilkårene:
+  - Profilens app-liste (godkendt 9. dec.).
+  - Kvitteringsteksten i checkout ("unfinished-apps-ack-v2"). Den hører til vilkårene, og betaling er parkeret.
+  - Vilkårene lover stadig fire apps. Appen og vilkårene er altså ude af trit, indtil vilkårene rettes.
+- Test først: `helpers/phase4NoAppPromises.spec.tsx` fejlede i alle 4 sprog og er nu grøn.
+- Tre ældre specs låste den gamle tekst og er opdateret med henvisning til ejerens beslutning: checkoutHelpCriteria3o, membershipPageCut og withinEntryReleaseClaims.
+- 17 relaterede spec-filer er grønne, og typecheck er ren.
+- Målt i preview med testkontoen: `/membership` og `/account-history` nævner ikke længere BREATH, PERFORMANCE eller CONNECT.
+- Skærmbilleder: p4-membership-before/after-10dec.png og p4-history-before/after-10dec.png.
