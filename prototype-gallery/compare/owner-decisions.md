@@ -126,3 +126,11 @@ Owner: "Ja, gør det i overgangen." Delete pages/my-journey.tsx (+ my-journey.mo
 - Floot-checkpoint "Phase 1: preview call on Claude route + sign-in landing guard".
 - Samlet plan med tre spor (ret, fjern, forbedr): `plan-10dec.md`. Fase 2 (før login) er startet.
 - Til Orion: OpenAI-funktionerne i Supabase kan nu deaktiveres og slettes (se planen).
+
+## 10. dec. 2026: fase 2b (fjern film og intro)
+- **Indstillinger:** "Welcome film – Watch again" er fjernet. Spec `settingsNoWelcomeFilm` var rød og er nu grøn.
+- **Support:** linket "How WITHIN works" (/welcome) er fjernet. /welcome kræver nu login, så linket var en blindgyde for gæster. Spec `supportNoWelcomeLink` var rød og er nu grøn.
+- **Film ved første åbning:** var allerede slået fra (`WELCOME_FILM_GATE_ENABLED = false`). Ingen ændring.
+- **Intro i 3 trin (/welcome):** nye konti lander på Hjem (next=/) og ser ikke introen. Siden findes stadig og kræver login. Den slettes ved overgangen sammen med de andre gamle sider.
+- **Bar for gæster:** IKKE skjult. Ejerens beslutning fra 9. dec. ("menubaren er på alle siderne") gælder, også når man er logget ud.
+- Floot-checkpoint "Phase 2b: no welcome film in Settings, no intro link on Support" (3e651f85).
