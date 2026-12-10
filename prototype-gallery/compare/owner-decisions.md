@@ -310,3 +310,19 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Test: helpers/controlRoomHomeA11y.spec.tsx (først rød, så grøn). Fire andre kontrolrum-specs er grønne, og typecheck er ren.
 - Størrelsen på 44 px er CSS og kan ikke testes i jsdom, som ikke beregner layout. Den er derfor målt i browseren.
 - Skærmbillede: r5-home-after-10dec.png. Hjem ser uændret ud.
+
+## 10. dec. 2026: fase 3 R3, Udforsk scroller ikke sidelæns
+
+- Ejerens valg: "R3 Udforsk-klip (Recommended)".
+- Målt med testkontoen på 393×852: `/programmes` var 878 px bred, og siden kunne scrolles 300 px til siden.
+- Årsagen var ikke verdenskortet, som analysen gættede. Kortet klipper allerede med `overflow:hidden`.
+- Den egentlige årsag var programbibliotekets vandrette kortrække:
+  - Hvert kort har et usynligt 0×0-`<svg>` med farvedefinitioner fra `UniverseIcon` (`position:absolute`).
+  - Svg'et forankres langt oppe i siden og slipper derfor uden om rækkens egen scroll-boks.
+  - Det tredje kort skubbede derfor siden ud til 878 px.
+- Bygget i preview (Floot-checkpoint "Phase 3 R3: Explore no longer scrolls sideways"): `.library` i `WithinProgrammeLibrary.module.css` har fået `position:relative` og `overflow-x:clip`. Med `clip` opstår der ingen ny scroll-boks, så sticky virker stadig.
+- Efter rettelsen er siden 393 px bred og kan ikke scrolles sidelæns. Kortrækken scroller stadig selv, og det næste kort titter frem som før.
+- Fundet, ikke rettet: det samme usynlige defs-svg kan skubbe andre sider ud, hvor `UniverseIcon` bruges i en vandret række. Den grundige rettelse hører hjemme i `UniverseIcon` og afventer ejerens valg.
+- Test: jsdom kan ikke måle bredde, så rettelsen er målt i browseren, rød før og grøn efter. Der er kun ændret CSS.
+- Skærmbilleder: r3-explore-before-10dec.png og r3-explore-after-10dec.png.
+- Fase 3 (R1-R6) er dermed færdig.
