@@ -377,3 +377,24 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Ejeren 10. dec.: "Vilkårene kigger vi på til sidst." Forskellen mellem app og vilkår (fire apps) og kvitteringsteksten i checkout tages op i fase 7, før publicering.
 
 - Fuld test-kørsel efter ændringen: 764 spec-filer, 762 grønne og 2 røde. Begge røde specs låste den gamle tekst om fire apps (membershipPageFixes28 og noConnectSessionsLine). De er opdateret til ejerens beslutning og nu grønne, så alle 764 består. Floot-checkpoint "Phase 4: full suite green after membership copy".
+
+## 10. dec. 2026: fase 4, Udforsk i "Listen & read"-looket
+
+- Ejerens valg: "Explore: Library look (Recommended)", derefter "Prototype look + Programmes chip (Recommended)".
+- Bygget i preview (Floot-checkpoint "Phase 4: Explore in the Listen & read look"), kun i kontrolrummet:
+  - Siden følger prototype 09-library. Øverst sidder en rund glas-tilbageknap (til Hjem) og titlen "Explore" med serif.
+  - Chips: All, Listen, Read, Sleep og Programmes. All er valgt fra start, og den valgte chip har guldkant.
+  - Hver hylde har en guld overskrift og høje glaskort, og der vises kun ting, der findes i appen:
+    - Listen: Return to Yourself som lydbog.
+    - Read: Return to Yourself som e-bog.
+    - Sleep: ORIGIN Sleep Series 01.
+    - Programmes: verdenerne fra verdenskortet (Arrive, ORIGIN 90, Return to Yourself og de andre) med deres måne- og planetbilleder.
+  - Verdenskortet tegnes ikke længere på Udforsk. Dets forløb ligger nu på Programmes-hylden sammen med Wins, Energy compass, Sound studio, Reflection cards og "Full catalogue", der rummer hele det gamle katalog. Intet er fjernet fra Udforsk.
+  - Gamle links med `?section`, `?need`, `?full`, `?time` eller `?activity` åbner Programmes-hylden med kataloget foldet ud.
+  - Brand-headeren skjules på `/programmes` i kontrolrummet, ligesom på Hjem, Journey og Profil, for prototypen har sin egen titel.
+  - Korttitler står i samme serif som bibliotekskortene på Hjem.
+- Uden kontrolrummet er Udforsk uændret.
+- Test først: `helpers/controlRoomExplore.spec.tsx` (7 tests) fejlede, før komponenten fandtes, og er nu grøn. Alle 24 specs, der renderer Udforsk, er grønne, og typecheck er ren.
+- controlRoomHome-testen løb én gang tør for tid, mens maskinen var travl, men bestod, da den kørte alene.
+- Målt i preview på 390×844 med testkontoen: siden er 390 px bred uden sidescroll. Alle chips er 48 px høje, og der vises 31 kort på 4 hylder.
+- Skærmbilleder: r3-explore-after-10dec.png (før) og p4-explore-after-top/programmes/sleep-10dec.png (efter).
