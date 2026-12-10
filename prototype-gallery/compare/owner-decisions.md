@@ -497,3 +497,13 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Test først: 2 tests i `helpers/controlRoomClarity.spec.tsx` (forsiden og den ugentlige refleksion uden plan) fejlede først og er nu grønne. Flag-off-testen tjekker, at linket stadig findes uden rummet. De 3 Clarity-specs er grønne, og typecheck er ren.
 - Browser: forsiden er 390 px bred uden sidescroll, og panelet slutter efter "Begin a Clarity Session".
 - Skærmbilleder: p4-startlink-before-10dec.png og p4-startlink-after-10dec.png.
+
+## 10. dec. 2026: fase 5, redaktionelle billeder som WebP under 200 KB
+
+- Ejerens valg: "Start phase 5 (performance)".
+- Problem: de 10 redaktionelle billeder (hænder, gåtur, støtte, fællesskab, frø, blomst, tærskel, dagbog, bjerg, glas) var PNG-filer på 1,9–3,3 MB hver. De bruges på programforsider, i familie-værktøjet og i billedrotationen.
+- Ændret i preview (Floot-checkpoint "Phase 5: editorial pictures as WebP under 200 KB"): alle 10 er konverteret til WebP i samme størrelse og uploadet som nye filer på 119–194 KB hver, omkring 93 % mindre. Kun stierne i `helpers/withinEditorialImages.tsx` er ændret. De gamle PNG-filer ligger der stadig og er ikke slettet.
+- Visuelt: en direkte sammenligning af gåtur-billedet før og efter viser praktisk talt ingen forskel. Filen er p5-images-before-after-walk-10dec.png.
+- Test først: den nye `helpers/editorialImageWeight.spec.tsx` (alle billeder er .webp, ingen er .png, og de 10 er forskellige) fejlede først og er nu grøn. Testen af akademiets forsider peger nu på de nye filnavne. Sammen med 9 andre relaterede specs er der 11 grønne. Typecheck er ren.
+- Browser: alle 10 filer svarer 200 som image/webp. På `/family-relationships` indlæses hænder-billedet i 1536×1024 med 163 KB, hvor det før var ~2–3 MB.
+- Skærmbillede: p5-images-after-10dec-family-relationships.png.
