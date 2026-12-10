@@ -345,3 +345,14 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Hjem og Udforsk ser uændrede ud, og ikonerne vises stadig.
 - Test: rettelserne er ren CSS og kan ikke testes i jsdom, så de er målt i browseren. Fem relaterede specs er grønne (universeIcon, controlRoomHome, controlRoomHomeA11y, withinTabBar og withinExploreDailyPath).
 - Skærmbillede: fund-home-after-10dec.png.
+
+## 10. dec. 2026: fase 4, blindgyder sendes til Udforsk
+
+- Ejerens valg: "Fjern løfter + omdirigeringer (Recommended)". Denne post dækker omdirigeringerne. Løfte-teksterne (BREATH, PERFORMANCE og CONNECT) kolliderer med tidligere godkendelser og afventer ejerens svar.
+- Bygget i preview (Floot-checkpoint "Phase 4: dead routes go to Explore"):
+  - `/guided-practices` viste 404-siden "Let's find your way back." Det er en ny side, der sender videre til `/programmes` (Udforsk).
+  - `/within-practice` uden `practice` og `/origin90-session` uden `day` viste "Practice not found." De sender nu også til Udforsk.
+  - Et ukendt id (fx `?day=999`) viser stadig "Practice not found." med et link tilbage, så eksisterende specs og forklaringen bevares.
+- Test først: `helpers/phase4DeadRoutes.spec.tsx` (4 tests) fejlede (siden fandtes ikke) og er nu grøn. Desuden grønne: withinPracticeJourney, withinNinetyJourney, withinGuestEntryFour, kompassetMove, universeCameraMap, orionSceneLibrary, withinMoonSessionRead, withinMoonIgnite og withinSkyPage. Typecheck ren.
+- Målt i preview med testkontoen: alle tre stier lander på `/programmes` med overskriften "Explore". `?day=999` viser stadig "Practice not found."
+- Skærmbilleder: p4-guided-before-10dec.png (404) og p4-guided-after-10dec.png (Udforsk).
