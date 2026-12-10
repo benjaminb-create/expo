@@ -215,3 +215,13 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - /membership kunne ikke ses i simulatoren, fordi siden kræver login, og der er ingen testkonto i preview. Den er kun set i den hovedløse browser med en mock.
 - Jeg kunne ikke scrolle eller trykke i simulatoren (intet tryk-værktøj installeret), så kun den øverste skærm af hver side er set.
 - Billederne ligger på ejerens Mac: Skrivebord/ORIGIN-simulator-10dec (start-, account- og account-create-iphone17.png). Simulatoren er lukket igen.
+
+## 10. dec. 2026: tryk-værktøj til simulatoren installeret
+- Ejer valgte "Tryk-værktøj til simulatoren". Homebrew kræver administrator-kodeord, så det blev ikke brugt. I stedet, alt i brugermappen og uden kodeord:
+  - `idb_companion` 1.8.0 (Meta, arm64, SHA-256 tjekket) i `~/tools/idb`
+  - `uv` 0.13.14 i `~/.local/bin`, uden at shell-profilen blev ændret
+  - `idb`-klienten via uv med Python 3.12 (Macens egen Python 3.9 er for gammel)
+- Brug: start `~/tools/idb/idb_companion --udid <UDID> --grpc-port 10882`, kør `~/.local/bin/idb connect localhost 10882`, og brug derefter `idb ui swipe` og `idb ui tap`.
+- Testet på /account-create på iPhone 17: scroll gennem hele siden og tryk på Reject på cookie-arket. Begge dele virker. Hele kortet er læseligt helt ned til "Sign in to WITHIN", og konsollen med glaskuglerne ses nederst.
+- Set undervejs: ved et hurtigt svirp tegner iOS Safari et øjeblik den nederste del af kortet som tomt, sløret glas. Når siden står stille, er alt tegnet. Det er normal opførsel for backdrop-filter i Safari, ikke en fejl i siden.
+- Billederne ligger på Skrivebord/ORIGIN-simulator-10dec (account-create-1 til 4). Companion og simulator er lukket igen.
