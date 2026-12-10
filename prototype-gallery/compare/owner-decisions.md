@@ -155,3 +155,14 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Rettelse:** de 4 /check-in-*-sider er IKKE kun gæstebroer. Med universet slået til viser de Kompasset for medlemmer, og Orions "Check in"-knap peger på /check-in-state. Derfor er de ikke slettet, og ejeren bliver spurgt.
 - Specs tilpasset: `legacyGuidedFlowInteraction` (broen testes nu på check-in-siderne), `legacyGuidedOwnership` (to claim-tests fjernet). 12 specs er grønne, typecheck er ren.
 - Floot-checkpoint "Phase 2d: 5 old guest bridge pages deleted, 9 addresses closed to guests".
+
+## 10. dec. 2026: fase 2e (Kompasset samlet på /kompasset)
+- Ejer: "Flyt til /kompasset". /kompasset fandtes allerede, og Hjem linkede allerede dertil.
+- Ejer: "Drop reglen". Den gamle sikkerhedsregel (tidligere støttevalg → støtteside i stedet for Kompasset) følger ikke med. Kompassets resultat linker allerede til støtte.
+- Ejer: "Ja, undtag /kompasset". /kompasset sender aldrig brugsstatistik, og samtykke-spørgsmålet vises ikke der. Det følger beslutningen fra 26. nov. om check-in-sider.
+- **Ændret:** Orions "Check in"-knap åbner nu /kompasset (`helpers/orionProtocol.tsx`).
+- **Slettet:** de 4 /check-in-*-sider, `CompassCheckInRoute`, den gamle bro-side `WithinPreviousPracticeBridge` (den linkede stadig til den slettede /guided-return-claim), `withinPreviousDeviceRecord` (gæste-download) og to specs, der kun testede dem.
+- Kamerakortet har ikke længere indgange for de 9 slettede adresser (63 → 54 sider). Gæster på de gamle adresser sendes stadig til /start.
+- Test: `kompassetMove` (ny) og `withinAnalytics` var røde og er nu grønne. 14 specs er grønne, typecheck er ren.
+- **Til Orion:** `orionProtocol.tsx` er genereret fra serverens `supabase/functions/_shared/orion/contracts.ts`. Sæt `today_check_in.path` til `/kompasset` dér også, så næste sync ikke skriver den gamle sti tilbage. Appen bruger kun knappens id, så det haster ikke for at knappen virker.
+- Floot-checkpoint "Phase 2e: Compass only at /kompasset; check-in pages and old bridge deleted".
