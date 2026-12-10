@@ -166,3 +166,12 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Test: `kompassetMove` (ny) og `withinAnalytics` var røde og er nu grønne. 14 specs er grønne, typecheck er ren.
 - **Til Orion:** `orionProtocol.tsx` er genereret fra serverens `supabase/functions/_shared/orion/contracts.ts`. Sæt `today_check_in.path` til `/kompasset` dér også, så næste sync ikke skriver den gamle sti tilbage. Appen bruger kun knappens id, så det haster ikke for at knappen virker.
 - Floot-checkpoint "Phase 2e: Compass only at /kompasset; check-in pages and old bridge deleted".
+
+## 10. dec. 2026: fase 2, /start i det malede kontrolrum (kun preview)
+- Ejer valgte "Nyt design til /start". /start står nu i prototypens malede rum med ét glaskort: titel, "Create an account" som eneste hovedknap, en rigtig "Sign in"-knap under den og kontolinjen nederst i kortet. Privacy og Support står i bunden.
+- Orion-portalen er udeladt i rum-versionen, så rummet bærer skærmen. **Ejeren skal tage stilling til det.**
+- Kun /start bruger rummet. /account, /account-create og /membership er uændrede, indtil ejeren vælger.
+- Med kontrolrums-flaget slået fra vises det tidligere /start uændret.
+- Test: `startControlRoom` (ny) var rød og er nu grøn. 14 start- og indgangs-specs er grønne, typecheck er ren.
+- Skærmbillede (393×852): `start-rum-10dec.png`. Set: der er et fladt mørkt bånd bag logoet øverst, hvor rummet ikke når op. Det skal rettes eller godkendes.
+- Floot-checkpoint "Phase 2: /start in the painted control room (preview)". Intet er publiceret.
