@@ -147,3 +147,11 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - IKKE ændret (rettes bagefter): vilkår v7/v8 (`withinLegalTextTermsEn7`, `withinLegalTextTermsEn8`) og bekræftelsesmailen (`withinConfirmationEmailText`).
 - Ny spec `noConnectSessionsLine` (rød, så grøn). Fem ældre specs er opdateret fra 5. dec.-beslutningen til den nye.
 - Floot-checkpoint "Phase 2c: CONNECT sessions line removed from the app" (3d7dcaaf).
+
+## 10. dec. 2026: fase 2d (gamle gæstesider)
+- Ejer: "ja gør det" (slet de gamle gæstesider). Ny arbejdsregel: spørgsmål stilles med klikbare valg, Claudes anbefaling først.
+- **Slettet (5 sider):** /guided-return-claim, /account-save, /guided-practices, /practice, /shift, plus hjælpefilen `legacyGuidedGuestClaim` og dens spec.
+- **Lukket for gæster (alle 9 adresser):** en gæst sendes til /start. Spec `withinGuestEntryFour` var rød og er nu grøn.
+- **Rettelse:** de 4 /check-in-*-sider er IKKE kun gæstebroer. Med universet slået til viser de Kompasset for medlemmer, og Orions "Check in"-knap peger på /check-in-state. Derfor er de ikke slettet, og ejeren bliver spurgt.
+- Specs tilpasset: `legacyGuidedFlowInteraction` (broen testes nu på check-in-siderne), `legacyGuidedOwnership` (to claim-tests fjernet). 12 specs er grønne, typecheck er ren.
+- Floot-checkpoint "Phase 2d: 5 old guest bridge pages deleted, 9 addresses closed to guests".
