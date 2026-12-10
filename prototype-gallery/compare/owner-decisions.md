@@ -134,3 +134,16 @@ Owner: "Ja, gør det i overgangen." Delete pages/my-journey.tsx (+ my-journey.mo
 - **Intro i 3 trin (/welcome):** nye konti lander på Hjem (next=/) og ser ikke introen. Siden findes stadig og kræver login. Den slettes ved overgangen sammen med de andre gamle sider.
 - **Bar for gæster:** IKKE skjult. Ejerens beslutning fra 9. dec. ("menubaren er på alle siderne") gælder, også når man er logget ud.
 - Floot-checkpoint "Phase 2b: no welcome film in Settings, no intro link on Support" (3e651f85).
+
+## 10. dec. 2026: arbejdsregel
+Ejer: "husk aldrig at tage beslutninger selv, spørg altid." Claude spørger om hvert valg, der ikke er udtrykkeligt godkendt, ét spørgsmål ad gangen.
+
+## 10. dec. 2026: ingen data skal bevares
+Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevarings-mekanismer skal holdes. (Omfanget af oprydningen aftales før der slettes noget.)
+
+## 10. dec. 2026: fase 2c (CONNECT-sessionslinjen)
+- Ejer: "ja" til at beholde de fire apps som "kommer senere" og fjerne sætningen om CONNECT-sessioner. Vilkår og betingelser rettes bagefter ("det retter vi").
+- Fjernet fra appen på EN/DA/ES/DE: slide 3, medlemskabssiden, FAQ-svaret og trin 2 i købet. Linjen om de fire apps er bevaret.
+- IKKE ændret (rettes bagefter): vilkår v7/v8 (`withinLegalTextTermsEn7`, `withinLegalTextTermsEn8`) og bekræftelsesmailen (`withinConfirmationEmailText`).
+- Ny spec `noConnectSessionsLine` (rød, så grøn). Fem ældre specs er opdateret fra 5. dec.-beslutningen til den nye.
+- Floot-checkpoint "Phase 2c: CONNECT sessions line removed from the app" (3d7dcaaf).
