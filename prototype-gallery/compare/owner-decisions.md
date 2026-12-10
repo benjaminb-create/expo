@@ -455,3 +455,14 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - "Begin a Clarity Session" åbner spørgsmål 1.
 - Opdaget under arbejdet, men ikke ændret: titlen får en synlig fokusramme, når siden åbner. Det er en eksisterende tilgængelighedsfunktion, som gælder både før og efter. Den venter på ejerens beslutning.
 - Skærmbilleder: p4-clarity-before/after-entry-10dec.png og p4-clarity-before/after-session-10dec.png.
+
+## 10. dec. 2026: fase 4, titlens fokusramme i Clarity preview
+
+- Ejerens valg: "Fix title focus frame (Recommended)".
+- Ændret i preview (Floot-checkpoint "Phase 4: Clarity preview title frame only for keyboard"): titlen får stadig fokus ved hvert trin, så skærmlæsere lander på den. Rammen vises nu kun ved tastaturbrug (`:focus-visible`), ligesom på First Light. Et tryk tegner den aldrig.
+- Målt i browseren, fordi jsdom ikke kan se CSS:
+  - Før, efter et tryk på "Begin": titlen har fokus, `:focus-visible` er falsk, men rammen vises alligevel som `solid 2px`. Det var den røde test.
+  - Efter, ved tryk: titlen har fokus, og der er ingen ramme.
+  - Efter, ved tastatur (Enter): titlen har fokus, og rammen er `solid 2px`.
+- De 3 Clarity-specs er grønne.
+- Skærmbilleder: p4-focus-before-tap-10dec.png og p4-focus-after-tap-10dec.png.
