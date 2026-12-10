@@ -326,3 +326,10 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Test: jsdom kan ikke måle bredde, så rettelsen er målt i browseren, rød før og grøn efter. Der er kun ændret CSS.
 - Skærmbilleder: r3-explore-before-10dec.png og r3-explore-after-10dec.png.
 - Fase 3 (R1-R6) er dermed færdig.
+
+## 10. dec. 2026: fuld test-kørsel efter fase 3
+
+- Ejerens valg: "Fuld test-kørsel (Recommended)".
+- Alle 762 spec-filer i preview (`helpers/*.spec.tsx`, inkl. 13 hook-specs) kørt i 39 batches: **762 bestod, 0 fejlede**, ingen ustabile.
+- 5 arkiverede `.txt`-kopier under `static/__dev/parked/` er bevidst ikke kørt (ikke kørbare specs).
+- Ingen filer ændret, intet checkpoint, intet publiceret.
