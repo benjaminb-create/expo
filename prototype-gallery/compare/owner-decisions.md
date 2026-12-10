@@ -200,3 +200,9 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Skærmbilleder i 393×852: `membership-rum-10dec-top.png` og `-bottom.png`. Siden kræver login, så de er taget med en falsk lokal session og mockede konto-tjek i den hovedløse browser. Derfor står "We could not verify your membership" på billedet; det er mocken, ikke appen. Der blev ikke gemt data på serveren.
 - Bemærket: teksten nævner stadig CONNECT ("all four ORIGIN apps"). Det hører under de åbne tekstrettelser (vilkår og CONNECT), ikke under dette skridt.
 - Floot-checkpoint "Phase 2: /membership in the painted room (preview)". Intet er publiceret.
+
+## 10. dec. 2026: /membership, Continue gjort tydeligere (kun preview)
+- Ejer valgte "Gør Continue tydeligere". I rummet er Continue nu en glas-pille i fuld bredde (52 px høj) inde på kortet, i stedet for en knap uden baggrund, der forsvandt oven på konsollen. Teksten og hvad knappen gør er uændret. Uden for rummet er knappen som før.
+- Test: `membershipControlRoom` fik en ny test, der var rød og nu er grøn. 21 medlemskabs- og checkout-specs er grønne, typecheck er ren.
+- Skærmbillede: `membership-continue-10dec-bottom.png` (samme falske session og mock som før).
+- Floot-checkpoint "Phase 2: /membership Continue as a glass pill in the room". Intet er publiceret.
