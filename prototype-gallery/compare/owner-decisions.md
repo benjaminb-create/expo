@@ -175,3 +175,6 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Test: `startControlRoom` (ny) var rød og er nu grøn. 14 start- og indgangs-specs er grønne, typecheck er ren.
 - Skærmbillede (393×852): `start-rum-10dec.png`. Set: der er et fladt mørkt bånd bag logoet øverst, hvor rummet ikke når op. Det skal rettes eller godkendes.
 - Floot-checkpoint "Phase 2: /start in the painted control room (preview)". Intet er publiceret.
+- Ejer: "Orion tilbage, ret båndet". Orion vinker nu i vinduet over glaskortet. Det malede rum fylder skærmen fra top til bund på /start (`ControlRoomBackdrop fit="cover"`), så det flade bånd bag logoet er væk. På smalle telefoner skæres lidt af side-væggene. Hjem er uændret: rummet vises helt og beskæres aldrig (ejer 9. dec.).
+- Test: `startControlRoom` var rød og er nu grøn. 13 relaterede specs er grønne, typecheck er ren. Set i 393×852 og 375×667: alt kan ses, også Privacy og Support. Skærmbillede: `start-rum-orion-10dec.png`.
+- Floot-checkpoint "Phase 2: /start room with Orion waving, painting fills the screen". Intet er publiceret.
