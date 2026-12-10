@@ -437,3 +437,21 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - Tilbageknappen går til `/`, og der er ingen synlig brand-header.
   - Check-in'en kører helt igennem til resultatet med øvelser.
 - Skærmbilleder: p4-compass-before-arrive-10dec.png (før) og p4-compass-after-arrive/result-10dec.png (efter).
+
+## 10. dec. 2026: fase 4, Clarity preview i kontrolrummets look
+
+- Ejerens valg: "Clarity preview room look (Recommended)".
+- Bygget i preview (Floot-checkpoint "Phase 4: Clarity preview in the control-room look"), kun i kontrolrummet:
+  - Det malede kontrolrum ligger bag siden, og brand-headeren er væk. Indgangsrammen har fået en ny indstilling, `brandHeader`, der gør det muligt.
+  - Øverst sidder en rund glas-tilbageknap til Hjem, ligesom på Kompasset og Udforsk. Titlen er stadig sidens eneste H1.
+  - Teksten på forsiden ligger nu på et mørkt glaspanel med guldkant, så den kan læses oven på det malede rum. Uden panelet var den svær at læse, især over konsollen.
+  - Små labels ("On this device", "Question 1 of 3", plan-overskrifter) står i guld, og spørgsmålskortene har guldkant.
+  - De tre spørgsmål, planen og den ugentlige refleksion virker som før.
+- Uden kontrolrummet er siden præcis som før, med brand-header og universet bag.
+- Test først: `helpers/controlRoomClarity.spec.tsx` (3 tests) fejlede først og er nu grøn. De 13 andre specs, der rører Clarity preview og indgangsrammen, er grønne, og typecheck er ren.
+- Målt i preview på 390×844 med testkontoen:
+  - Siden er 390 px bred uden sidescroll, og der er én H1 i serif.
+  - Der er ingen brand-header, og tilbageknappen er 48 px og går til `/`.
+  - "Begin a Clarity Session" åbner spørgsmål 1.
+- Opdaget under arbejdet, men ikke ændret: titlen får en synlig fokusramme, når siden åbner. Det er en eksisterende tilgængelighedsfunktion, som gælder både før og efter. Den venter på ejerens beslutning.
+- Skærmbilleder: p4-clarity-before/after-entry-10dec.png og p4-clarity-before/after-session-10dec.png.
