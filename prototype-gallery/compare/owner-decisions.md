@@ -373,3 +373,5 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - 17 relaterede spec-filer er grønne, og typecheck er ren.
 - Målt i preview med testkontoen: `/membership` og `/account-history` nævner ikke længere BREATH, PERFORMANCE eller CONNECT.
 - Skærmbilleder: p4-membership-before/after-10dec.png og p4-history-before/after-10dec.png.
+
+- Ejeren 10. dec.: "Vilkårene kigger vi på til sidst." Forskellen mellem app og vilkår (fire apps) og kvitteringsteksten i checkout tages op i fase 7, før publicering.
