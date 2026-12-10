@@ -333,3 +333,15 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Alle 762 spec-filer i preview (`helpers/*.spec.tsx`, inkl. 13 hook-specs) kørt i 39 batches: **762 bestod, 0 fejlede**, ingen ustabile.
 - 5 arkiverede `.txt`-kopier under `static/__dev/parked/` er bevidst ikke kørt (ikke kørbare specs).
 - Ingen filer ændret, intet checkpoint, intet publiceret.
+
+## 10. dec. 2026: de 3 fund efter fase 3
+
+- Ejerens valg: "Ret de 3 fund (Recommended)".
+- Bygget i preview (Floot-checkpoint "Phase 3 findings: Orion 44px, tablet tappable, icon defs fixed"):
+  1. Orion-knappen på Hjem: `min-width:44px`. Før var den 42×116, nu er den 44×121. Figuren er stadig centreret.
+  2. Tabletten på Hjem: højden i procent af en forælder uden fast højde blev til 0. Den bruger nu `aspect-ratio:156/118`, prototypens mål. Før var den 80×0 og kunne ikke trykkes. Nu er den 80×60 og ligger over den malede tablet.
+  3. `UniverseIcon`: det usynlige 0×0-defs-svg står nu `position:fixed` i 0,0 i stedet for `absolute`. Faste bokse giver ikke ekstra scroll-bredde, så ikonet kan ikke længere gøre en side bredere nogen steder. Rettelsen fra R3 på `.library` bliver liggende som ekstra sikring.
+- Målt på 393×852 med testkontoen: `/`, `/programmes`, `/sky`, `/arrive`, `/my-journey`, `/support`, `/account`, `/orion`, `/settings`, `/within-sleep` og `/membership` er alle 393 px brede.
+- Hjem og Udforsk ser uændrede ud, og ikonerne vises stadig.
+- Test: rettelserne er ren CSS og kan ikke testes i jsdom, så de er målt i browseren. Fem relaterede specs er grønne (universeIcon, controlRoomHome, controlRoomHomeA11y, withinTabBar og withinExploreDailyPath).
+- Skærmbillede: fund-home-after-10dec.png.
