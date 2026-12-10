@@ -473,3 +473,18 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Alle 767 spec-filer er kørt i preview i 39 bundter af 20, hook-specs inklusive. Resultat: 766 grønne og 1 rød.
 - Den røde fil, `helpers/controlRoomHome.spec.tsx`, fejlede på en timeout på 2000 ms. Det skete, mens maskinen var fuldt optaget af de parallelle bundter. Filen er kørt alene to gange bagefter, og begge gange var den grøn. Vurdering: en ustabil test under belastning, ikke en fejl i koden.
 - Ingen kode er ændret i dette trin.
+
+## 10. dec. 2026: fase 4, medlemskab i kontrolrummets guld (kun visuelt)
+
+- Ejerens valg: "Membership room look, visual only (Recommended)".
+- Udgangspunkt: siden havde allerede det malede rum, ét mørkt glaskort og en rund luk-knap fra fase 2.
+- Ændret i preview (Floot-checkpoint "Phase 4: Membership gold room look (visual only)"), kun i kontrolrummet:
+  - Kortet og de to indre paneler har fået guldkant.
+  - "Your ORIGIN membership", "Free" og "Included in membership" står i guld i stedet for grøn.
+- Bevidst ikke ændret:
+  - Luk-knappen er stadig en luk-knap og ikke en tilbageknap, fordi den lukker tilbudet.
+  - Brand-headeren er beholdt.
+  - Priser, planvalg, Subscribe, "Continue with my free account", tekster og betaling er uændrede, så betalingen forbliver parkeret.
+- Test først: en ny test i `helpers/membershipControlRoom.spec.tsx` fejlede først og er nu grøn. Den tjekker guld-markøren i rummet og fraværet af den uden rummet. De 5 medlemskabs-specs er grønne.
+- Målt i browseren: kortkanten er rgba(240,200,120,.45), panelkanten er rgba(240,200,120,.35), og labels er rgb(233,194,122). Siden er 390 px bred uden sidescroll.
+- Skærmbilleder: p4-membership-before-10dec.png og p4-membership-after-10dec.png.
