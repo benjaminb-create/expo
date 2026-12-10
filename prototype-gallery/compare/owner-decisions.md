@@ -234,3 +234,16 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Til Orion, når kontoen skal væk:** slet brugeren `3963d40c-385e-411c-b119-592b422c751a` i Supabase Auth (tdkh), og fjern dens rækker i `origin_events` og `origin_event_deliveries` samt `origin_external_identities`, `origin_profile_private.signup_attributes` og `profiles`. Claude sletter ikke selv.
 - Kontrol: login i preview virker. /membership vises med en rigtig session uden mock: priser (USD 24.99 / 179.99), Subscribe og "Continue with my free account" står på glaskortet i rummet. Der blev ikke trykket på Subscribe. Bemærk: betaling ser ud til at være åben på serveren i preview. Det hører under det parkerede betalingspunkt.
 - Skærmbilleder: `membership-real-10dec-top.png` og `-bottom.png`.
+
+## 10. dec. 2026: fase 3 R1, fast krisekort på /support
+
+- Ejerens valg: "Fast krisekort (Recommended)".
+- Bygget i preview (Floot-checkpoint "Phase 3 R1: /support crisis card"):
+  - Krisehjælpen på /support står i ét mørkt, helt uigennemsigtigt kort øverst, på alle niveauer (standard, support_route, urgent_route, practice_stop).
+  - Hvert nummer er en knap på mindst 48 px. Hele linjer (Livslinien, Samaritans og de danske 112 og Livslinien) er knapper i fuld bredde. Korte numre inde i sætningen (112, 911, 999, 000, call, text, 988) er runde knapper på 48 px.
+  - Teksten er uforandret: B-13-blokken står ord for ord, og den danske tekst er uændret. Hvert nummer findes kun én gang som link.
+  - Orions dialoger er ikke ændret; kortet gælder kun /support.
+- Afvigelse fra forslaget: der kom ikke nye etiketter som "Ring 112". Det ville have ændret den godkendte tekst og givet 112 to gange. De eksisterende links er i stedet gjort til knapper.
+- Test: helpers/supportCrisisCard.spec.tsx (først rød, så grøn). De 8 andre support- og krisetests er grønne, og typecheck er ren.
+- Skærmbilleder: support-before-10dec-top/-bottom.png og support-after-10dec-top/-bottom.png.
+- Ikke løst endnu: "Return to WITHIN" og overskriften står stadig på maleriet. Det hører til R2 (fælles slør).
