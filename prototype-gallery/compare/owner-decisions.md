@@ -178,3 +178,10 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Ejer: "Orion tilbage, ret båndet". Orion vinker nu i vinduet over glaskortet. Det malede rum fylder skærmen fra top til bund på /start (`ControlRoomBackdrop fit="cover"`), så det flade bånd bag logoet er væk. På smalle telefoner skæres lidt af side-væggene. Hjem er uændret: rummet vises helt og beskæres aldrig (ejer 9. dec.).
 - Test: `startControlRoom` var rød og er nu grøn. 13 relaterede specs er grønne, typecheck er ren. Set i 393×852 og 375×667: alt kan ses, også Privacy og Support. Skærmbillede: `start-rum-orion-10dec.png`.
 - Floot-checkpoint "Phase 2: /start room with Orion waving, painting fills the screen". Intet er publiceret.
+
+## 10. dec. 2026: fase 2, /account (logget ud) i det malede rum (kun preview)
+- Ejer valgte "/account i samme design". Log ind står i det samme rum som /start, og rummet fylder hele skærmen. Overskrift, tekst, e-mail, kodeord, Sign in og de to links (Glemt kodeord, Opret konto) står på ét mørkere glaskort. Privacy og Support står i bunden.
+- Ingen Orion på log ind-siden, så formularen har plads. Det kan ejeren ændre.
+- Logget ind er /account uændret. Med kontrolrums-flaget slået fra er siden også uændret.
+- Test: `accountControlRoom` (ny) var rød (2 af 4 fejlede) og er nu grøn. 12 konto- og indgangs-specs er grønne, typecheck er ren. Skærmbillede: `account-rum-10dec.png`. På 375×667 skal man scrolle lidt for at se Privacy og Support.
+- Floot-checkpoint "Phase 2: signed-out /account in the painted control room". Intet er publiceret.
