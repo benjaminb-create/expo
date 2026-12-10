@@ -398,3 +398,16 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - controlRoomHome-testen løb én gang tør for tid, mens maskinen var travl, men bestod, da den kørte alene.
 - Målt i preview på 390×844 med testkontoen: siden er 390 px bred uden sidescroll. Alle chips er 48 px høje, og der vises 31 kort på 4 hylder.
 - Skærmbilleder: r3-explore-after-10dec.png (før) og p4-explore-after-top/programmes/sleep-10dec.png (efter).
+
+## 10. dec. 2026: fase 4, menu-ikonerne i guld og ny rækkefølge
+
+- Ejeren 10. dec.: "Ikonerne i menuen skal være skåret ud, sådan så det kun er figuren, der er der, og så skal de være større." Derefter: "Lav dem i samme farve og vælg en farve som gør de passe godt ind i appen." Og til sidst: "Byt lige om på rækkefølgen, sådan så det først er home screen, Orion AI og My Journey."
+- Bygget i preview (Floot-checkpoint "Phase 4: gold cut-out menu icons, Home - Orion - Journey order"), kun i kontrolrummet:
+  - De tre figurer er skåret ud af deres mørke firkanter. Kun figuren er tilbage, uden kant-rester.
+  - Alle tre står i samme varme guld som appens øvrige guld (chips, overskrifter og kanter). Guldet har lys og skygge, så figurerne beholder deres dybde.
+  - I bjælken er figurerne 44 px (før 28 px), og glasbrikken bag dem er fjernet. Fanen, man står på, gløder svagt i guld, og de andre er lidt dæmpede.
+  - Rækkefølgen er nu Home Screen, Orion AI og My Journey, både i bjælken og på bordkanten på Hjem.
+- Test først: `helpers/controlRoomTabKeys.spec.tsx` (3 tests) fejlede først og er nu grøn. withinControlRoomShell og controlRoomHome er opdateret til den nye rækkefølge og var røde, før koden blev ændret. universeIcon og withinUniverseDock er også grønne, og typecheck er ren.
+- Målt i preview på 390×844: alle tre figurer i bjælken er 44×44 px på Explore, Journey og Hjem.
+- Skærmbilleder: p4-menu-keys-before-10dec.png (ejerens eget, før), p4-menu-keys-gold-sheet-10dec.png og p4-menu-keys-after-10dec.png (efter).
+- Kompasset er sat på pause, mens dette blev lavet. Før-billederne er taget: p4-compass-before-arrive/result-10dec.png.
