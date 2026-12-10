@@ -411,3 +411,13 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Målt i preview på 390×844: alle tre figurer i bjælken er 44×44 px på Explore, Journey og Hjem.
 - Skærmbilleder: p4-menu-keys-before-10dec.png (ejerens eget, før), p4-menu-keys-gold-sheet-10dec.png og p4-menu-keys-after-10dec.png (efter).
 - Kompasset er sat på pause, mens dette blev lavet. Før-billederne er taget: p4-compass-before-arrive/result-10dec.png.
+
+## 10. dec. 2026: fase 4, guld på den aktive fane
+
+- Ejerens valg: "Gold active tab (Recommended)".
+- Bygget i preview (Floot-checkpoint "Phase 4: gold active tab in the control room"), kun i kontrolrummet: den fane, man står på, har fået mørkt glas med guldglød og guldkant i stedet for den grønne kerne. Uden for kontrolrummet er den grøn som før.
+- Ændringen er ren CSS, og jsdom kan ikke se CSS, så den er målt i browseren før og efter:
+  - Før: grøn glød (168, 214, 140) og grøn kant.
+  - Efter: guldglød (240, 200, 120) og guldkant.
+- Bjælkens fire specs er stadig grønne.
+- Skærmbilleder: p4-active-tab-before-10dec.png og p4-active-tab-after-10dec.png.
