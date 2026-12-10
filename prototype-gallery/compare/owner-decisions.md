@@ -488,3 +488,12 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Test først: en ny test i `helpers/membershipControlRoom.spec.tsx` fejlede først og er nu grøn. Den tjekker guld-markøren i rummet og fraværet af den uden rummet. De 5 medlemskabs-specs er grønne.
 - Målt i browseren: kortkanten er rgba(240,200,120,.45), panelkanten er rgba(240,200,120,.35), og labels er rgb(233,194,122). Siden er 390 px bred uden sidescroll.
 - Skærmbilleder: p4-membership-before-10dec.png og p4-membership-after-10dec.png.
+
+## 10. dec. 2026: fase 4, "Back to the start" fjernet fra Clarity preview i rummet
+
+- Ejerens valg: "Remove 'Back to the start' link".
+- Ændret i preview (Floot-checkpoint "Phase 4: Clarity preview without the guest start link in the room"): linket "Back to the start" er fjernet fra forsiden og fra den ugentlige refleksion uden plan. Begge steder pegede det på `/start`, som er gæsternes velkomstside, og siden er kun for medlemmer. Den runde knap øverst går til Hjem.
+- Uden kontrolrummet er linket der stadig, uændret.
+- Test først: 2 tests i `helpers/controlRoomClarity.spec.tsx` (forsiden og den ugentlige refleksion uden plan) fejlede først og er nu grønne. Flag-off-testen tjekker, at linket stadig findes uden rummet. De 3 Clarity-specs er grønne, og typecheck er ren.
+- Browser: forsiden er 390 px bred uden sidescroll, og panelet slutter efter "Begin a Clarity Session".
+- Skærmbilleder: p4-startlink-before-10dec.png og p4-startlink-after-10dec.png.
