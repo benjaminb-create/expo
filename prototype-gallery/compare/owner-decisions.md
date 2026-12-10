@@ -375,3 +375,5 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Skærmbilleder: p4-membership-before/after-10dec.png og p4-history-before/after-10dec.png.
 
 - Ejeren 10. dec.: "Vilkårene kigger vi på til sidst." Forskellen mellem app og vilkår (fire apps) og kvitteringsteksten i checkout tages op i fase 7, før publicering.
+
+- Fuld test-kørsel efter ændringen: 764 spec-filer, 762 grønne og 2 røde. Begge røde specs låste den gamle tekst om fire apps (membershipPageFixes28 og noConnectSessionsLine). De er opdateret til ejerens beslutning og nu grønne, så alle 764 består. Floot-checkpoint "Phase 4: full suite green after membership copy".
