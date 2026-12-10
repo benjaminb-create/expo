@@ -275,3 +275,17 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - Bunden af siden ligger på sløret, og orberne er dæmpede.
 - Skærmbilleder på ejerens Mac i Desktop/ORIGIN-simulator-10dec: r12-support-1.png, r12-support-3.png, r12-support-4.png og r12-support-fs.png.
 - Bagefter blev tryk-værktøjet og simulatoren lukket ned.
+
+## 10. dec. 2026: fase 3 R4, bundafstand
+
+- Ejerens valg: "R4 bundafstand (Recommended)".
+- Målt med testkontoen i en browser på 393×852:
+  - I bunden af /sky, /within-sleep, /within-return-to-yourself og /arrive ligger intet under fanebaren. De fire andre punkter fra analysen (Sky-historik, søvn-radioer, "Start Lesson 2") kunne ikke genskabes i bunden af siderne.
+  - Det egentlige problem lå i en åben lektion (/arrive?lesson=…): den klæbende "Next page"/"Continue" (`.crDock`, sticky ved hårdkodede 124px) svævede over svarknapperne. Det gjaldt Good/Very good og Skip i check-in, Fog/Patchy, Verdict/Weather report og "Go to Take with you".
+- Bygget i preview (Floot-checkpoint "Phase 3 R4: lesson Continue no longer covers answers"):
+  - Knappen ligger nu i lektionens flow, efter indholdet og Back/Pause, og ikke længere fast på skærmen.
+  - Skallens fælles bundafstand holder knappen fri af fanebaren.
+- Konsekvens: på lange sider (for eksempel Read) skal man scrolle til bunden for at nå Continue.
+- Test: helpers/stage1LessonDockFlow.spec.tsx går lektion 1 igennem og kræver, at knappen er sidste kontrol og ikke sticky (først rød, så grøn). 12 andre lektions- og fanebar-specs er grønne, og typecheck er ren.
+- Efter rettelsen fandt målingen ingen overlap i lektionens trin.
+- Skærmbilleder: r4-lesson-before-10dec.png og r4-lesson-after-10dec.png.
