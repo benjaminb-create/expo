@@ -225,3 +225,12 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Testet på /account-create på iPhone 17: scroll gennem hele siden og tryk på Reject på cookie-arket. Begge dele virker. Hele kortet er læseligt helt ned til "Sign in to WITHIN", og konsollen med glaskuglerne ses nederst.
 - Set undervejs: ved et hurtigt svirp tegner iOS Safari et øjeblik den nederste del af kortet som tomt, sløret glas. Når siden står stille, er alt tegnet. Det er normal opførsel for backdrop-filter i Safari, ikke en fejl i siden.
 - Billederne ligger på Skrivebord/ORIGIN-simulator-10dec (account-create-1 til 4). Companion og simulator er lukket igen.
+
+## 10. dec. 2026: testkonto til preview oprettet (delt brugerdatabase)
+- Ejer valgte "Opret direkte, uden mail", efter at have fået at vide, at preview deler Supabase-projekt (tdkh) med den rigtige app.
+- Oprettet: én bruger, `within-preview-test@example.com`, id `3963d40c-385e-411c-b119-592b422c751a`. Den er allerede bekræftet, mærket `origin_test_account: true` i app-metadata, med fødselsår 1990, navnet "Preview test" og nej til analyse og marketing. Kontoen er lavet direkte i databasen, så Supabase sendte ingen bekræftelsesmail.
+- Adgangskoden står kun i sessionens kladdemappe og ikke i repoet. Ejeren kan få den på forespørgsel.
+- Triggerne ved oprettelse lavede en "member_created"-hændelse med 4 leverancer i kø (posthog, onesignal, resend, hubspot), alle med status `pending`. Der kører intet, der sender den kø: alle 40 tidligere leverancer har stået som `pending` siden 8. dec. Adressen er på example.com, et reserveret domæne, der aldrig modtager mail.
+- **Til Orion, når kontoen skal væk:** slet brugeren `3963d40c-385e-411c-b119-592b422c751a` i Supabase Auth (tdkh), og fjern dens rækker i `origin_events` og `origin_event_deliveries` samt `origin_external_identities`, `origin_profile_private.signup_attributes` og `profiles`. Claude sletter ikke selv.
+- Kontrol: login i preview virker. /membership vises med en rigtig session uden mock: priser (USD 24.99 / 179.99), Subscribe og "Continue with my free account" står på glaskortet i rummet. Der blev ikke trykket på Subscribe. Bemærk: betaling ser ud til at være åben på serveren i preview. Det hører under det parkerede betalingspunkt.
+- Skærmbilleder: `membership-real-10dec-top.png` og `-bottom.png`.
