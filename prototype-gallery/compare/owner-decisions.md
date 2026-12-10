@@ -421,3 +421,19 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - Efter: guldglød (240, 200, 120) og guldkant.
 - Bjælkens fire specs er stadig grønne.
 - Skærmbilleder: p4-active-tab-before-10dec.png og p4-active-tab-after-10dec.png.
+
+## 10. dec. 2026: fase 4, Kompasset i kontrolrummets look
+
+- Ejerens valg: "Compass in the room look (Recommended)".
+- Bygget i preview (Floot-checkpoint "Phase 4: Compass in the control-room look"), kun i kontrolrummet:
+  - Brand-headeren er skjult på `/kompasset`, ligesom på Udforsk.
+  - Øverst sidder en rund glas-tilbageknap til Hjem og titlen "The Compass" i serif. Titlen er sidens eneste H1.
+  - Svarknapperne, prikkerne til "hvor meget plads har du" og øvelseskortene har fået guldkant. "1 of 3" og "Practices for right now" står i guld.
+  - Lysrosen, Orion, glaspanelet og selve check-in'en er uændrede.
+- Uden kontrolrummet er Kompasset præcis som før.
+- Test først: `helpers/controlRoomCompass.spec.tsx` (4 tests) fejlede først og er nu grøn. De 8 specs, der renderer Kompasset eller kontrolrummets ramme, er grønne, og typecheck er ren.
+- Målt i preview på 390×844 med testkontoen:
+  - Siden er 390 px bred uden sidescroll, og der er én H1 i serif.
+  - Tilbageknappen går til `/`, og der er ingen synlig brand-header.
+  - Check-in'en kører helt igennem til resultatet med øvelser.
+- Skærmbilleder: p4-compass-before-arrive-10dec.png (før) og p4-compass-after-arrive/result-10dec.png (efter).
