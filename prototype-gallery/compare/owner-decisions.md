@@ -247,3 +247,18 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Test: helpers/supportCrisisCard.spec.tsx (først rød, så grøn). De 8 andre support- og krisetests er grønne, og typecheck er ren.
 - Skærmbilleder: support-before-10dec-top/-bottom.png og support-after-10dec-top/-bottom.png.
 - Ikke løst endnu: "Return to WITHIN" og overskriften står stadig på maleriet. Det hører til R2 (fælles slør).
+
+## 10. dec. 2026: fuld testkørsel efter R1
+
+- Alle 759 spec-filer er kørt i preview (758 eksisterende og den nye R1-test). 759 bestod, 0 fejlede.
+
+## 10. dec. 2026: fase 3 R2, fælles slør
+
+- Ejerens valg: "R2 fælles slør (Recommended)".
+- Bygget i preview (Floot-checkpoint "Phase 3 R2: shared veil over the control room"):
+  - `ControlRoomBackdrop` har fået et fælles mørkt slør, der ligger over rummet og orberne.
+  - Sløret er slået til på alle sider med appens skal, også Orion-chatten. Hjem (`/`) er undtaget og viser rummet uden slør.
+  - Ved reduceret gennemsigtighed eller høj kontrast er sløret næsten helt tæt. I tvungne farver bruges systemets baggrund.
+- Ikke ændret: siderne før login (`/start`, `/account` og `/membership` i `WithinEntryFrame`) fik deres glaskort i fase 2 og har ikke fået sløret.
+- Test: helpers/controlRoomVeil.spec.tsx (først rød, så grøn). Otte andre kontrolrum- og support-specs er grønne, og typecheck er ren.
+- Skærmbilleder: r2-support-10dec-top/-bottom.png og r2-privacy-10dec-top/-bottom.png.
