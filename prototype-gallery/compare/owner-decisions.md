@@ -206,3 +206,12 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Test: `membershipControlRoom` fik en ny test, der var rød og nu er grøn. 21 medlemskabs- og checkout-specs er grønne, typecheck er ren.
 - Skærmbillede: `membership-continue-10dec-bottom.png` (samme falske session og mock som før).
 - Floot-checkpoint "Phase 2: /membership Continue as a glass pill in the room". Intet er publiceret.
+
+## 10. dec. 2026: fase 2 set på iPhone-simulator (iPhone 17, iOS 27.2, Safari)
+- Ejer valgte "iPhone-simulator". /start, /account og /account-create er åbnet i ægte iOS Safari mod preview.
+- /start: rummet fylder skærmen, Orion vinker, kortet med Create an account og Sign in er læseligt. Cookie-arket dækker bunden, indtil man vælger, som forventet.
+- /account: hele formularen og begge links står på glaskortet, og intet rører hinanden.
+- /account-create: glasset er tæt og læseligt i ægte Safari. Den lille gennemsigtighed fra den hovedløse browser ses ikke her.
+- /membership kunne ikke ses i simulatoren, fordi siden kræver login, og der er ingen testkonto i preview. Den er kun set i den hovedløse browser med en mock.
+- Jeg kunne ikke scrolle eller trykke i simulatoren (intet tryk-værktøj installeret), så kun den øverste skærm af hver side er set.
+- Billederne ligger på ejerens Mac: Skrivebord/ORIGIN-simulator-10dec (start-, account- og account-create-iphone17.png). Simulatoren er lukket igen.
