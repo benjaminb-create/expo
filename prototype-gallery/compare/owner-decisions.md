@@ -289,3 +289,11 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Test: helpers/stage1LessonDockFlow.spec.tsx går lektion 1 igennem og kræver, at knappen er sidste kontrol og ikke sticky (først rød, så grøn). 12 andre lektions- og fanebar-specs er grønne, og typecheck er ren.
 - Efter rettelsen fandt målingen ingen overlap i lektionens trin.
 - Skærmbilleder: r4-lesson-before-10dec.png og r4-lesson-after-10dec.png.
+
+## 10. dec. 2026: R4 på iPhone-simulatoren, ikke gennemført
+
+- Ejerens valg: "Tjek R4 på iPhone-simulatoren".
+- Preview'et åbnede på iPhone 17 og nåede frem til login-siden.
+- Lektionen kræver login. Ejerens Mac afviste, at testkontoens adgangskode blev kopieret derover (sikkerhedsregel mod lækage af adgangsoplysninger). Det blev respekteret, og der blev ikke gået uden om reglen.
+- Simulatoren og tryk-værktøjet er lukket ned.
+- R4 er kun verificeret i en Chromium-browser på 393×852 (se r4-lesson-after-10dec.png).
