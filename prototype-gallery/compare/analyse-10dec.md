@@ -21,7 +21,9 @@ Vigtigt: Det, ejeren oplevede som "man kan ikke tale ordentligt med ham", var te
 - **Løsning:** Lad preview bruge samme Claude-vej som den publicerede app (`orion-call-llm`), så vi kan teste opkald før publicering. Den gamle OpenAI-bro kan slettes, ikke bare parkeres.
 - **I den publicerede app:** `call_response_unavailable` forekom 2/12 og 2/8 (4 gange i 8 dage). Årsagen i `within-orion-call-turn-stream` skal findes. Funktionen er 226 KB, så det kræver en målrettet læsning.
 
-### A2. Login lander på Profil i stedet for Hjem: rigtig fejl, årsag fundet
+### A2. Login lander på Profil i stedet for Hjem
+> **Rettet 10. dec. (fase 1):** Hypotesen nedenfor holdt ikke. En spec med kontogrænse og livscyklus slået til lander korrekt. Årsagen var, at Floot-preview'et åbner den side, der er valgt i editoren (`pages/account`). Se `plan-10dec.md`.
+
 1. `components/WithinAccountBoundary.tsx` linje 30 sætter `key={owner.identity+":"+owner.generation}` på hele sidetræet.
 2. Ved login udsender `signInOrigin` hændelsen `origin-auth-change`. Ejeren skifter fra gæst til konto, og hele siden, også `/account`, **monteres forfra**.
 3. Ved nedlukningen kører `pages/account.tsx` linje 38: `signInRequest.current?.abort()`.
@@ -69,7 +71,7 @@ Ejerens beslutning (kun Log ind, Opret, Privatliv og Support) kræver, at listen
 - **Sky:** historikken ligger under baren.
 - **`/within-sleep`:** radiovalgene står skævt.
 - **Return to Yourself:** "Start Lesson 2" ligger op ad baren.
-- **Opkaldsoverlay:** dækker baren, og Slut-knappen (697-771) overlapper bar-zonen (702-777).
+- ~~**Opkaldsoverlay:** dækker baren~~ Rettet 10. dec.: opkaldet ligger i lag 400 over baren (lag 40), så baren er skjult som i prototypen. Målingen var en ren boks-måling.
 
 ## C. Tilgængelighed (målt i browseren)
 

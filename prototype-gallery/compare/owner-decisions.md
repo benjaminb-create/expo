@@ -118,3 +118,11 @@ Owner: "Slet" (delete without moving saved items). NOT executed yet: the file is
 
 ## Old /my-journey: deletion at cutover APPROVED (9 Dec)
 Owner: "Ja, gør det i overgangen." Delete pages/my-journey.tsx (+ my-journey.module.css, the 11 importing specs, links to /my-journey) in the same change that makes the control room permanent. Saved reflections/letters/week review disappear from the UI with it (owner accepted). Not before cutover; no publish without a separate explicit yes.
+
+## 10. dec. 2026: fase 1 (login og opkald) færdig, samlet plan
+- **Login:** ingen fejl i appens kode. Floot-preview åbner den side, der er valgt i editoren. Værn-spec `withinSignInLanding` er tilføjet (grøn).
+- **Opkald i preview:** bruger nu live-appens Claude-vej (`/_api/orion-call-token`). Spec `orionCallPreviewRoute` gik fra rød til grøn. Status fra preview: `available:true`.
+- **Opkald og bar:** ingen fejl. Baren ligger under opkaldet, som prototypen siger.
+- Floot-checkpoint "Phase 1: preview call on Claude route + sign-in landing guard".
+- Samlet plan med tre spor (ret, fjern, forbedr): `plan-10dec.md`. Fase 2 (før login) er startet.
+- Til Orion: OpenAI-funktionerne i Supabase kan nu deaktiveres og slettes (se planen).
