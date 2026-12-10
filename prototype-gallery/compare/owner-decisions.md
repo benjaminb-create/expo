@@ -297,3 +297,16 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Lektionen kræver login. Ejerens Mac afviste, at testkontoens adgangskode blev kopieret derover (sikkerhedsregel mod lækage af adgangsoplysninger). Det blev respekteret, og der blev ikke gået uden om reglen.
 - Simulatoren og tryk-værktøjet er lukket ned.
 - R4 er kun verificeret i en Chromium-browser på 393×852 (se r4-lesson-after-10dec.png).
+
+## 10. dec. 2026: fase 3 R5 og R6, tilgængelighed
+
+- Ejerens valg: "Videre til R5+R6 (Recommended)".
+- R5 er bygget i preview (Floot-checkpoint "Phase 3 R5: Home H1 + 44px card buttons"):
+  - Hjem har fået én H1, "Home". Den er skjult for øjet, så rummet ser ud som i prototypen, men skærmlæsere kan finde den.
+  - Kortenes knapper til at vende, gemme og dele er nu 44×44 i stedet for 40×40.
+  - Målt i browseren: før var 630 kortknapper under 44 px, efter er der 0.
+- Fundet, men ikke rettet (uden for R5): Orion-figuren er en knap på 42×116, og tabletten er en knap på 80×0 med højden 0. Det afventer ejerens valg.
+- R6 er tjekket uden ændring: tekstfeltet på `/orion` har allerede en skjult `<label for="orion-message">` ("Your message"). Analysens "skal bekræftes" er nu bekræftet.
+- Test: helpers/controlRoomHomeA11y.spec.tsx (først rød, så grøn). Fire andre kontrolrum-specs er grønne, og typecheck er ren.
+- Størrelsen på 44 px er CSS og kan ikke testes i jsdom, som ikke beregner layout. Den er derfor målt i browseren.
+- Skærmbillede: r5-home-after-10dec.png. Hjem ser uændret ud.
