@@ -507,3 +507,16 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Test først: den nye `helpers/editorialImageWeight.spec.tsx` (alle billeder er .webp, ingen er .png, og de 10 er forskellige) fejlede først og er nu grøn. Testen af akademiets forsider peger nu på de nye filnavne. Sammen med 9 andre relaterede specs er der 11 grønne. Typecheck er ren.
 - Browser: alle 10 filer svarer 200 som image/webp. På `/family-relationships` indlæses hænder-billedet i 1536×1024 med 163 KB, hvor det før var ~2–3 MB.
 - Skærmbillede: p5-images-after-10dec-family-relationships.png.
+
+## 10. dec. 2026: fase 5, Hjem-kortbunken tegner kun knapper ved kortet i syne
+
+- Ejerens valg: "Home carousel: render visible cards only (Recommended)".
+- Målt først: 630 af Hjems 669 knapper og links var vend, gem og del på alle 210 refleksionskort på én gang.
+- Ændret i preview (Floot-checkpoint "Phase 5: Home card stack renders buttons only near the card in view"): alle 210 kort ligger stadig i bunken med billede, citat til skærmlæsere og nummer "x / 210". Knapperne til vend, gem og del findes kun på kortet i syne og dets to naboer og flytter med, når man swiper. Udseende og funktion er uændrede.
+- Test først: den nye `helpers/controlRoomDeckWindow.spec.tsx` (knapper kun ved kortet i syne, de flytter med ved swipe, alle kort er der stadig) fejlede først og er nu grøn. I `helpers/controlRoomHome.spec.tsx` swiper vende-testen nu hen til kortet først. Alle 3 Hjem-specs er grønne, og typecheck er ren.
+- Målt i browseren på Hjem:
+  - Knapper og links: fra 669 til 45.
+  - Elementer på siden: fra ca. 4.600 til ca. 1.460.
+  - JS-hukommelse: fra 179–186 MB til 156 MB.
+  - Efter swipe til kort 21 har kortet alle tre knapper synlige, og "Del" åbner delearket.
+- Skærmbilleder: p5-deck-after-10dec-card1.png og p5-deck-after-10dec-card21.png. Udseendet er det samme som før.
