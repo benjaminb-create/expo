@@ -1002,3 +1002,9 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Vigtigt: kortet findes kun på den ældre universe-forside. I produktion er kontrolrummet altid slået til, så ændringen ses kun i preview med kontrolrummet slået fra. Skærmbilledet er taget sådan.
 - Test først (rød, så grøn). 16 relaterede testfiler består, inklusive testen "kun én Orion på Hjem", og typecheck er ren. Kvalitetstjek run-11dec-ws5: PASS (13 sider, 0 blokerende).
 - Floot-checkpoint: "Waiting for you: quiet line with a faint star, no box in a box". Skærmbillede: universe-waiting-quiet-star-11dec.png.
+
+## 11. dec · Kortlægning: hvad lever kun på den gamle forside?
+- Ejerens valg: "Map old-Home-only parts (Recommended)". Ingen kodeændringer.
+- Fund: i produktion er kontrolrummet altid slået til, og dets bjælke har kun Home Screen, Orion AI og My Journey. Dagens rytme (Today-tjeklisten), Himlen, Kompas-tjek ind, Observatoriet og Explore har derfor ingen direkte vej fra kontrolrummet.
+- L5 og T3 fra i dag ses kun på den gamle forside. L4 virker, men Himlen kan ikke nås.
+- Detaljer: old-home-only-map-11dec.md. Venter på ejerens beslutning, før der udgives.
