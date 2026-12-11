@@ -911,7 +911,7 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Ejerens valg: "Wire in universe states (Recommended)".
 - Bygget i preview (ikke live), bag universe-flaget:
   - Indlæsning med universets stjernehimmel: programsiden (L1), dagens tanke (L2), åbning af profil (L3).
-  - Tom tilstand i biblioteket (T1), med den eksisterende "Clear filters"-knap. Bemærk: under universet ligger søgningen i et skjult panel på /programmes, så denne tilstand ses ikke live endnu.
+  - Tom tilstand i biblioteket (T1), med den eksisterende "Clear filters"-knap. Søgningen ligger i skuffen "Full catalogue" på /programmes (lukket som standard, fra fase 4). Først troede jeg, den var skjult, men det var mit testscript, der klikkede forkert. Den virker live. Billede: universe-states-11dec-library-empty.png.
   - Tom himmel (T2): én sætning og knappen "Find today's practice". Billede: universe-states-11dec-sky-empty.png.
 - Test skrevet først (rød, derefter grøn): helpers/universeStatesWiring.spec.tsx + withinSkyPage. 26 relaterede testfiler grønne, typecheck rent, kvalitetstjek PASS (gates/run-11dec-us1-report.json).
 - Ikke rørt: krise/sikkerhed, Orion-chat, support, betaling.
