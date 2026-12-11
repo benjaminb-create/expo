@@ -1312,6 +1312,6 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - Kun live WITHIN-abonnementer, der tilhører netop den slettede bruger, kan opsiges.
   - Nøglen er den samme som i A, så intet opsiges to gange.
   - Betalingsregistret får intet skrevet.
-- **Test:** Den nye testfil var rød først og er grøn nu. 19 relaterede testfiler er grønne, og typecheck er ren. Der er lavet checkpoint.
+- **Test:** Den nye testfil var rød først og er grøn nu. 19 relaterede testfiler er grønne. Fuld kørsel: 787 af 787 grønne (`gates/full-suite-11dec-safety-net.md`). Typecheck er ren, kvalitetstjekket (ws20) er bestået på 13 sider, og der er lavet checkpoint.
 - **Uændret:** Intet er udgivet. Stripe og Supabase er kun kaldt af falske test. Databasen er ikke ændret. Intet er synligt for brugerne, så der er ikke taget billeder.
 - **Vigtigt hul:** ALERT-linjerne havner kun i serverloggen. Ingen får besked automatisk, før der er valgt en måde at blive varslet på.

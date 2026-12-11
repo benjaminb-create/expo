@@ -286,6 +286,6 @@ Claude har kørt SELECT-forespørgsler på Supabase-projektet tdkh. Intet er æn
 | Allerede opsagt | Ingen handling. Der kommer kun en ALERT, hvis der blev trukket penge. |
 | Registret | Webhooken skriver stadig intet i betalingsregistret for en slettet bruger. |
 | ALERT-linjerne | De nævner kun Stripes hændelses-id og -type. Der står ingen bruger-, kunde- eller abonnements-id i dem. |
-| Test | Den nye testfil var rød først og er grøn nu. Den gamle webhook-test har fået et svar fra Supabase Auth i sit falske netværk. 19 relaterede testfiler er grønne, og typecheck er ren. |
+| Test | Den nye testfil var rød først og er grøn nu. Den gamle webhook-test har fået et svar fra Supabase Auth i sit falske netværk. 19 relaterede testfiler er grønne. Fuld kørsel: 787 af 787 grønne (`gates/full-suite-11dec-safety-net.md`). Typecheck er ren. |
 | Ikke gjort | Intet er udgivet. Stripe og Supabase er kun kaldt af falske test. Databasen er ikke ændret. |
 | Stadig åbent | **ALERT-linjerne havner kun i serverloggen. Ingen får besked automatisk** (spørgsmål 5). Oprydningen efter 14 dage tjekker stadig ikke Stripe. |
