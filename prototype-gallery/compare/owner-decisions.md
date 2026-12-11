@@ -992,3 +992,13 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Test først (rød, så grøn). 16 relaterede testfiler består, og typecheck er ren. Kvalitetstjek run-11dec-ws4: PASS (13 sider, 0 blokerende).
 - Intet skærmbillede: ventetilstanden varer højst 1,2 sekunder og er kun tjekket med test.
 - Floot-checkpoint: "Sky waits with drifting stars; Home drops the saved-places line under the universe".
+
+## 11. dec · "Waiting for you": stille linje med en svag stjerne, ingen boks i boksen (T3)
+- Ejerens valg: "T3: remove box-in-box (Recommended)" og derefter "Small faint star instead".
+- Når intet venter, viser kortet nu den fælles tomme tilstand i en ny "inline"-udgave, uden egen baggrund, kant eller luft. Glaskortet får derfor ingen boks indeni.
+- Linjen er markeret med en lille, svag guldstjerne i stedet for Orion, så Hjem fortsat kun har én Orion (ejerens regel fra 8. dec.). Stjernen er pynt og bliver ikke læst op.
+- Ingen knap: der mangler ikke noget, så der er intet trin at foreslå.
+- Kun med universet slået til. Med det slået fra er linjen som før.
+- Vigtigt: kortet findes kun på den ældre universe-forside. I produktion er kontrolrummet altid slået til, så ændringen ses kun i preview med kontrolrummet slået fra. Skærmbilledet er taget sådan.
+- Test først (rød, så grøn). 16 relaterede testfiler består, inklusive testen "kun én Orion på Hjem", og typecheck er ren. Kvalitetstjek run-11dec-ws5: PASS (13 sider, 0 blokerende).
+- Floot-checkpoint: "Waiting for you: quiet line with a faint star, no box in a box". Skærmbillede: universe-waiting-quiet-star-11dec.png.
