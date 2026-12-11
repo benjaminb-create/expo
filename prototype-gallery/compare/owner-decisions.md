@@ -588,3 +588,27 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - Tilbage står kun linket "Help & support" midt i sætningen på /clarity-preview (20 px højt). Det er et link inde i løbende tekst, og den slags er undtaget fra WCAG's krav om trykflader. Derfor blokerer det ikke.
 - Baseline er opdateret med den nye kørsel (`gates/baseline-11dec`).
 - Skærmbilleder: p6-fix-before/after-11dec-support, -arrive og -clarity-preview.
+
+## 11. dec. 2026: fase 7, oprydning og tjekliste til Orion
+
+- Ejerens valg: "Start phase 7: cleanup + device checklist (Recommended)". Derefter skrev ejeren "Ja til dem alle sammen".
+- **Oprydning, spor 2 punkt 7:** den parkerede OpenAI-bro er slettet fra preview. Det drejer sig om disse 7 filer:
+  - `helpers/orionRegionalVoiceBridge`
+  - `endpoints/orion-speech-http`
+  - `endpoints/orion-speech-direct/chat/completions`
+  - `endpoints/__dev/orion-call-preview-token`
+  - `endpoints/__dev/orion-openai-readiness`
+  - `endpoints/__dev/orion-openai-smoke`
+  - `endpoints/__dev/orion-openai-provider-smoke` (74 KB)
+- **Hvorfor det er sikkert:** ingen side eller komponent kaldte filerne. Broen svarede altid 503. Opkald i preview går via `/_api/orion-call-token` ligesom live (fase 1b).
+- **Test:** en jsdom-test kan ikke bevise, at en fil er væk. Derfor er sletningen kontrolleret på andre måder:
+  - en søgning finder ingen henvisninger tilbage,
+  - typecheck er ren,
+  - `packageBBatch1.spec` er opdateret og grøn, og den sidste udfasede rute (transcription) svarer stadig "retired" uden netværk,
+  - de to opkalds-specs (`orionCallFirstOpening` og `orionLiveCallGiveUp`) er grønne.
+- **Bevidst ikke rørt:** `recoverableHttp`-sporet i `orionLiveCall` og `orionRecoverablePreview`. De bruges af `__dev/orion-audio-qa` og er dækket af tests, og de er en del af selve opkaldskoden. Det kan fjernes senere i en separat runde.
+- **Punkt 8 (slet `/my-journey` ved cutover):** venter på ejerens beslutning. Siden bruges stadig 40+ steder, og det gamle kort-uden-kontrolrum-flow bruger den.
+- **Tjekliste til Orion:** `orion-device-checklist-11dec.md` har 31 punkter i 10 afsnit til en rigtig iPhone. Hverken preview-link eller adgangskode står i filen.
+- Floot-checkpoint: "Phase 7: remove the parked OpenAI bridge and dev routes".
+- **Kvalitetstjek efter oprydningen:** GATE: PASS. Alle 13 sider er rene i axe, ingen har sidescroll, og alle afviger 0 % fra baseline. Oprydningen har altså ikke ændret noget synligt.
+- Skærmbilleder: p7-cleanup-before/after-11dec-orion.png.
