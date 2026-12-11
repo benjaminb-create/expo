@@ -1,5 +1,5 @@
--- DRAFT, NOT APPLIED (11 Dec 2026). Applying it changes the live tdkh database and needs the owner's explicit yes.
--- Purpose: yearly renewal reminder (helpers/withinRenewalReminder.tsx + helpers/renewalReminderJob.tsx in Floot), OFF.
+-- APPLIED 11 Dec 2026 with the owner's yes ("Create the reminder tables"), migration "within_renewal_reminders" on tdkh.
+-- Verified: 0 rows, RLS on, anon/authenticated have no access, service_role can execute; claim/release tested inside a rolled-back block.
 -- One reminder per subscription and billing period. Service role only; no access for anon/authenticated.
 
 create table if not exists origin_billing_private.within_renewal_reminders (

@@ -1,6 +1,6 @@
 # Påmindelse før årsfornyelse — tekst GODKENDT af ejeren 11. dec 2026 ("Approve our text")
 
-Status i koden: `RENEWAL_REMINDER_COPY_STATUS = "approved"`. Mailen sendes stadig ikke: funktionen er slukket (`WITHIN_RENEWAL_REMINDER_ENABLED = false`), og databasen er ikke oprettet.
+Status i koden: `RENEWAL_REMINDER_COPY_STATUS = "approved"`. Mailen sendes stadig ikke: funktionen er slukket (`WITHIN_RENEWAL_REMINDER_ENABLED = false`), men databasen er oprettet.
 
 Hvornår: én gang pr. årsabonnement pr. periode, 14–17 dage før fornyelsen (vilkår v9: "mindst 14 dage før fornyelsesopkrævningen"). Kun aktive årsplaner, der ikke er opsagt. Månedsplaner får ingen.
 
@@ -41,4 +41,4 @@ Eksempel: fornyelse 15. januar 2027, sidst betalt DKK 599,00 / EUR 79.00.
 1. Teksten: GODKENDT 11. dec.
 2. Beløbet er det, kunden betalte sidst (fakturaens `amount_paid`). Hvis prisen ændres, skal teksten have en ekstra sætning (prisændring kræver særskilt varsel).
 3. Alternativ: Stripe kan selv sende en fornyelsespåmindelse (Indstillinger → Billing → "Send emails about upcoming renewals", antal dage vælges). Så skal vores egen mail IKKE også tændes, ellers får kunden to.
-4. Databasen (`renewal-reminder-migration-draft-11dec.sql`) er kun et udkast og er ikke kørt.
+4. Databasen er oprettet 11. dec (migration `within_renewal_reminders`).

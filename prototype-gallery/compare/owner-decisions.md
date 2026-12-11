@@ -1211,3 +1211,9 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Gjort (kun preview):** teksten er markeret som godkendt i koden (`RENEWAL_REMINDER_COPY_STATUS = "approved"`). Ændres ordlyden senere, skal den godkendes igen.
 - **Stadig slukket:** `WITHIN_RENEWAL_REMINDER_ENABLED = false`. Jobbet er ikke registreret som planlagt job, og databasen (`renewal-reminder-migration-draft-11dec.sql`) er ikke oprettet. Der sendes ingen mails.
 - **Test:** testen blev først ændret til at kræve "approved" og var rød. Efter ændringen i koden er den grøn. 3 spec-filer er grønne, og typecheck er ren. Stripes egen påmindelse skal derfor IKKE tændes.
+
+## 11. dec. – Påmindelse før årsfornyelse: databasen er oprettet
+- **Ejerens valg:** "Create the reminder tables".
+- **Gjort (live database, kun tilføjelser):** migrationen `within_renewal_reminders` er kørt på tdkh. Den har oprettet én ny, tom, privat tabel (`origin_billing_private.within_renewal_reminders`) og tre funktioner: find de abonnementer, der snart fornyes, "claim" og "release". Eksisterende data er ikke rørt.
+- **Tjekket:** tabellen er tom (0 rækker) og har rækkesikkerhed slået til. Hverken anonyme eller loggede brugere har adgang; kun serveren har. Et testkald inde i en blok, der blev rullet tilbage, viste det rigtige: første claim gav ja, andet claim gav nej (ingen dobbeltmail), og efter release gav et nyt claim ja igen. Bagefter var der stadig 0 rækker. Der er 0 abonnementer i dag.
+- **Stadig slukket:** `WITHIN_RENEWAL_REMINDER_ENABLED = false`, og jobbet er ikke registreret som planlagt job. Der sendes ingen mails. Tilbage før påmindelsen kan gå live: din tænding og en udgivelse.
