@@ -1052,3 +1052,23 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Test først (rød, så grøn). 11 relaterede testfiler består, og typecheck er ren. Kvalitetstjek run-11dec-ws8: PASS (13 sider, 0 blokerende).
 - Skærmbilledet er taget i preview med et gæstelys lagt ind i den midlertidige browser. Der er ikke trykket på knapperne, og intet er gemt på testkontoen.
 - Floot-checkpoint: "Control-room Home offers once to add First Light guest lights". Skærmbillede: control-room-first-light-adopt-11dec.png.
+
+## 11. dec · Breve til mig selv kan nu skrives og åbnes igen (My Journey), og Home siger til, når et brev er klar
+- Ejerens valg: "Move letters notice (Recommended)", "Letters in My Journey (Recommended)", "Card at the end (Recommended)" og "Home, under greeting (Recommended)".
+- Fundet: brevskærmen ("A letter to myself") fandtes, men lå ikke på nogen side. Brevene kunne derfor hverken skrives eller åbnes i appen.
+- My Journey slutter nu med et glaskort, som indeholder den eksisterende brevskærm (efter "Saved"). Kortet har id "letters".
+- Home viser en stille linje under hilsenen, når et brev er klar og ikke åbnet: "A letter from you is ready" / "{n} letters from you are ready" + "Open in My Journey →". Linjen fører til /arrive#letters.
+  - Linjen tæller kun. Den viser aldrig brevets ord eller dato.
+  - Den vises kun for loggede ind og er tavs ved fejl.
+  - Teksten er den godkendte fra den gamle forside. Der er ingen ny tekst.
+- Gæstelys-tilbuddet og brevlinjen deler nu én kolonne under hilsenen, så de aldrig ligger oven i hinanden.
+- Test først (rød, så grøn): ny controlRoomLetters (3 tests). 16 relaterede testfiler består, og typecheck er ren.
+- Skærmbillede: journey-letters-card-11dec.png. Brevlinjen på Home er ikke fotograferet, fordi testkontoen ikke har et klar brev, og jeg gemmer ikke data på den. Den er dækket af testen.
+- Floot-checkpoint: "Letters to myself: card at the end of My Journey; quiet ready-letter line on Home".
+
+## 11. dec · About Orion: luft i siderne (ekstra opgave)
+- Ejerens valg: "About Orion side padding".
+- Alt under overskriften i About Orion-arket gik helt ud til kanten. Nu har hver del samme margen som overskriften (24 px), og der er luft i bunden. Det gælder også arket på den gamle forside.
+- Rød/grøn: Test-runneren indlæser ikke CSS, så margenen er målt i den rigtige preview-browser (measure-about.js). Før: overskrift 25 px, delene 1 px (rød). Efter: alle 25 px i begge sider (grøn). 4 relaterede testfiler består.
+- Floot-checkpoint: "About Orion sheet keeps the header's 24px side margin". Skærmbillede: profile-about-orion-sheet-margin-11dec.png.
+- Kvalitetstjek run-11dec-ws9 (efter begge ændringer): PASS (13 sider, 0 blokerende).
