@@ -649,3 +649,5 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Til Orion, før udgivelse:**
   - få en jurist til at læse v9,
   - giv generatoren til bekræftelsesmailen samme rettelse.
+- **Rettelse efter test i preview:** `/account-withdraw` viste "siden findes ikke" for besøgende uden login. Siden er nu registreret, så de sendes til log-ind (test først: rød → grøn). For et medlem viser den e-mail og modelblanket.
+- **Kvalitetskontrol run-11dec-v9:** PASS, 13 sider. /terms viser v9 og hverken "First light" eller "CONNECT".
