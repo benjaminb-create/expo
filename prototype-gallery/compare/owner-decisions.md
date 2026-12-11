@@ -555,3 +555,23 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Test først: den nye `helpers/universePlateLoading.spec.tsx` fejlede først, fordi funktionerne ikke fandtes, og er nu grøn. Sammen med 5 relaterede universe-specs er der 6 grønne. Typecheck er ren.
 - Browser: en frisk indlæsning af Kompasset henter nu kun én plade (181 KB) i stedet for fire (ca. 625 KB). Orions plade hentes først, når man går til Orion. Under rejsen ses himlen og ikke en tom skærm. Der var 0 sidefejl.
 - Skærmbilleder: p5-oneplate-after-11dec-kompasset.png og p5-oneplate-after-11dec-travel.png.
+
+## 11. dec. 2026: fase 6, fuld specsuite og nyt kvalitetstjek
+
+- Ejerens valg: "Start phase 6: full suite + quality gates (Recommended)".
+- **Fuld specsuite:**
+  - Alle 771 spec-filer bestod i 39 kørsler af 20: 771 grønne, 0 røde og 0 ustabile. To kørsler meldte først "VM busy", men gav 20/20 grønne, da de var færdige.
+  - Typecheck er ren.
+- **Nyt kvalitetstjek:** `prototype-gallery/compare/gates/quality-gate.js` åbner 13 nøglesider som iPhone med reduceret bevægelse: 3 før login og 10 efter. Per side:
+  - tager det et skærmbillede og sammenligner det med en baseline,
+  - kører axe (WCAG 2.1 A/AA),
+  - tjekker for sidescroll,
+  - lister trykflader under 44 px.
+  - Adgangskoden læses kun fra miljøet og ligger ikke i filen.
+  - Første baseline ligger i `gates/baseline-11dec`.
+- **Resultat af første kørsel:**
+  - 12 af 13 sider er rene i axe, og ingen sider har sidescroll.
+  - Fund 1 (blokerende): på `/clarity-preview` kan linket "Help & support" kun skelnes fra teksten på farven (axe `link-in-text-block`, serious).
+  - Fund 2: på `/support` er nummerknapperne i teksten (112, 911, 999, 000, call, text, 988) 36 px høje. Planens mål (R1) er mindst 44 px på krisesiden. WCAG-minimum er 24 px.
+  - Fund 3: på `/arrive` er knappen "Stage 1 · Arrive" 30 px høj.
+- Ingen kode er ændret i dette trin. Rettelserne afventer ejerens valg.
