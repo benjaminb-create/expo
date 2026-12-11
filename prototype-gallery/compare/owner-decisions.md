@@ -1150,3 +1150,10 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Plan-udkast:** `payment-plan-draft-11dec.md` (kun læsning af kode og noter).
 - **Status (kun læsning):** checkout er slået til med live Stripe-nøgle. Den udgivne medlemskabsside viser priser og "Subscribe". Siden lover stadig "all four ORIGIN apps … CONNECT", som ikke passer med vilkår v9. Se planens afsnit 6.
 - **Intet ændret.** Ingen Stripe-kald, der skriver, og ingen ændring i flag, pris eller checkout.
+
+## 11. dec. – Betaling: checkout lukket, tekster rettes
+- **Ejerens valg:** "Close + fix texts".
+- **Gjort (live, kun ét flag):** `origin_bundle_private.settings.checkout_enabled` sat fra `true` til `false` i tdkh. Intet andet er ændret: ingen priser, ingen Stripe-ændringer, ingen kunder eller abonnementer rørt. Eksisterende medlemmer beholder adgang; webhook og portal (opsig/administrér) virker stadig.
+- **Bekræftet:** `inspectOriginBundleReadiness` viser `checkoutEnabled: false`. Den udgivne /membership viser ikke længere priser eller "Subscribe".
+- **Genåbning:** samme flag sættes til `true` igen, når ejeren har godkendt de nye tekster og sagt ja.
+- **Næste:** medlemskabstekst og købskvittering rettes til vilkår v9 (kun WITHIN) i preview, test-først.
