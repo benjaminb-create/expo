@@ -1091,3 +1091,25 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   4. Gemte kort
   5. Sprog på Home
 - De flyttede tests skrives som nye kontrolrums-testfiler. De gamle tests bliver stående, indtil de gamle forsider fjernes.
+
+## 11. dec · De gamle forsiders tests er flyttet til kontrolrummet
+- 29 tests ligger nu i fem kontrolrums-testfiler:
+  - controlRoomTodaySheet (8)
+  - controlRoomHomeMoved (8)
+  - controlRoomContinue (5)
+  - controlRoomTabBar (3)
+  - controlRoomAboutOrion (4 nye)
+- Testene dækker bl.a.:
+  - tavlens Today-ark (rækkefølge, ingen dagstæller, intet "Welcome back")
+  - at en læsning kun tælles én gang
+  - at en gæst hverken sender eller gemmer noget
+  - at brevlinjen er tavs ved fejl og aldrig viser brevets ord
+  - fejlbeskeden når et kort ikke kan gemmes
+  - Fortsæt-knappen
+  - hvilken fane der er markeret på hver side
+  - About Orion: én AI-linje, ingen pause-knap, gæstens vej til login og intet fra den forrige person efter kontoskift
+- Testene beskriver adfærd, der allerede findes. De bestod derfor med det samme, og der blev ikke fundet nye huller.
+- Ingen app-kode er ændret i dette trin. De gamle tests bliver stående, indtil de gamle forsider fjernes.
+- Tjekket af mig selv: 10 kontrolrums-testfiler består, og typecheck er ren.
+- Floot-checkpoint: "Old-Home tests moved to the control room (29 tests, 5 spec files)".
+- Ekstra: et referencebillede af Orion v3 (hel figur og ansigt) er gemt som orion-v3-full-body-and-face.png. Det er klippet fra appens egen figurside.
