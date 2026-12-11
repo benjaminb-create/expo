@@ -1217,3 +1217,10 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Gjort (live database, kun tilføjelser):** migrationen `within_renewal_reminders` er kørt på tdkh. Den har oprettet én ny, tom, privat tabel (`origin_billing_private.within_renewal_reminders`) og tre funktioner: find de abonnementer, der snart fornyes, "claim" og "release". Eksisterende data er ikke rørt.
 - **Tjekket:** tabellen er tom (0 rækker) og har rækkesikkerhed slået til. Hverken anonyme eller loggede brugere har adgang; kun serveren har. Et testkald inde i en blok, der blev rullet tilbage, viste det rigtige: første claim gav ja, andet claim gav nej (ingen dobbeltmail), og efter release gav et nyt claim ja igen. Bagefter var der stadig 0 rækker. Der er 0 abonnementer i dag.
 - **Stadig slukket:** `WITHIN_RENEWAL_REMINDER_ENABLED = false`, og jobbet er ikke registreret som planlagt job. Der sendes ingen mails. Tilbage før påmindelsen kan gå live: din tænding og en udgivelse.
+
+## 11. dec. – Testkataloget i Stripe: virker, og fejlsøgning er forbedret
+- **Ejerens valg:** "Fix the catalogue job".
+- **Fundet:** fejlen `monthly:price_count` stammer fra en note fra starten af december. I dag melder både preview og den udgivne app, at testkataloget er klar: månedspris USD 24.99 og årspris USD 179.99, moms inkluderet. Begge tjek var rene læsninger, og intet blev ændret.
+- **Forbedret (kun preview):** fejlbeskeden siger nu, hvor mange priser der passer, fx `monthly:price_count:0` eller `:2`. Ved fejl skriver serveren et sikkert resumé af testkataloget i loggen: beløb, valuta, interval, entitlement, moms og tilstand. Den skriver aldrig pris-id'er, nøgler eller kundedata. Næste fejl kan derfor findes med det samme.
+- **Test:** 2 nye tests var røde først (manglende funktion) og er grønne nu. `withinStripeTestCatalog` og `flootAppExports` er grønne, og typecheck er ren.
+- **Ingen live Stripe:** ingen skrivning og ingen live-nøgle er brugt. Den udgivne app får forbedringen først ved næste udgivelse.
