@@ -682,3 +682,14 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - Typecheck er ren.
   - Kvalitetskontrollen run-11dec-promise bestod (PASS, 13 sider). /membership er uændret (diff 0), som forventet.
 - **Ikke rørt, kræver ejerens beslutning:** Profilens APPS-række viser BREATH, PERFORMANCE og CONNECT som "Coming soon" (ejerens valg 9. dec.). Orion-velkomsten nævner også BREATH og PERFORMANCE.
+
+## 11. dec. 2026: Orions velkomst nævner kun WITHIN
+
+**Ejerens valg:** "Keep 'Coming soon' row". Profilens APPS-række (BREATH, PERFORMANCE og CONNECT som "Coming soon") bliver, og kun Orions velkomst rettes.
+
+- **Før:** "Rolig vejledning til mønstre, næste skridt og valg mellem WITHIN, BREATH, PERFORMANCE og RESET — aldrig diagnose eller akut hjælp."
+- **Efter:** "Rolig vejledning til mønstre og næste skridt i WITHIN — aldrig diagnose eller akut hjælp." Rettet på alle 4 sprog.
+- **RESET:** forsvinder også fra sætningen, fordi den var en del af samme opremsning. Det følger beslutningen fra 8. dec. om, at Stage 1 erstatter RESET.
+- **Test:** ny test i `withinOrionWelcome` (rød → grøn). 20 relaterede testfiler er grønne, og typecheck er ren.
+- **Screenshot:** `p7-welcome-after-11dec-profile.png`, logget ind som testkontoen. Der er intet før-billede; før-teksten står ovenfor.
+- **Fundet, ikke rørt (kræver ejerens beslutning):** Orions øvrige tekster i `helpers/orionCopy.tsx` nævner stadig "WITHIN, BREATH, PERFORMANCE og RESET". Det drejer sig om 3 tekster på hvert af de 4 sprog.
