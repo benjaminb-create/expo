@@ -1,0 +1,13 @@
+{"min":0,"liveMB":139,"afterGcMB":138,"totalMB":141,"nodes":3010,"listeners":800}
+{"min":1,"liveMB":176,"afterGcMB":142,"totalMB":145,"nodes":3025,"listeners":798}
+{"min":2,"liveMB":179,"afterGcMB":143,"totalMB":146,"nodes":3112,"listeners":810}
+{"min":3,"liveMB":152,"afterGcMB":139,"totalMB":143,"nodes":3025,"listeners":798}
+{"min":4,"liveMB":147,"afterGcMB":131,"totalMB":135,"nodes":741,"listeners":311}
+{"min":5,"liveMB":133,"afterGcMB":132,"totalMB":137,"nodes":1152,"listeners":333}
+{"min":6,"liveMB":164,"afterGcMB":132,"totalMB":137,"nodes":788,"listeners":358}
+{"min":7,"liveMB":150,"afterGcMB":135,"totalMB":139,"nodes":1306,"listeners":395}
+{"min":8,"liveMB":149,"afterGcMB":140,"totalMB":143,"nodes":3025,"listeners":798}
+{"min":9,"liveMB":176,"afterGcMB":141,"totalMB":144,"nodes":3112,"listeners":810}
+{"min":10,"liveMB":177,"afterGcMB":141,"totalMB":144,"nodes":3025,"listeners":798}
+{"min":10,"liveMB":141,"afterGcMB":141,"totalMB":144,"nodes":3025,"listeners":798}
+page errors: 0 []

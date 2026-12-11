@@ -535,3 +535,11 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Browser: Kompasset henter de nye filer, og de gamle bliver ikke hentet. Det gælder både med og uden kontrolrummet.
 - Fundet undervejs (ikke ændret): Kompasset henter alle fire universplader på én gang, ca. 625 KB, selvom det kun viser én. Det er et muligt næste punkt.
 - Skærmbilleder: p5-rose-after-10dec.png og før/efter-nærbillederne p5-rose-before-after-10dec.png, p5-plate-explore-before-after-10dec.png og p5-plate-journey-before-after-10dec.png.
+
+## 10.–11. dec. 2026: fase 5, hukommelse efter 10 minutters brug
+
+- Målt i preview som iPhone med testkontoen i 10 minutter. Turen gik rundt mellem Hjem (med swipes i kortbunken), Orion, Min rejse, Kompasset og Programmer. Hukommelsen blev målt hvert minut, både før og efter oprydning (garbage collection).
+- Resultat: efter oprydning startede den på 138 MB og sluttede på 141 MB. Den er flad, så der er ingen læk. Det højeste var 179 MB før oprydning.
+- Målet var under 300 MB, og det er nået. Den tidligere analyse målte 688 MB.
+- Antallet af elementer og event listeners vender tilbage til samme niveau, hver gang man er på Hjem: 3.025 elementer og 798 listeners. Der var 0 sidefejl.
+- Ingen kode er ændret i dette trin. Rådata: p5-heap-10min-10dec.txt.
