@@ -1264,3 +1264,15 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Forsidetesten (`withinUniverseHome`):** Kortene blandes tilfældigt, og når kort 32 ("I can tell a friend I missed them.") lå øverst, slog forbuddet mod "missed" alarm. Testen kører nu altid med kort 32 øverst. Det gav rødt hver gang, før testen blev rettet. Forbuddet mod fraværssprog som "streak", "missed" og "we miss you" gælder nu appens egne tekster og ikke kortenes citater. Kortteksten er uændret. Testen er grøn.
 - **Filmtesten (`withinInstructionFilm`):** Testen startede anden lyd, før videoen var klar til at reagere. Den venter nu på det, ligesom en anden test i samme fil allerede gjorde. Fejlen kunne ikke genskabes på kommando, fordi den kun opstod af og til. Testen er grøn.
 - Typecheck er ren, og der er lavet checkpoint. Der er ikke ændret noget i appens kode.
+
+### 11. dec 2026: Plan for refusion ved fortrydelse (kun en plan)
+
+- **Ejerens ønske:** "lav refund imens".
+- **Fil:** `refund-plan-draft-11dec.md`. Intet er ændret i kode, vilkår, Stripe eller database.
+- **Vigtigste fund:**
+  1. Fortrydelsesknappen er lovpligtig fra 19. juni 2026, og vilkårene lover den. Den er slået fra i koden og skal være slået til, før køb åbner.
+  2. Afkaldet for "digitalt indhold" holder måske ikke, fordi medlemskabet ligner en tjeneste.
+  3. "Rimeligt vederlag" nævner hverken beløb eller beregning, så måske må vi intet trække fra.
+  4. Koden kan ikke refundere i dag.
+  5. En delvis refusion lukker ikke adgangen.
+- **Anbefaling i planen:** Mulighed D. Fuld refusion ved første køb, pro rata ved senere køb og ved årsfornyelse, og ingen refusion ved månedsfornyelse. Venter på ejerens valg.
