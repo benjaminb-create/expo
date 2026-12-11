@@ -1113,3 +1113,11 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Tjekket af mig selv: 10 kontrolrums-testfiler består, og typecheck er ren.
 - Floot-checkpoint: "Old-Home tests moved to the control room (29 tests, 5 spec files)".
 - Ekstra: et referencebillede af Orion v3 (hel figur og ansigt) er gemt som orion-v3-full-body-and-face.png. Det er klippet fra appens egen figurside.
+
+## 11. dec. – Hul A: stille minut som flise i My Journey
+- **Ejerens valg:** "Tile in My Journey (Recommended)".
+- **Bygget (kun preview):** "A quiet minute" er nu den sidste flise under "Always open" i My Journey. Flisen åbner minuttet på stedet i en dialog. Den viser ingen længde, fordi minuttet varer 60 sekunder. Tal på flisen er derfor ikke ny tekst.
+- **Rettet fejl:** et gammelt link `/programmes?activity=quiet` åbnede ikke minuttet i kontrolrummet. Det gør det nu.
+- **Ny grafik, skal godkendes:** flisebilledet `journey-quiet-minute.svg` er tegnet af Claude i stil B. Det viser et rundt vindue med én stjerne og en guldbue, der står for minuttet. Se `journey-quiet-minute-tile-11dec.png`.
+- **Test:** `controlRoomQuietMinute.spec.tsx` har 4 tests. Den var rød før ændringen og grøn efter. 14 relaterede spec-filer er grønne, og typecheck er ren. Quality gate ws10: PASS (13 sider, 0 blokerende).
+- **Rører ikke:** krise/sikkerhed, Orion-chat, support og betaling. Observatoriets aftenregel (6. dec.) er uændret.
