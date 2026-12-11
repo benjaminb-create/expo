@@ -63,12 +63,12 @@ Floot-checkpoint: "Phase 1: preview call on Claude route + sign-in landing guard
 | Fase | Indhold | Status |
 |---|---|---|
 | 1 | Login og opkald | **Færdig** |
-| 2 | Før login (spor 2, punkt 1-3 og 6) plus nyt design på `/start`, `/account` og `/account-create` | **Startet 10. dec.** |
-| 3 | Sikkerhed og læsbarhed (R1, R2, R3-clip, R4, R5, R6) | |
-| 4 | Visuel ensretning: Udforsk, Kompasset, `/clarity-preview`, redirects, fjern løfter (spor 2, punkt 4-5) | |
-| 5 | Ydeevne | |
-| 6 | Kvalitetsporte og fuld specsuite | |
-| 7 | Oprydning (spor 2, punkt 7-8), Orions enhedstjekliste, publicering med ejerens ja | |
+| 2 | Før login (spor 2, punkt 1-3 og 6) plus nyt design på `/start`, `/account` og `/account-create` | **Færdig** |
+| 3 | Sikkerhed og læsbarhed (R1, R2, R3-clip, R4, R5, R6) | **Færdig** |
+| 4 | Visuel ensretning: Udforsk, Kompasset, `/clarity-preview`, redirects, fjern løfter (spor 2, punkt 4-5) | **Færdig** |
+| 5 | Ydeevne | **Færdig** |
+| 6 | Kvalitetsporte og fuld specsuite | **Færdig** |
+| 7 | Oprydning (spor 2, punkt 7-8), Orions enhedstjekliste, publicering med ejerens ja | **Kode færdig 11. dec.** Tilbage: Orions enhedstjekliste, advokatens gennemlæsning af vilkår v9 og publicering (kun med ejerens ja). Betaling er parkeret. |
 
 Hver fase: test først (rød/grøn), checkpoint, log i `owner-decisions.md` og skærmbilleder før og efter.
 
