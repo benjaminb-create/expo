@@ -784,3 +784,32 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - `orionSpeechEngineSecurity`.
 - **Risiko i dag:** lav. Endpointet afviser alle kald uden gyldige signaturer, men det er stadig en åben dør til kode, der ikke bruges.
 - **Supabase-funktionen `within-orion-speech-socket`:** appen bruger den ikke til noget, der virker. Den kan slettes af Orion, når ejeren siger ja.
+
+## 11. dec. 2026: Speech-engine-vejen er fjernet
+
+**Ejerens valg:** "Remove speech engine path (Recommended)".
+
+- **Slettet:**
+  - `helpers/orionSpeechPreview`
+  - `helpers/orionSpeechEngineSecurity`
+  - Det offentlige endpoint `orion-speech-engine`
+  - Dev-endpointet `__dev/orion-speech-preview`, hvis adgang allerede var udløbet
+- **Fjernet fra opkaldskoden (`orionLiveCall`):**
+  - Hele `engine()`-delen.
+  - Alle `speechEngine`-grene.
+  - Ruten til `within-orion-speech-turn`.
+  - De tre database-kald, som kun speech-engine-vejen brugte: `create_engine`, `prepare_engine` og `start_latest`.
+- **Uændret:** den rigtige opkaldsvej, altså samme agenter, samme callback, samme afsløring ved første opkald og samme farvel efter to fejl.
+- **Test først:** 2 nye tests i `orionCallFirstOpening`.
+  - Den første kræver, at en gammel `speechEngine`-indstilling ikke ændrer noget.
+  - Den anden kræver, at `engine` ikke findes længere.
+  - Begge var røde før ændringen og er grønne nu.
+- **Tjek:**
+  - Alle 27 opkalds- og tale-testfiler er grønne, plus `deadComponentsRemoved`.
+  - Typecheck er ren, både for den kode, der sendes ud, og for de ændrede testfiler.
+  - Preview: begge produktionsagenter godkendes, backenden melder `ready: true`, og `orion-speech-engine` svarer nu 404.
+- **Live:** endpointet forsvinder først fra live ved næste publicering, og den kræver ejerens ja.
+- **Til Orion (Grok), først når ejeren siger ja:**
+  - Appen bruger ikke længere Supabase-funktionerne `within-orion-speech-socket` og `within-orion-speech-turn` og kan slettes.
+  - Det samme gælder database-funktionerne `within_orion_call_create_engine`, `within_orion_call_prepare_engine`, `within_orion_call_start_latest` og `within_orion_call_lookup_recovery`.
+  - Tag en eksport først.
