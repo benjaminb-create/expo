@@ -543,3 +543,15 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Målet var under 300 MB, og det er nået. Den tidligere analyse målte 688 MB.
 - Antallet af elementer og event listeners vender tilbage til samme niveau, hver gang man er på Hjem: 3.025 elementer og 798 listeners. Der var 0 sidefejl.
 - Ingen kode er ændret i dette trin. Rådata: p5-heap-10min-10dec.txt.
+
+## 11. dec. 2026: fase 5, univershimlen henter kun den plade, den viser
+
+- Ejerens valg: "Compass: load one plate only (Recommended)".
+- Årsag: det var ikke kun Kompasset. Univershimlen (`helpers/universeStarfield.tsx`) hentede bevidst alle fire universplader 1,5 sekund efter den første, så rejser mellem områderne aldrig skulle vente. På en telefon er det ca. 625 KB.
+- Ændret i preview (Floot-checkpoint "Phase 5: universe sky loads only the plate it shows"):
+  - Kun pladen på skærmen hentes ved start, og den næste hentes, når man rejser dertil.
+  - Hvis den ankommer efter warp-skiftet, toner den blødt ind over 0,6 sekund i stedet for at skifte brat.
+  - Ingen billeder eller farver er ændret.
+- Test først: den nye `helpers/universePlateLoading.spec.tsx` fejlede først, fordi funktionerne ikke fandtes, og er nu grøn. Sammen med 5 relaterede universe-specs er der 6 grønne. Typecheck er ren.
+- Browser: en frisk indlæsning af Kompasset henter nu kun én plade (181 KB) i stedet for fire (ca. 625 KB). Orions plade hentes først, når man går til Orion. Under rejsen ses himlen og ikke en tom skærm. Der var 0 sidefejl.
+- Skærmbilleder: p5-oneplate-after-11dec-kompasset.png og p5-oneplate-after-11dec-travel.png.
