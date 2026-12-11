@@ -1233,3 +1233,18 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Fund 1:** Dansk vises ikke i appen. Det skyldes A8 (8. dec): appen er engelsk for alle. De danske tekster ligger klar i koden.
 - **Fund 2:** Afkrydsningsfelterne er små standardfelter (under 44 px), og teksten står under feltet i stedet for ved siden af det.
 - **Fund 3:** Fortrydelse "slået til" kan kun vises med en kodeændring, fordi den styres af en fast værdi i koden.
+
+### 11. dec 2026: Købstrinnets 3 afkrydsninger er rettet (kun preview, køb stadig lukket)
+
+- **Ejerens valg:** "Fix the checkboxes".
+- **Bygget:** Hver afkrydsning (18+, digitalt indhold, ydelsen starter nu) er nu én række, hvor feltet står ved siden af teksten. Feltet er 24 px, og rækken er mindst 44 px høj. Et tryk hvor som helst i rækken sætter eller fjerner krydset, og rækken bliver guldfarvet, når der er sat kryds. Teksterne er uændrede.
+- **Test:** Den nye test `withinCheckoutTickRows` var rød først (0 rækker) og er grøn nu. De 12 andre test af købstrinnet er grønne, og typecheck er ren. Billederne `screens/payment-11dec/5-…` og `6-…` viser resultatet.
+- **Uændret:** `checkout_enabled` er stadig false. Intet er udgivet, og Stripe er ikke rørt.
+- **Nyt fund (ikke rettet):** Bestillingsknappen er lidt bredere end kortet og stikker ca. 15 px ud til højre. Det har også været sådan før.
+
+### 11. dec 2026: Fuld testkørsel (sideopgave, kun læsning)
+
+- 782 testfiler i alt: 780 er grønne og 2 fejler. Rapporten ligger i `gates/full-suite-11dec.md`.
+- `withinUniverseHome`: testen "intet streak- eller fraværssprog" fanger ordet "missed" i refleksionskortet "I can tell a friend I missed them." Det ligner en falsk alarm, men det er din beslutning, om kortteksten eller testen skal ændres.
+- `withinInstructionFilm`: en afspillertest ("Expected 0 to be greater than 0"). Den skal undersøges.
+- 5 gamle kopier i `static/__dev/parked/` kan ikke køres af testmotoren. Det er forventet.
