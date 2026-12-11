@@ -1083,12 +1083,11 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Hul 1 er rettet nu, fordi det var en fejl. Den gamle forside markerede enheden som "brugt med login", men kontrolrummet gjorde det ikke. Derfor kunne en udlogget besøgende på en brugt enhed blive sendt til First Light i stedet for /start. Nu markerer kontrolrummets Home enheden for loggede ind, og en gæst markerer intet. Ingen synlig ændring og ingen ny tekst.
 - Test først: controlRoomDeviceMark var rød (null i stedet for "1") og er nu grøn. 7 relaterede testfiler består.
 - Floot-checkpoint: "Control-room Home marks the device as used signed in (as the old Home did)".
-- De andre 7 huller tages med ejeren ét ad gangen:
+- Hullet "ingen test af den nye fanebjælke" lukkes med de flyttede tests.
+- De andre 5 huller tages med ejeren ét ad gangen:
   1. Stille minut på Home
   2. Orions navnespørgsmål og "velkommen tilbage"
   3. Medlemskabs-fortsættelse
   4. Gemte kort
   5. Sprog på Home
-  6. Test af den nye fanebjælke
-  7. Profilinvitation
 - De flyttede tests skrives som nye kontrolrums-testfiler. De gamle tests bliver stående, indtil de gamle forsider fjernes.
