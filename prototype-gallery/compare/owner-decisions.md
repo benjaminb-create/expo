@@ -957,3 +957,11 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Alle 766 testfiler i preview er kørt i 39 hold, inklusive de 21 hook-tests, som normalt springes over.
 - Resultat: 766 bestået, 0 fejlet, 0 ikke kørt. Ingen tilfældige fejl.
 - Dækker oprydningen (F4) og alle universets tilstande fra i dag. Intet blev ændret under kørslen.
+
+## 11. dec · Fremskridt med mange trin: ugens stjerner (mulighed B)
+- Ejerens valg: "B: this week's stars (Recommended)". Forslaget med A–D ligger i universe-progress-options-11dec.png.
+- Rettelse til planen: Stage 1 har 36 lektioner (6 uger × 6), ikke 42.
+- Bygget i preview: forsæt-kortet på "Min rejse" viser 6 stjerner for den uge, man er i. Der tændes én stjerne pr. lektion, man har lavet, og under står "Week N · x of 6". Ringen med "0/36" er fjernet.
+- Skærmlæsere hører: "Week 1: 0 of 6 lessons done. 0 of 36 in Stage 1." Stage 1-kortet viser stadig "x of 36 done".
+- Test først (rød, så grøn). 10 relaterede testfiler består, og typecheck er ren. Kvalitetstjek run-11dec-ws1: PASS (13 sider, 0 blokerende).
+- Floot-checkpoint: "My Journey: this week's stars replace the 0/36 ring". Skærmbillede: universe-progress-week-stars-11dec.png.
