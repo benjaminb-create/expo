@@ -983,3 +983,12 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Med universet slået til ruller spørgsmålsvisningen nu til toppen af kortet, med plads til topbjælken, i stedet for til overskriften. Stjernerne kan derfor ses. Fokus til skærmlæsere er stadig på spørgsmålet.
 - Test først (rød, så grøn). 5 relaterede testfiler består, og typecheck er ren. Kvalitetstjek run-11dec-ws3: PASS (13 sider, 0 blokerende).
 - Floot-checkpoint: "Profile questions keep their stars in view". Skærmbilledet universe-progress-profile-quick-11dec.png er opdateret.
+
+## 11. dec · Himlen venter med drivende stjerner, og Hjem viser ikke en linje om noget skjult
+- Ejerens valg: "Drifting stars + hide L5 (Recommended)".
+- L4: Mens Himlen henter, vises den fælles indlæsning med drivende stjerner i stedet for et tomt felt. Skærmlæsere hører appens godkendte "Loading…" på alle sprog. Orion står stadig på jorden.
+- L5: Med universet slået til vises linjen "Getting your saved practices…" ikke længere på Hjem. Hjem viser kun Stage 1, så linjen handlede om noget, man ikke kan se. Med universet slået fra er den der stadig.
+- Rører ikke krise/sikkerhed, Orion-chatten, support eller betaling.
+- Test først (rød, så grøn). 16 relaterede testfiler består, og typecheck er ren. Kvalitetstjek run-11dec-ws4: PASS (13 sider, 0 blokerende).
+- Intet skærmbillede: ventetilstanden varer højst 1,2 sekunder og er kun tjekket med test.
+- Floot-checkpoint: "Sky waits with drifting stars; Home drops the saved-places line under the universe".
