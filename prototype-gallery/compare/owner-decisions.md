@@ -713,3 +713,15 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - Testkontoen er ikke medlem. /orion viser derfor kortet "Orion AI is part of membership" i stedet for den tomme chat, og de 3 tekster kan ikke ses live med den konto.
   - Siden nævner ingen andre apps. Se `p7-orion-after-11dec-empty.png`.
 - **Fundet, ikke rørt:** på medlemskortet står samme sætning to gange, både som overskrift og som brødtekst ("Orion AI is part of membership").
+
+## 11. dec. 2026: Medlemskortet på /orion siger sin sætning én gang
+
+**Ejerens valg:** "Title becomes "Orion AI" (Recommended)".
+
+- **Før:** overskriften "Orion AI er en del af medlemskabet" og brødteksten "Orion AI er en del af medlemskabet." stod lige under hinanden.
+- **Efter:** overskriften er bare "Orion AI".
+  - Brødteksten er uændret, så din låste sætning fra 8. dec. (Package A1) gælder stadig.
+  - Knappen er også uændret.
+  - Det gælder alle 4 sprog, både med åben og med lukket checkout.
+- **Test:** ny test `orionMembershipCardTitle` (rød → grøn). 16 relaterede testfiler er grønne, og typecheck er ren.
+- **Preview-tjek:** testkontoen ser nu kortet med sætningen én gang. Se `p7-orion-card-after-11dec.png`. Før-billedet er `p7-orion-after-11dec-empty.png`.
