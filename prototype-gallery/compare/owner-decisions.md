@@ -651,3 +651,16 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - giv generatoren til bekræftelsesmailen samme rettelse.
 - **Rettelse efter test i preview:** `/account-withdraw` viste "siden findes ikke" for besøgende uden login. Siden er nu registreret, så de sendes til log-ind (test først: rød → grøn). For et medlem viser den e-mail og modelblanket.
 - **Kvalitetskontrol run-11dec-v9:** PASS, 13 sider. /terms viser v9 og hverken "First light" eller "CONNECT".
+
+## 11. dec. 2026: Døde dele fra den gamle Min rejse fjernet
+
+**Ejerens valg:** "Remove dead components".
+
+- **Slettet:** `UniverseJourney` (med eksempel og CSS) og `Who5TrendCard`. Ingen side brugte dem efter, at Min rejse blev fjernet.
+  - WHO-5-spørgsmålene efter aftentjekket er urørte.
+- **WithinNextStep:** har nu kun én tilstand, Hjems næste skridt. Journey-tilstanden er fjernet.
+- **Tests:**
+  - Ny test `deadComponentsRemoved` (rød → grøn).
+  - To tests, der kun prøvede journey-tilstanden, er slettet.
+  - Journey-delene er fjernet fra 7 andre tests. Kontrollen af, at gemte øvelser holdes adskilt mellem konti, er bevaret.
+- **Kontrol:** typecheck er ren, alle berørte tests er grønne, og kvalitetskontrollen run-11dec-dead bestod (PASS, 13 sider). Hjem ser ud som før.
