@@ -905,3 +905,15 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Checkpoint:** "Removed 32 old leftover files (F4) and their tests".
 - **Samtidig lavet (kun dokumenter, ingen kode):** publish-readiness-11dec.md (hvad mangler før udgivelse) og universe-states-plan-11dec.md (plan for at koble de fire universe-tilstande på).
 - Live er ikke rørt. Intet er udgivet.
+
+## 11. dec — Universets tilstande, del 1 (indlæsning og tom tilstand)
+
+- Ejerens valg: "Wire in universe states (Recommended)".
+- Bygget i preview (ikke live), bag universe-flaget:
+  - Indlæsning med universets stjernehimmel: programsiden (L1), dagens tanke (L2), åbning af profil (L3).
+  - Tom tilstand i biblioteket (T1), med den eksisterende "Clear filters"-knap. Bemærk: under universet ligger søgningen i et skjult panel på /programmes, så denne tilstand ses ikke live endnu.
+  - Tom himmel (T2): én sætning og knappen "Find today's practice". Billede: universe-states-11dec-sky-empty.png.
+- Test skrevet først (rød, derefter grøn): helpers/universeStatesWiring.spec.tsx + withinSkyPage. 26 relaterede testfiler grønne, typecheck rent, kvalitetstjek PASS (gates/run-11dec-us1-report.json).
+- Ikke rørt: krise/sikkerhed, Orion-chat, support, betaling.
+- Venter på ejeren: tekster til fejl-tilstande (E1–E5) på 4 sprog, himlens ventetilstand (L4), fremskridt med mange trin (P1/P3), boks i boks (T3), tekst til profil-hub (T4).
+- Floot-checkpoint: "Universe states slice 1: loading and empty states".
