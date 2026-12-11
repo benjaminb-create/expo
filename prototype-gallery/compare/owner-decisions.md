@@ -890,3 +890,18 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - De fire universe-tilstande (tom side, fejl, indlæser og fremdrift) fra den godkendte prototype er bygget og testet, men appen bruger dem ikke.
   - Det samme gælder Orions rundvisning og skærmen til "brev til dig selv".
 - **Intet er slettet eller ændret.** Live er ikke rørt.
+
+## 11. dec 2026 – F4: gamle rester slettet (ejer: "Delete old leftovers (F4)")
+
+- **Hvad:** 32 gamle filer, som appen ikke brugte, er slettet i preview: 18 skærmdele og 14 hjælpefiler (bl.a. gamle RESET dag 1-rester, gammel "Min rejse", gammel check-in og ugevisning, gamle programkort og "fortsæt"-bokse, gamle woodland-værktøjer, gammel stjernehimmel-beregning og ubrugte salgstekster).
+- **Tjek før sletning:** for hver fil viste Floot, at kun testfiler eller andre gamle rester brugte den. F1, F2 og F3 er ikke rørt.
+- **Testfiler:** 28 testfiler blev gennemgået. 23 blev rettet, så kun testene af de slettede filer er fjernet. Alle andre tests er bevaret. 5 testfiler, der kun testede slettede filer, er slettet. Én test (biblioteket på flere sprog) fik en lille opsætningsrettelse, fordi den før lænede sig op ad en fjernet test.
+- **Kontrol:**
+  - Ingen fil i projektet peger på de slettede filer (søgning: 0 fund).
+  - Floots filliste viser, at alle 32 er væk, og at de filer, vi beholder, stadig er der.
+  - Typecheck af koden, der kører i appen: ren.
+  - Typecheck af alle 23 rettede testfiler: ren. Testkørsel af dem: grøn.
+  - Kvalitetstjek: BESTÅET på 13 sider, 0 blokerende, 0 axe-fejl, 0 for små tryk-flader (rapport: gates/run-11dec-f4-report.json).
+- **Checkpoint:** "Removed 32 old leftover files (F4) and their tests".
+- **Samtidig lavet (kun dokumenter, ingen kode):** publish-readiness-11dec.md (hvad mangler før udgivelse) og universe-states-plan-11dec.md (plan for at koble de fire universe-tilstande på).
+- Live er ikke rørt. Intet er udgivet.
