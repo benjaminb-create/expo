@@ -765,3 +765,22 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - Opkalds-backenden melder `ready: true`.
 - **Til Orion (ikke Claude):** Supabase-funktionen `within-orion-speech-socket` bruges nu slet ikke af appen og kan slettes sammen med de andre på listen.
 - **Bemærk:** `orionSpeechPreview` peger stadig på `within-orion-speech-socket/orion-preview`. Den er ikke en del af denne oprydning.
+
+## 11. dec. 2026: Tjek af `orionSpeechPreview` (speech-engine-vejen)
+
+**Ejerens valg:** "Check speech preview". Jeg har kun undersøgt og ikke ændret noget.
+
+- **Fund:** speech-engine-vejen er aldrig blevet sat op.
+  - `orionSpeechPreview` har id `'pending'`. Koden kræver et rigtigt id (`seng_…`), så denne vej afviser altid.
+  - Supabase-tabellen `within_orion_calls` har 0 opkald med transport `speech_engine`.
+    - Der er 24 `agents_http`-opkald (det er den rigtige vej, senest 8. dec.).
+    - Der er 68 `recoverable_http`-opkald (preview-forsøgene, senest 9. dec.).
+  - Ingen skærm i appen bruger den.
+- **Hvor den ligger:**
+  - `helpers/orionSpeechPreview`.
+  - Det offentlige endpoint `orion-speech-engine` (`flootPublic`). Det afviser uden ElevenLabs' og vores egen signatur.
+  - Dev-endpointet `__dev/orion-speech-preview`, hvis adgang allerede er udløbet.
+  - `engine()` og `speechEngine`-grenene i `orionLiveCall`.
+  - `orionSpeechEngineSecurity`.
+- **Risiko i dag:** lav. Endpointet afviser alle kald uden gyldige signaturer, men det er stadig en åben dør til kode, der ikke bruges.
+- **Supabase-funktionen `within-orion-speech-socket`:** appen bruger den ikke til noget, der virker. Den kan slettes af Orion, når ejeren siger ja.
