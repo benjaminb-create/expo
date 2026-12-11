@@ -1121,3 +1121,13 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Ny grafik, godkendt af ejeren 11. dec. ("Approve the picture"):** flisebilledet `journey-quiet-minute.svg` er tegnet af Claude i stil B. Det viser et rundt vindue med én stjerne og en guldbue, der står for minuttet. Se `journey-quiet-minute-tile-11dec.png`.
 - **Test:** `controlRoomQuietMinute.spec.tsx` har 4 tests. Den var rød før ændringen og grøn efter. 14 relaterede spec-filer er grønne, og typecheck er ren. Quality gate ws10: PASS (13 sider, 0 blokerende).
 - **Rører ikke:** krise/sikkerhed, Orion-chat, support og betaling. Observatoriets aftenregel (6. dec.) er uændret.
+
+## 11. dec. – Hul B: Orion spørger om dit navn i Write-menuen
+- **Ejerens valg:** "Name ask in the Write menu".
+- **Bygget (kun preview):** Når du trykker på Orion-hologrammet, åbner menuen med Write og Call. Hvis du er logget ind og Orion ikke har spurgt før, viser menuen nu også Orions godkendte spørgsmål "What should I call you? You can skip this." med feltet "Your name (optional)" og knapperne "Save" og "Skip".
+- **Svar:** "Save" gemmer navnet. Orion svarer med den godkendte linje "Nice to meet you, {name}.". "Skip" giver den godkendte linje "That's fine. I'll just say hello." Begge dele afslutter spørgsmålet for altid. Et ugyldigt navn giver den godkendte fejltekst, og der gemmes intet.
+- **Data/privatliv:** Navnet gemmes kun på enheden og kun for den konto, der er logget ind, i den samme Orion-hukommelse, som Profile → About Orion bruger. Det sendes ingen steder hen. Det skriver intet bare at åbne menuen. En gæst bliver aldrig spurgt. Ved kontoskift starter den næste person forfra.
+- **Ingen ny tekst.** Ingen "welcome back" og ingen besøgshukommelse, da det ikke var valgt.
+- **Test:** `controlRoomNameAsk.spec.tsx` har 6 tests. Den var rød før ændringen og grøn efter. 12 relaterede spec-filer er grønne, og typecheck er ren. Quality gate ws11: PASS (13 sider, 0 blokerende).
+- **Rettet under vejs:** formularen stak ud over menuens kant på en telefon. Det er rettet og tjekket i preview. Se `home-orion-name-ask-11dec.png`.
+- **Rører ikke:** krise/sikkerhed, Orion-chat, support og betaling.
