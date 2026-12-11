@@ -30,3 +30,13 @@ Fortrydelsessiden:
 - Når den er slået fra: "Fortrydelse online er endnu ikke tilgængelig. Du kan fortryde ved at skrive til mail@originwithin.me eller ved at bruge standardfortrydelsesformularen i vilkårene."
 - Når den er slået til: "I fortrydelsesperioden på 14 dage kan du fortryde din aftale om ORIGIN-medlemskab her, uden at angive en grund." Derefter erklæringen "Jeg fortryder min aftale om ORIGIN-medlemskab." og knappen "Bekræft fortrydelse".
 - Altid: "Fortrydelse er adskilt fra almindelig opsigelse, som standser fremtidige fornyelser ved udgangen af den periode, der allerede er betalt."
+
+## Billede 8: Kontosletning stopper, hvis Stripe ikke svarer (11. dec, ejerens valg A)
+
+| Fil | Hvad den viser |
+|---|---|
+| 8-deletion-billing-failed-en.png | /account-delete efter et tryk på "Schedule deletion in 14 days", når opsigelsen i Stripe ikke kan bekræftes. Kontoen bliver ikke sat til sletning. Teksten siger hvad der skete, hvorfor og hvad man gør nu (prøv igen, eller skriv til mail@originwithin.me). Knappen er der stadig, så man kan prøve igen. |
+
+**Sådan blev billedet lavet:** Kun i testbrowseren blev svaret fra `/_api/within-deletion-billing` sat til 503 (fejl). Et kald til `origin-account-lifecycle` med `"action":"request"` ville være blevet blokeret, og det samme gælder det gamle `delete-account`. Tællerne viste 1 kald til betaling, 0 sletteanmodninger og 0 gamle kald. Testkontoen blev aldrig sat til sletning, og Stripe blev ikke kaldt.
+
+**Set på billedet:** Fejlteksten står under knappen. Den røde boks "Agent preview", som var med på et tidligere forsøg, kom fra et preview-link, der var ved at udløbe. Den kommer ikke fra appen. Med et nyt link var det eneste fejlsvar vores eget falske 503.

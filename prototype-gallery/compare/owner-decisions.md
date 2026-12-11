@@ -1290,3 +1290,13 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   5. Vilkårene lover, at abonnementet opsiges straks.
 - **Ramt i dag:** Ingen. Der er 0 abonnementer og 0 konti i sletning, og kassen er lukket.
 - **Anbefaling:** A (opsig i Stripe i samme trin som sletningen, og stop sletningen med ALERT, hvis Stripe fejler). Senere C (webhooken opsiger og alarmerer, hvis en slettet bruger trækkes). Venter på ejerens valg.
+
+### 11. dec 2026: Kontosletning opsiger web-medlemskabet i Stripe først (kun preview)
+
+- **Ejerens valg:** "A: Cancel at deletion (Recommended)".
+- **Bygget:** Når man trykker "Schedule deletion in 14 days", opsiger appen først brugerens egne web-abonnementer i Stripe gennem den nye server-del `/_api/within-deletion-billing`. Først når Stripe har bekræftet det, sendes sletteanmodningen.
+- **Sikkerhed:** Serveren kræver login og ordet DELETE, før den kalder noget. Den opsiger kun abonnementer, der er live og tilhører netop denne bruger. Den bruger en fast nøgle, så et nyt forsøg ikke opsiger to gange. Der trækkes ikke penge, og der laves ingen refusion.
+- **Hvis Stripe fejler:** Sletningen stopper, serveren skriver en ALERT, og brugeren får at vide, at intet er slettet, og hvad de kan gøre (prøv igen eller skriv til mail@originwithin.me). Billedet er `screens/payment-11dec/8-deletion-billing-failed-en.png`.
+- **Test:** 2 nye testfiler var røde først og er grønne nu. 4 gamle testfiler har fået et svar på det nye kald. Fuld kørsel: 786 af 786 grønne. Typecheck er ren, og der er lavet checkpoint.
+- **Uændret:** Intet er udgivet. Stripe er kun kaldt af falske test. Databasen er ikke ændret. Køen og triggeren fra tjekket står stadig.
+- **Næste i rækken (venter på ejerens valg):** C (webhook-sikkerhedsnet), fortrydelsesknappen, App Store-trinet for web-medlemmer og fornyelsesmailen i 14-dages fristen.

@@ -260,3 +260,15 @@ Claude har kørt SELECT-forespørgsler på Supabase-projektet tdkh. Intet er æn
 **Konklusion:** Fejlen er reel, men ingen er ramt i dag. Den bliver reel den dag, kassen åbner. Den skal derfor lukkes, før kassen åbner, på linje med fortrydelsesknappen.
 
 **Stadig ikke bekræftet:** Selve edge-funktionen `origin-account-lifecycle` er ikke læst. Hvem der læser ALERT-linjer (spørgsmål 5). Stripes egne kundemails (spørgsmål 6).
+
+## 7) Status efter ejerens valg A (11. dec, kun preview)
+
+| Del | Status |
+|---|---|
+| Ny server-del `/_api/within-deletion-billing` | Bygget. Den kræver login og præcis `{"confirmation":"DELETE"}`, før den kalder noget. Den henter brugerens kunde, lister **alle** abonnementer og tjekker, at hvert åbent abonnement er live, har et `sub_`-id og tilhører netop denne bruger (`metadata.origin_user_id`). Først derefter opsiges de med det samme (`invoice_now=false`, `prorate=false`, fast nøgle `within-deletion-cancel-<sub>`, så et nyt forsøg ikke opsiger to gange). |
+| Hvis Stripe fejler eller ikke bekræfter | Svaret er 503, og serveren skriver en ALERT-linje uden id'er. Appen sender **ikke** sletteanmodningen. Brugeren ser: "Your account was not scheduled for deletion. … Nothing was deleted. Try again in a few minutes. If it keeps failing, email mail@originwithin.me and we will cancel it for you." |
+| Hvis opsigelsen lykkes, men sletningen bagefter fejler | Fejlteksten fortæller også, at medlemskabet er opsagt, og at kontoen stadig er aktiv. |
+| Test | 2 nye testfiler, røde først og grønne nu. 4 gamle testfiler har fået et svar på det nye kald i deres falske netværk. Fuld kørsel: 786 af 786 grønne (`gates/full-suite-11dec-deletion-billing.md`). |
+| Billede | `screens/payment-11dec/8-deletion-billing-failed-en.png` |
+| Ikke gjort | Intet er udgivet. Stripe er kun kaldt af falske test. Køen `lifecycle_billing_outbox` og triggeren er urørt: når B eller C bygges senere, tæller et abonnement, der allerede er opsagt, som færdigt. |
+| Stadig åbent | C (webhooken opsiger og alarmerer, hvis en slettet bruger trækkes). Oprydningen efter 14 dage tjekker stadig ikke Stripe. Trinet "App Store eller Google Play" vises stadig for web-medlemmer (fund 2.6). |
