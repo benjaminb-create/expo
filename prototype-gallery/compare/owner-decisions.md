@@ -1021,3 +1021,9 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Linkene ligger i rækker på 44 px. Første version lå under sidens mørke skygge og var for svag, så den er rettet, før skærmbilledet blev taget.
 - Test først (rød, så grøn). 10 relaterede testfiler består (kontrolrum, Journey, chrome, pakke A, universe-tilstande, kildelæk, Observatoriet, én Orion, P1), og typecheck er ren. Kvalitetstjek run-11dec-ws6: PASS (13 sider, 0 blokerende).
 - Floot-checkpoint: "Tablet opens Today; My Journey links to Sky, Compass, Observatory (evening) and Explore". Skærmbilleder: control-room-tablet-today-11dec.png og journey-places-links-11dec.png (taget kl. 14, så Observatoriet vises ikke).
+
+## 11. dec · Hele testsamlingen kørt igen
+- Ejerens valg: "Full test suite rerun (Recommended)". Ingen kodeændringer.
+- Alle 767 testfiler består (39 omgange med 20 filer ad gangen). 0 fejl, og ingen ustabile tests.
+- Kørt mod preview efter dagens ændringer (L4/L5, T3, tablet og Journey-links). Seneste kvalitetstjek er run-11dec-ws6: PASS.
+- Live er ikke rørt. Der udgives ikke uden ejerens ja.
