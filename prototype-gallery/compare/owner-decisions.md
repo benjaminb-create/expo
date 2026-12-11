@@ -917,3 +917,10 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Ikke rørt: krise/sikkerhed, Orion-chat, support, betaling.
 - Venter på ejeren: tekster til fejl-tilstande (E1–E5) på 4 sprog, himlens ventetilstand (L4), fremskridt med mange trin (P1/P3), boks i boks (T3), tekst til profil-hub (T4).
 - Floot-checkpoint: "Universe states slice 1: loading and empty states".
+
+## 11. dec — Fejl-tekster godkendt
+
+- Ejerens valg: "Approve, match page language (Recommended)".
+- Teksterne i universe-error-texts-11dec.md (E1–E5) er godkendt.
+- Hver fejl taler samme sprog som siden omkring den: E1 (programsiden), E3 (Arrive) og E4 (profilen) bruger engelsk, ligesom siderne gør i dag. E2 og E5 bruger alle 4 sprog. DA/ES/DE til E1/E3/E4 ligger klar til senere.
+- E5 beholder sin rolige rolle for skærmlæsere (status, ikke alarm).
