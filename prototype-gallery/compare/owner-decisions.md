@@ -1315,3 +1315,13 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Test:** Den nye testfil var rød først og er grøn nu. 19 relaterede testfiler er grønne. Fuld kørsel: 787 af 787 grønne (`gates/full-suite-11dec-safety-net.md`). Typecheck er ren, kvalitetstjekket (ws20) er bestået på 13 sider, og der er lavet checkpoint.
 - **Uændret:** Intet er udgivet. Stripe og Supabase er kun kaldt af falske test. Databasen er ikke ændret. Intet er synligt for brugerne, så der er ikke taget billeder.
 - **Vigtigt hul:** ALERT-linjerne havner kun i serverloggen. Ingen får besked automatisk, før der er valgt en måde at blive varslet på.
+
+### 11. dec 2026: Plan for, hvordan ALERT-linjer når frem til ejeren (kun en plan)
+
+- **Ejerens valg:** "Plan ALERT routing (Recommended)".
+- **Fil:** `alert-routing-plan-11dec.md`. Intet er ændret i kode, database, Supabase-funktioner eller mail. Claude har kun læst koden og kørt SELECT på tdkh.
+- **Vigtigste fund:**
+  1. 18 ALERT-linjer fra 5 kilder ender kun i serverloggen.
+  2. Fortrydelsesknappen bruger en ALERT-linje som eneste signal om, at en kunde har fortrudt. Den må derfor ikke slås til, før ALERT-linjerne når frem.
+  3. Orions sundhedstjek mailer allerede ejeren hvert 10. minut ved fejl. Den kanal virker og sendte senest en mail 8. dec.
+- **Anbefaling i planen:** Mulighed 1. En privat tabel og en ny, separat funktion, der mailer nye ALERT-linjer på samme måde som Orion. Indtil da kan Claude læse loggen, når ejeren spørger. Det kræver ja til DDL, deploy, cron-job og en første prøvemail. Venter på ejerens valg.
