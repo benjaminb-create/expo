@@ -1,0 +1,128 @@
+[
+ {
+  "page": "out /start",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "out /account",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "out /account-create",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "in /",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "in /arrive",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [
+   "button \"Stage 1 · Arrive\" 242x30"
+  ],
+  "diffPercent": null
+ },
+ {
+  "page": "in /programmes",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "in /kompasset",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "in /orion",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "in /support",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [
+   "a \"112\" 48x36",
+   "a \"911\" 48x36",
+   "a \"999\" 52x36",
+   "a \"000\" 53x36",
+   "a \"call\" 48x36",
+   "a \"text\" 51x36",
+   "a \"988\" 52x36"
+  ],
+  "diffPercent": null
+ },
+ {
+  "page": "in /membership",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "in /clarity-preview",
+  "axe": [
+   {
+    "id": "link-in-text-block",
+    "impact": "serious",
+    "nodes": 1,
+    "help": "Links must be distinguishable without relying on color",
+    "targets": [
+     "a[href=\"/support?level=support_route\"]"
+    ]
+   }
+  ],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [
+   "a \"Help & support\" 113x20"
+  ],
+  "diffPercent": null
+ },
+ {
+  "page": "in /family-relationships",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "in /account",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ }
+]
