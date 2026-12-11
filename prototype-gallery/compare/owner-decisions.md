@@ -629,3 +629,23 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - "Phase 7: old My Journey page removed, links point to /arrive"
   - "Phase 7: specs updated after old My Journey removal (all green)"
 - Skærmbilleder: p7-mj-before-11dec-old-my-journey.png og p7-mj-after-11dec-arrive.png.
+
+## 11. dec. 2026: Vilkår version 9 (A1–A3) og fortrydelsesknap (A4, slået fra)
+
+**Ejerens valg:** "Terms v9 fixes A1–A4 (Recommended)". Til A4 valgte ejeren "Build button + page now, off until payment (Recommended)".
+
+- **Version 9 af vilkårene** (EN og DA) er lavet ud fra v8 med en synlig liste over præcise rettelser.
+  - A1: "First light" er fjernet.
+  - A2: medlemskabet dækker kun WITHIN, og vilkårene lover ikke flere apps.
+  - A3: CONNECT/coach-sessioner er fjernet.
+  - Kvitteringen og bekræftelsesmailen peger nu på v9.
+- **A2/A3 er bekræftet af ejerens beslutning fra 10. dec.:** appen lover ikke længere BREATH, PERFORMANCE eller CONNECT. Profilskærmens "Coming soon" fra 9. dec. er den ældre beslutning.
+- **App-teksten følger vilkårene:** "First light" er fjernet fra medlemssiden, FAQ'en, velkomstsliden og listen over gratis indhold.
+- **A4:** knappen "Fortryd aftale" og siden `/account-withdraw` er bygget. Siden har erklæring, bekræftelse og kvittering med dato og tidspunkt.
+  - Begge er slået fra (`WITHIN_WITHDRAWAL_ENABLED=false`).
+  - Mens de er slået fra, viser siden e-mail og modelblanket.
+  - Server-delen (gemme erklæringen og sende kvitteringsmail) bygges sammen med betalingen.
+- **Ikke rørt:** betaling, priser, checkout og databasen.
+- **Til Orion, før udgivelse:**
+  - få en jurist til at læse v9,
+  - giv generatoren til bekræftelsesmailen samme rettelse.

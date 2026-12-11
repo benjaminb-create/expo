@@ -1,6 +1,6 @@
 # Vilkår: gennemgang mod appen, som den er nu (11. dec. 2026)
 
-**Status:** dette er kun en gennemgang. Der er ikke ændret noget i vilkårene eller i appen.
+**Status (opdateret 11. dec., senere samme dag):** ejeren valgte "Terms v9 fixes A1–A4". A1–A3 er rettet i version 9 i preview (se nederst). A4 er bygget som knap og side, men den er slået fra, indtil betalingen åbner. Ingen jurist har læst version 9 endnu.
 
 Vilkårene er låst med versionsnummer og hash (`within-terms-en-8` / `-da-8`), og de står på kvitteringen ved oprettelse. Enhver rettelse kræver derfor en ny version 9 på dansk og engelsk, ny hash og en opdateret kvittering. Det er ejerens beslutning, og juridisk tekst bør læses af en jurist, før den går live. Jeg er ikke jurist.
 
@@ -40,3 +40,27 @@ Jeg har læst den engelske version 8 linje for linje og holdt den op mod preview
 2. Fortrydelsesknappen (A4) bygges sammen med betalingen. Indtil da må vilkårene ikke henvise til den, eller også skal den bygges først. Betaling må ikke åbnes uden knappen.
 3. B1-B3 tages op, når betalingen tages op.
 4. Lad en jurist læse version 9 før udgivelse. Kvitteringen ved oprettelse (`withinSignupReceipts`) og e-mailteksten skal pege på den nye version.
+
+## Udført 11. dec. 2026 (kun preview)
+
+- **Version 9** (`within-terms-en-9` / `-da-9`) bygges ud fra v8 med en synlig liste af præcise rettelser i `helpers/withinLegalTextTermsEn9.tsx` og `...Da9.tsx`. En jurist kan altså se hver eneste ændring.
+- **Hash:**
+  - EN `bf30c28f…942585` (22.663 bytes)
+  - DA `879323af…59b603` (23.904 bytes)
+  - Kvitteringen ved oprettelse og bekræftelsesmailen peger nu på v9.
+- **A1:** "First light" er fjernet fra §4. Det er også fjernet fra medlemssiden, overskriften for gratis indhold, FAQ'en og velkomstslide 2, og punktet "First light uden konto" vises ikke længere.
+- **A2:** §2 siger nu, at medlemskabet dækker WITHIN, og at vilkårene ikke lover, at andre apps kommer med. Teksten om "de fire apps" er også væk fra §3, og mailens "Plan"-afsnit er ændret tilsvarende.
+- **A3:** begge CONNECT-sætninger om coach-sessioner er fjernet fra §1 og §2 og fra mailen.
+- **Ikke ændret (bevidst):**
+  - §4 "saving your sky" (ejeren skal afgøre det, se C).
+  - Afsnittene om betaling (B1–B3).
+  - Ordlyden om fortrydelsesknappen i §7/§13. Knappen findes nu og bliver tændt sammen med betalingen.
+- **A4 (ejerens valg: "Build button + page now, off until payment"):**
+  - **Bygget:**
+    - knappen "Withdraw from contract here" / "Fortryd aftale" på siden Medlemskab, kun for et aktuelt web-medlem,
+    - siden `/account-withdraw`, som mailen allerede linker til, med log-ind-trin, fortrydelseserklæringen, ét tryk på "Bekræft fortrydelse" og en kvittering med indhold, dato og tidspunkt (Europe/Copenhagen).
+  - **Flaget** `WITHIN_WITHDRAWAL_ENABLED` er slået fra. Mens det er slået fra, viser siden kun e-mail og modelblanketten.
+  - **Mangler (bygges med betalingen):** server-delen, der gemmer erklæringen og sender kvitteringen pr. e-mail.
+- **Før udgivelse:**
+  - En jurist skal læse version 9.
+  - Generatoren til bekræftelsesmailen (uden for Floot) skal have samme rettelse, ellers kommer den gamle tekst tilbage ved næste generering.
