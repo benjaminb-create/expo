@@ -1203,5 +1203,5 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Tekstudkast:** `renewal-reminder-text-draft-11dec.md` (DA + EN; ES/DE læser EN).
 - **Database:** udkast i `renewal-reminder-migration-draft-11dec.sql`, ikke kørt (kræver dit ja). Der findes i dag 0 abonnementer i databasen.
 - **Fundet undervejs:** Stripe kan selv sende fornyelsespåmindelser ("Send emails about upcoming renewals"). Vælger du den, skal vores egen mail ikke tændes, ellers får kunden to.
-- **Test:** `withinRenewalReminder.spec.tsx` (13 tests) og `renewalReminderJob.spec.tsx` (5 tests). Begge var røde før koden (modulet fandtes ikke) og er grønne efter. Kvitterings- og fortrydelsestestene er stadig grønne, og typecheck er ren.
+- **Test:** `withinRenewalReminder.spec.tsx` (13 tests) og `renewalReminderJob.spec.tsx` (5 tests). Begge var røde før koden (modulet fandtes ikke) og er grønne efter. Kvitterings- og fortrydelsestestene er stadig grønne, og typecheck er ren. Quality gate ws16: PASS (13 sider, 0 blokerende).
 - **Rører ikke:** krise/sikkerhed, Orion-chat og support. Checkout er stadig lukket.
