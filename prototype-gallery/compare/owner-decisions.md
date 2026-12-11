@@ -1192,3 +1192,16 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Gjort (live database, kun tilføjet):** Migrationen `within_withdrawals` er kørt på tdkh. Den har oprettet én ny, tom, privat tabel (`origin_billing_private.within_withdrawals`) og én funktion (`within_record_withdrawal`). Eksisterende data er ikke rørt.
 - **Tjekket:** tabellen er tom (0 rækker) og har rækkesikkerhed slået til. Hverken anonyme eller loggede brugere kan læse den eller kalde funktionen; kun serveren kan. Et testkald gav et id og databasens tid i det rigtige format. Kaldet blev rullet tilbage, så der ikke ligger nogen testdata.
 - **Stadig slukket:** `WITHIN_WITHDRAWAL_ENABLED` er `false`. Ingen brugere ser en ændring, og checkout er stadig lukket.
+
+## 11. dec. – Betaling: påmindelse før årsfornyelse (slukket, tekst er udkast)
+- **Ejerens valg:** "Renewal reminder email".
+- **Hvorfor:** vilkår v9 lover en påmindelse pr. e-mail mindst 14 dage før en årsplan fornyes. Den manglede.
+- **Bygget (kun preview, slukket):** et dagligt job, der finder aktive årsplaner, der fornyes om 14–17 dage. De tre ekstra dage betyder, at et par mistede kørsler stadig giver mailen mindst 14 dage før. Hver kunde får én mail pr. periode, takket være et "claim" i databasen og en idempotensnøgle hos Resend. Fejler en afsendelse, frigives den, så næste dag prøver igen.
+- **Afgrænsning:** månedsplaner, opsagte planer og planer med betalingsproblemer får ingen mail. Stripe læses kun (ét opslag pr. abonnement), og intet skrives. E-mailadresser kommer aldrig i loggen.
+- **To låse:** `WITHIN_RENEWAL_REMINDER_ENABLED = false`, og teksten er markeret som udkast. Selv tændt sender jobbet intet, før du har godkendt teksten.
+- **Ikke registreret som planlagt job.** Det er dit valg, og jobs kører kun i den udgivne app.
+- **Tekstudkast:** `renewal-reminder-text-draft-11dec.md` (DA + EN; ES/DE læser EN).
+- **Database:** udkast i `renewal-reminder-migration-draft-11dec.sql`, ikke kørt (kræver dit ja). Der findes i dag 0 abonnementer i databasen.
+- **Fundet undervejs:** Stripe kan selv sende fornyelsespåmindelser ("Send emails about upcoming renewals"). Vælger du den, skal vores egen mail ikke tændes, ellers får kunden to.
+- **Test:** `withinRenewalReminder.spec.tsx` (13 tests) og `renewalReminderJob.spec.tsx` (5 tests). Begge var røde før koden (modulet fandtes ikke) og er grønne efter. Kvitterings- og fortrydelsestestene er stadig grønne, og typecheck er ren.
+- **Rører ikke:** krise/sikkerhed, Orion-chat og support. Checkout er stadig lukket.
