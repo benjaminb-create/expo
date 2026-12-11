@@ -1157,3 +1157,12 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Bekræftet:** `inspectOriginBundleReadiness` viser `checkoutEnabled: false`. Den udgivne /membership viser ikke længere priser eller "Subscribe".
 - **Genåbning:** samme flag sættes til `true` igen, når ejeren har godkendt de nye tekster og sagt ja.
 - **Næste:** medlemskabstekst og købskvittering rettes til vilkår v9 (kun WITHIN) i preview, test-først.
+
+## 11. dec. – Hul D: et gemt kort åbner i en dialog
+- **Ejerens valg:** "Open card in a dialog".
+- **Bygget (kun preview):** Et gemt kort under "Saved" i My Journey er nu en knap. Et tryk åbner det store malede kort med kontrolrummets egne kortværktøjer: vend kortet ("Turn card over" / "Back to front") og del. Luk med krydset eller Escape. Gemte tanker er stadig ren tekst.
+- **Ingen ny tekst.** Samme ord og samme runde glasknapper som kortbunken på Home. Ingen "fjern"-knap, fordi den ikke var en del af valget.
+- **Privatliv:** Skifter kontoen, mens kortet er åbent, lukker det med det samme.
+- **Test:** `controlRoomJourneyCardOpen.spec.tsx` har 3 tests. Den var rød før ændringen og grøn efter. 15 relaterede spec-filer er grønne, og typecheck er ren. Quality gate ws13: PASS (13 sider, 0 blokerende). Se `journey-saved-card-open-11dec.png` og `journey-saved-card-back-11dec.png`.
+- **Kendt lille ting:** en tynd guldlinje omkring kortet ses stadig. Den er kun kosmetisk.
+- **Rører ikke:** krise/sikkerhed, Orion-chat, support og betaling.
