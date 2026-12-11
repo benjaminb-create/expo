@@ -744,3 +744,24 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - Advokaten læser vilkår v9.
   - Publicering sker kun med ejerens udtrykkelige ja.
   - Betaling er stadig parkeret.
+
+## 11. dec. 2026: Den gamle reserve-rute i opkaldskoden er fjernet
+
+**Ejerens valg:** "Remove old call fallback".
+
+- **Hvad var det:** en parkeret reserve-rute til Orion-opkald (`recoverableHttp`) fra preview-forsøgene.
+  - Den pegede på `orion-speech-direct`, som blev slettet tidligere i dag, og på Supabase-funktionen `within-orion-speech-socket`, som Orion skal slette.
+  - Den lå 7 steder i koden, men ingen rigtige opkald brugte den.
+- **Hvad er fjernet:**
+  - Filen `orionRecoverablePreview` er slettet.
+  - Alle grene for reserve-ruten er fjernet fra opkaldskoden, fra tjekket af ElevenLabs-agenten og fra test-endpointet `__dev/orion-audio-qa`.
+  - Den almindelige opkaldsvej er uændret: samme agenter, samme callback (`within.originwithin.me/_api/orion-call-llm`), samme farvel efter to fejl i træk.
+  - Speech-engine-vejen er ikke rørt.
+- **Test:** testen "(j)" i `orionLiveCallGiveUp` er skrevet om, så den kræver, at et gammelt flag ikke ændrer noget. Den var rød før ændringen og er grøn nu.
+  - Alle 27 opkalds- og tale-testfiler er grønne, plus `deadComponentsRemoved`.
+  - Typecheck er ren, også for de ændrede testfiler.
+- **Preview-tjek (læser kun, starter intet opkald):**
+  - Begge produktionsagenter godkendes af den nye kode.
+  - Opkalds-backenden melder `ready: true`.
+- **Til Orion (ikke Claude):** Supabase-funktionen `within-orion-speech-socket` bruges nu slet ikke af appen og kan slettes sammen med de andre på listen.
+- **Bemærk:** `orionSpeechPreview` peger stadig på `within-orion-speech-socket/orion-preview`. Den er ikke en del af denne oprydning.
