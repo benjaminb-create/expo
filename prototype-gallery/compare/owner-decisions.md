@@ -1141,6 +1141,6 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Rører ikke:** krise/sikkerhed, Orion-chat, support og betaling.
 
 ## 11. dec. – Hul C: betalt fortsættelse fra det gamle Hjem
-- **Ejerens valg:** "Lad payment now" – betalingen bliver liggende.
-- **Betyder:** Ingen ændring i adgang, pris eller checkout. Kontrolrummet får ikke en vej til betaling nu. Hullet tages op igen, når ejeren åbner for betaling (opgave 35 er stadig parkeret).
+- **Ejerens svar:** "Lad payment now", rettet af ejeren til **"Lav payment nu"**. Claude læste først svaret som "lad betalingen ligge"; det var forkert.
+- **Betyder:** Betaling er ikke længere parkeret for hul C. Ejeren vælger, hvordan det skal bygges (se næste punkt). Intet er bygget endnu.
 - **Hul D, mulighed 1** (gemte kort følger kontoen i My Journey) er dermed allerede bygget med privatlivsrettelsen ovenfor.
