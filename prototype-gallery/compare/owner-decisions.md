@@ -1176,3 +1176,13 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Test:** ny `withinCheckoutNoAppsBox.spec.tsx` med 5 tests. Den var rød før ændringen og grøn efter. 6 ældre spec-filer er rettet til den nye regel: withinCheckoutDisclosures, withinCheckoutConsentNb, originBundleBillingServer, originBundleWebhookDahlia, withinCheckoutGateBatch og membershipPageCut. I alt 15 betalings-spec-filer er grønne, og typecheck er ren. Quality gate ws14: PASS (13 sider, 0 blokerende).
 - **Intet live ændret:** checkout er stadig lukket. Ingen Stripe-kald, ingen priser rørt.
 - **Rører ikke:** krise/sikkerhed, Orion-chat og support.
+
+## 11. dec. – Betaling: fortrydelsesknappen får sin serverdel (stadig slukket)
+- **Ejerens valg:** "Withdrawal button" (A4, lovkrav i EU siden 19. juni 2026).
+- **Bygget (kun preview, slukket):** Når kunden trykker "Bekræft fortrydelse", gør serveren tre ting. Den gemmer erklæringen med kunde-id, databasens tid, sprog og tekstversion. Den sender en kvittering pr. e-mail med erklæringen og dato/tid (Europe/Copenhagen). Og den skriver en ALERT-linje i loggen, så tilbagebetaling og opsigelse behandles manuelt.
+- **Ingen Stripe:** serveren hverken refunderer eller opsiger noget automatisk. Det kræver din beslutning og dit ja senere.
+- **Ingen ny juridisk tekst:** kvitteringen bruger kun de godkendte fortrydelsesord (EN/DA; ES/DE læser EN som vilkårene).
+- **Slukket:** `WITHIN_WITHDRAWAL_ENABLED` er stadig `false`. Indtil den tændes, svarer serveren 503 uden at kontakte noget, og siden viser e-mail-vejen og standardformularen.
+- **Database:** tabel og funktion ligger kun som udkast i `withdrawal-migration-draft-11dec.sql`. Udkastet er ikke kørt, fordi preview deler den live database. Det kører først efter dit ja.
+- **Test:** ny `withinWithdrawalServer.spec.tsx` med 8 tests. Den var rød før ændringen (modulet fandtes ikke) og grøn efter. 5 relaterede spec-filer er grønne, og typecheck er ren. Quality gate ws15: PASS (13 sider, 0 blokerende).
+- **Rører ikke:** krise/sikkerhed, Orion-chat og support. Checkout er stadig lukket.
