@@ -1277,3 +1277,16 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   5. En delvis refusion lukker ikke adgangen.
 - **Anbefaling i planen:** Mulighed D. Fuld refusion ved første køb, pro rata ved senere køb og ved årsfornyelse, og ingen refusion ved månedsfornyelse. Venter på ejerens valg.
 - **Ejerens valg (11. dec):** "D: Mix". Ved første køb pr. konto giver vi fuld refusion inden for 14 dage. Ved senere køb og ved årsfornyelse refunderer vi pro rata pr. brugt dag, når man fortryder inden for 14 dage. Ved månedsfornyelse refunderer vi ikke, men man kan opsige til periodens udløb. Valget gælder planen og vilkår v9. Der er ingen kode endnu: advokaten skal se det først, og koden kræver et nyt ja.
+
+### 11. dec 2026: Tjek af kontosletning og Stripe (kun et tjek)
+
+- **Ejerens ønske:** "lav en opgave mere ved siden af".
+- **Fil:** `account-deletion-stripe-check-11dec.md`. Intet er ændret i kode, Stripe eller database. Claude har kun læst koden og kørt SELECT på tdkh.
+- **Vigtigste fund:**
+  1. Når en bruger sletter sin konto, lægger databasen en ordre om at opsige straks (`cancel_now`) i en kø. Intet job læser køen, så Stripe får aldrig besked.
+  2. Oprydningen efter 14 dage sletter kontoen uden at tjekke Stripe.
+  3. Webhooken ignorerer stille betalinger for en slettet bruger. En slettet bruger kan derfor blive trukket uden at nogen opdager det.
+  4. Fornyelsesmailen kan ramme en bruger, der er i 14-dages fristen.
+  5. Vilkårene lover, at abonnementet opsiges straks.
+- **Ramt i dag:** Ingen. Der er 0 abonnementer og 0 konti i sletning, og kassen er lukket.
+- **Anbefaling:** A (opsig i Stripe i samme trin som sletningen, og stop sletningen med ALERT, hvis Stripe fejler). Senere C (webhooken opsiger og alarmerer, hvis en slettet bruger trækkes). Venter på ejerens valg.
