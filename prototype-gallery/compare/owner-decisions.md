@@ -924,3 +924,15 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Teksterne i universe-error-texts-11dec.md (E1–E5) er godkendt.
 - Hver fejl taler samme sprog som siden omkring den: E1 (programsiden), E3 (Arrive) og E4 (profilen) bruger engelsk, ligesom siderne gør i dag. E2 og E5 bruger alle 4 sprog. DA/ES/DE til E1/E3/E4 ligger klar til senere.
 - E5 beholder sin rolige rolle for skærmlæsere (status, ikke alarm).
+
+## 11. dec — Fejl-tilstande E1–E4 bygget
+
+- Bygget i preview (ikke live), bag universe-flaget, med de godkendte tekster:
+  - E1 programsiden (engelsk), E2 dagens tanke (4 sprog), E3 Arrive-oversigten (engelsk), E4 profilen (engelsk).
+- E3: brugeren ser aldrig længere en rå teknisk fejltekst, når et svar ikke kan gemmes. Lektionsafspilleren er ikke ændret.
+- E4: siden beholder én skjult overskrift ("Your profile"), så skærmlæsere ikke hører fejlen to gange. "Use for this visit only" er stadig der.
+- Komponenten fik: rolig rolle (status), id på første linje, knap der kan være optaget, og plads til én ekstra knap.
+- Test først (rød, derefter grøn). 20 relaterede testfiler er grønne, typecheck er rent, og kvalitetstjekket bestod (gates/run-11dec-us2-report.json).
+- Krise, Orion, support og betaling er ikke rørt (tjekket med søgning).
+- E5 er IKKE bygget: Claude fandt en fejl i sit eget forslag. Forsidens rigtige tekst i dag er en anden end den, der stod i dokumentet. Det kræver ejerens svar.
+- Floot-checkpoint: "Universe error states E1–E4 with approved texts".

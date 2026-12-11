@@ -1,6 +1,6 @@
 # Fejl-tilstande i universet: tekstforslag til godkendelse (11. dec.)
 
-Status: **forslag, ikke bygget**. Intet af dette er i appen, før du har godkendt det.
+Status: **godkendt 11. dec.** E1–E4 er bygget i preview. E5 venter (se rettelsen under E5).
 
 Hver fejl får tre linjer: **hvad** skete, **hvorfor** (det mest sandsynlige), og **hvad du kan gøre nu**.
 
@@ -72,6 +72,8 @@ I dag: "Your saved profile could not be opened." / "You can retry, or answer pri
 | DE | Dein gespeichertes Profil hat sich nicht geöffnet. | Wahrscheinlich ist die Verbindung abgebrochen, oder dein Konto hat nicht rechtzeitig geantwortet. Es wurde nichts gelöscht. | Versuche es erneut oder antworte nur für diesen Besuch privat. |
 
 ## E5 · Gemt plads eller valg kunne ikke læses (næste skridt)
+
+**Rettelse (Claude, 11. dec.):** "Hvad"-teksten nedenfor er taget fra den forkerte kilde. Under universet viser forsiden i dag: "Some of your saved practices didn't load. Nothing is lost." (DA: "Noget af det, du har gemt, blev ikke hentet. Intet er gået tabt."). E5 er derfor ikke bygget, før ejeren har set den rigtige tekst.
 
 Min anbefaling: denne beholder sin rolige rolle for skærmlæsere (status, ikke alarm), fordi den vises på forsiden og ikke stopper noget. Den får kun universets udseende.
 
