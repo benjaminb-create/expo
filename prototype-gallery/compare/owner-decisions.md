@@ -1205,3 +1205,9 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Fundet undervejs:** Stripe kan selv sende fornyelsespåmindelser ("Send emails about upcoming renewals"). Vælger du den, skal vores egen mail ikke tændes, ellers får kunden to.
 - **Test:** `withinRenewalReminder.spec.tsx` (13 tests) og `renewalReminderJob.spec.tsx` (5 tests). Begge var røde før koden (modulet fandtes ikke) og er grønne efter. Kvitterings- og fortrydelsestestene er stadig grønne, og typecheck er ren. Quality gate ws16: PASS (13 sider, 0 blokerende).
 - **Rører ikke:** krise/sikkerhed, Orion-chat og support. Checkout er stadig lukket.
+
+## 11. dec. – Påmindelse før årsfornyelse: teksten er godkendt
+- **Ejerens valg:** "Approve our text".
+- **Gjort (kun preview):** teksten er markeret som godkendt i koden (`RENEWAL_REMINDER_COPY_STATUS = "approved"`). Ændres ordlyden senere, skal den godkendes igen.
+- **Stadig slukket:** `WITHIN_RENEWAL_REMINDER_ENABLED = false`. Jobbet er ikke registreret som planlagt job, og databasen (`renewal-reminder-migration-draft-11dec.sql`) er ikke oprettet. Der sendes ingen mails.
+- **Test:** testen blev først ændret til at kræve "approved" og var rød. Efter ændringen i koden er den grøn. 3 spec-filer er grønne, og typecheck er ren. Stripes egen påmindelse skal derfor IKKE tændes.
