@@ -1144,3 +1144,9 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Ejerens svar:** "Lad payment now", rettet af ejeren til **"Lav payment nu"**. Claude læste først svaret som "lad betalingen ligge"; det var forkert.
 - **Betyder:** Betaling er ikke længere parkeret for hul C. Ejeren vælger, hvordan det skal bygges (se næste punkt). Intet er bygget endnu.
 - **Hul D, mulighed 1** (gemte kort følger kontoen i My Journey) er dermed allerede bygget med privatlivsrettelsen ovenfor.
+
+## 11. dec. – Betaling: plan og statuskontrol
+- **Ejerens valg:** "Full payment (task 35)" – plan først, intet bygges og ingen penge flyttes uden ejerens ja. Derefter "Read-only status check".
+- **Plan-udkast:** `payment-plan-draft-11dec.md` (kun læsning af kode og noter).
+- **Status (kun læsning):** checkout er slået til med live Stripe-nøgle. Den udgivne medlemskabsside viser priser og "Subscribe". Siden lover stadig "all four ORIGIN apps … CONNECT", som ikke passer med vilkår v9. Se planens afsnit 6.
+- **Intet ændret.** Ingen Stripe-kald, der skriver, og ingen ændring i flag, pris eller checkout.

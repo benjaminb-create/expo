@@ -164,3 +164,9 @@ Hvert trin: test først (rød → grøn), kun i preview, intet med rigtige penge
 - **Fælles database.** Testdata og testkonti blandes med rigtige brugere (fx testkontoen fra 10. dec.).
 - **Ejer-værktøjer** (`runBundleCheckoutGate`, `runBundleSwitchGate`, `resendBundleEvent`) rører live-Stripe. De må kun køres med ejerens ja.
 - **Hurtige ændringer i Stripes API.** Koden har allerede måttet rettes for nye API-versioner (ui_mode, dahlia). Kan ske igen.
+
+## 6. Statuskontrol 11. dec. (ejerens valg: "Read-only status check")
+- **`inspectOriginBundleReadiness` (kun læsning, kun ja/nej):** checkout slået TIL, live Stripe-nøgle sat (server-nøgle fra `ORIGIN_TDKH_SECRET_KEY`), katalog, portal og webhook sat op, regnskabet forbundet. Intet blev ændret i Stripe.
+- **Den udgivne app (within.originwithin.me/membership, ikke logget ind):** viser priserne USD 24.99 per month og USD 179.99 per year og teksten "Subscribe". Selve købsknappen vises ikke for en, der ikke er logget ind.
+- **Konklusion:** betalingen er åben med rigtige penge i den udgivne app. Den er ikke parkeret i praksis.
+- **Ny fejl fundet:** medlemskabssiden siger stadig "Membership covers all four ORIGIN apps: WITHIN, BREATH, PERFORMANCE and CONNECT". Det passer ikke med vilkår v9 (kun WITHIN), og CONNECT er fjernet fra WITHIN. Det er salgstekst på en side, hvor man kan betale.
