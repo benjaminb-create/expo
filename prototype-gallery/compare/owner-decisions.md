@@ -813,3 +813,16 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - Appen bruger ikke længere Supabase-funktionerne `within-orion-speech-socket` og `within-orion-speech-turn` og kan slettes.
   - Det samme gælder database-funktionerne `within_orion_call_create_engine`, `within_orion_call_prepare_engine`, `within_orion_call_start_latest` og `within_orion_call_lookup_recovery`.
   - Tag en eksport først.
+
+## 11. dec: Hele testsuiten og kvalitetskontrollen efter oprydningen i opkaldskoden
+
+- **Hvorfor:** ejeren sagde "Gå videre imens". Efter to oprydninger i opkaldskoden samme dag skulle hele appen tjekkes igen.
+- **Testsuiten:** alle 777 testfiler er kørt, og alle er grønne. Ingen fejl.
+- **Kvalitetskontrol på preview:**
+  - Resultat: PASS på 13 sider, 0 blokerende fejl.
+  - Tilgængelighed (axe): 0 fejl på alle sider.
+  - Ingen sider kan scrolles sidelæns.
+  - Største visuelle afvigelse fra baseline er 2,1 % på `/`.
+  - Én lille trykflade på `/clarity-preview` er stadig kendt og ikke blokerende.
+- **Rapport:** `gates/run-11dec-cleanup-report.json`. Den er tjekket for tokens og koder, og der er 0 fund.
+- **Live:** intet er ændret på live.
