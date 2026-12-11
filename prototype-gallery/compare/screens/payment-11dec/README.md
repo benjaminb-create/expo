@@ -40,3 +40,11 @@ Fortrydelsessiden:
 **Sådan blev billedet lavet:** Kun i testbrowseren blev svaret fra `/_api/within-deletion-billing` sat til 503 (fejl). Et kald til `origin-account-lifecycle` med `"action":"request"` ville være blevet blokeret, og det samme gælder det gamle `delete-account`. Tællerne viste 1 kald til betaling, 0 sletteanmodninger og 0 gamle kald. Testkontoen blev aldrig sat til sletning, og Stripe blev ikke kaldt.
 
 **Set på billedet:** Fejlteksten står under knappen. Den røde boks "Agent preview", som var med på et tidligere forsøg, kom fra et preview-link, der var ved at udløbe. Den kommer ikke fra appen. Med et nyt link var det eneste fejlsvar vores eget falske 503.
+
+## Billede 9: Slettetrinet på iPhone viser kun Stripe-teksten (11. dec, ejerens valg "Fix iOS deletion step")
+
+| Fil | Hvad den viser |
+|---|---|
+| 9-deletion-step-ios-en.png | /account-delete på iPhone for et medlem, efter at DELETE er skrevet i feltet. Kun Stripe-teksten vises: medlemskabet opsiges straks ved sletning. Der er ingen advarsel om App Store eller Google Play og intet flueben. Knappen "Schedule deletion in 14 days" kan bruges uden flueben. |
+
+**Sådan blev billedet lavet:** Siden kørte som iOS (Capacitor meldte `native:true, platform:"ios"`). Testkontoen er ikke medlem, så kun i testbrowseren blev adgangskvitteringen sat til medlem. Intet blev skrevet på serveren. Spærringerne var de samme som ved billede 8. Tællerne viste 0 kald til betaling, 0 sletteanmodninger og 0 gamle sletkald. Knappen blev aldrig trykket.

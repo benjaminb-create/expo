@@ -1325,3 +1325,34 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   2. Fortrydelsesknappen bruger en ALERT-linje som eneste signal om, at en kunde har fortrudt. Den må derfor ikke slås til, før ALERT-linjerne når frem.
   3. Orions sundhedstjek mailer allerede ejeren hvert 10. minut ved fejl. Den kanal virker og sendte senest en mail 8. dec.
 - **Anbefaling i planen:** Mulighed 1. En privat tabel og en ny, separat funktion, der mailer nye ALERT-linjer på samme måde som Orion. Indtil da kan Claude læse loggen, når ejeren spørger. Det kræver ja til DDL, deploy, cron-job og en første prøvemail. Venter på ejerens valg.
+
+### 11. dec 2026: Slettetrinet fortæller sandheden om Stripe-medlemskabet på iPhone (kun preview)
+
+- **Ejerens valg:** "Fix iOS deletion step (Recommended)".
+- **Problemet (rapportens §2.6):** På iPhone kaldte slettesiden medlemskabet et "App Store"-abonnement, sagde at det fortsætter, og krævede et flueben. Teksten om Stripe blev ikke vist. Men WITHIN sælger intet i App Store eller Google Play. Alle medlemskaber er web-medlemskaber i Stripe, og siden A opsiges de, før sletningen planlægges.
+- **Rettet:**
+  - Et medlemskab tæller nu som web-medlemskab på iPhone, Android og web. Alle medlemmer ser den samme tekst: "Your web (Stripe) membership is cancelled immediately when you delete your account. …". Teksten er A07 FINAL og er ikke ændret.
+  - Advarslen om App Store og Google Play og fluebenet er væk, fordi de ikke var sande.
+  - Hvis medlemskabet ikke kan hentes, vises kun Stripe-teksten. Der er intet flueben.
+  - Ingen medlemskab: trinet viser intet, som før.
+  - Butiksgrenen er gemt bag en ny kontakt, `WITHIN_STORE_PURCHASES_ENABLED`, som står på `false`. Den slås kun til, hvis der en dag sælges i App Store.
+  - Alle 4 sprog (en, da, es, de) bruger de eksisterende tekster.
+- **Filer:** `helpers/withinDeletionSubscription.tsx`, `components/WithinDeletionSubscriptionStep.tsx`, `helpers/withinDeletionSubscription.spec.tsx` og `helpers/withinAccountData.spec.tsx`.
+- **Test:**
+  - Testfilen var rød først (3 forventede fejl) og er grøn nu.
+  - `helpers/withinAccountData.spec.tsx` forventede stadig det gamle flueben og fejlede. Claude har rettet testen, så den nu forventer, at der ikke er noget flueben, og at DELETE er nok til at bruge knappen. Nu er 11 relaterede testfiler grønne.
+  - Typecheck er ren.
+- **Billede:** `screens/payment-11dec/9-deletion-step-ios-en.png`. Siden kørte som iOS og viste kun Stripe-teksten. Testkontoen blev vist som medlem kun i browseren. Knappen "Schedule deletion in 14 days" blev aldrig trykket, og der gik ingen sletteanmodning eller Stripe-kald afsted.
+- **Uændret:** Intet er udgivet. Stripe, Supabase og databasen er ikke rørt.
+- **Lille unøjagtighed:** Gamle WITHIN-adgange (legacy) uden Stripe-abonnement ser også Stripe-teksten. Det er ufarligt, fordi adgangen alligevel ender med kontoen.
+
+### 11. dec 2026: Fornyelsesmailen springer konti over, der er ved at blive slettet (kun preview)
+
+- **Ejerens valg:** "Renewal skips deletions (Recommended)".
+- **Rettet:** Fornyelsesmailen kunne i teorien ramme et medlem, der har bedt om at få sin konto slettet. Det er nu lukket to steder.
+  1. Sletningen opsiger web-medlemskabet i Stripe først (valg A). Mailen læser abonnementet i Stripe igen før afsendelse og sender intet til et opsagt abonnement. Det er nu låst fast med en test.
+  2. Der er også en ekstra kontrol. Før mailen sendes, læser serveren kontoens status i tabellen `origin_account_lifecycle` med en ren læsning. Står kontoen som "venter på sletning", "slettes" eller "sletning ikke færdig", sendes intet. Loggen får en linje uden bruger-id.
+- **Ved tvivl sendes intet:** Kan status ikke læses, eller er den ukendt, sendes der ingen mail. Det tælles som en fejl med den sædvanlige ALERT. Kontrollen sker, før perioden reserveres, så en konto, der bliver gendannet, får mailen ved næste daglige kørsel.
+- **Test:** Der er 8 nye test i fornyelsesmailens testfil. 7 af dem var røde først. Testen for valg A var grøn fra starten, fordi den låser noget fast, der allerede virker. Jobbets testfil har 4 nye test, som alle var røde først. Nu er begge testfiler grønne, og typecheck er ren for de 4 filer. Claude har kørt testene og typecheck igen og tjekket i databasen, at tabellen kun kan indeholde de 3 slettestatusser. Ingen række betyder derfor en aktiv konto.
+- **Uændret:** Fornyelsesmailen er stadig slået fra, og jobbet er stadig ikke registreret. Databasen er ikke ændret: ingen ny tabel og ingen ny funktion. Stripe, Supabase og mail er kun kaldt af falske test. Intet er udgivet, og intet er synligt for brugerne, så der er ikke taget billeder.
+- **Åbent punkt:** Fejl-ALERT'en for fornyelsesmailen viser stadig bruger-id'et, ligesom de gamle fejl gjorde. Den nye linje for en overspringning har intet bruger-id.
