@@ -1043,3 +1043,12 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Til senere (ikke rettet): arkets indhold går helt ud til kanten uden luft i siderne. Sådan var det også på den gamle forside.
 - Test først (rød, så grøn). 13 relaterede testfiler består (ny: controlRoomAboutOrion), og typecheck er ren. Kvalitetstjek run-11dec-ws7: PASS (13 sider, 0 blokerende).
 - Floot-checkpoints: "Profile: About Orion (name and Forget these) reachable from the control room" og "About Orion row matches the links beside it". Skærmbilleder: profile-about-orion-row-11dec.png og profile-about-orion-sheet-11dec.png.
+
+## 11. dec · Gæstelys fra First Light flyttes nu også ind på kontoen i kontrolrummet
+- Ejerens valg: "Move guest-lights adopt (Recommended)" og "Home, under greeting (Recommended)".
+- Kontrolrummets Home viser nu det samme tilbud som den gamle forside, lige under hilsenen: "Your lights from before you signed in are on this device." med knapperne "Add to my sky" og "Not now". Ingen ny tekst.
+- Samme regler som før: tilbuddet vises kun med en gyldig overdragelse fra First Light (højst 7 dage gammel), kun for loggede ind og kun når der er gæstelys på enheden. Det forsvinder efter begge knapper. "Add to my sky" flytter lysene og dagens behov, hvis det er fra i dag. "Not now" flytter intet.
+- Tilbuddet ligger som et glaskort hen over toppen af kortene, indtil man har trykket.
+- Test først (rød, så grøn). 11 relaterede testfiler består, og typecheck er ren. Kvalitetstjek run-11dec-ws8: PASS (13 sider, 0 blokerende).
+- Skærmbilledet er taget i preview med et gæstelys lagt ind i den midlertidige browser. Der er ikke trykket på knapperne, og intet er gemt på testkontoen.
+- Floot-checkpoint: "Control-room Home offers once to add First Light guest lights". Skærmbillede: control-room-first-light-adopt-11dec.png.
