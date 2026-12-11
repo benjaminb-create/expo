@@ -1186,3 +1186,9 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Database:** tabel og funktion ligger kun som udkast i `withdrawal-migration-draft-11dec.sql`. Udkastet er ikke kørt, fordi preview deler den live database. Det kører først efter dit ja.
 - **Test:** ny `withinWithdrawalServer.spec.tsx` med 8 tests. Den var rød før ændringen (modulet fandtes ikke) og grøn efter. 5 relaterede spec-filer er grønne, og typecheck er ren. Quality gate ws15: PASS (13 sider, 0 blokerende).
 - **Rører ikke:** krise/sikkerhed, Orion-chat og support. Checkout er stadig lukket.
+
+## 11. dec. – Fortrydelse: tabellen er oprettet
+- **Ejerens valg:** "Create the table".
+- **Gjort (live database, kun tilføjet):** Migrationen `within_withdrawals` er kørt på tdkh. Den har oprettet én ny, tom, privat tabel (`origin_billing_private.within_withdrawals`) og én funktion (`within_record_withdrawal`). Eksisterende data er ikke rørt.
+- **Tjekket:** tabellen er tom (0 rækker) og har rækkesikkerhed slået til. Hverken anonyme eller loggede brugere kan læse den eller kalde funktionen; kun serveren kan. Et testkald gav et id og databasens tid i det rigtige format. Kaldet blev rullet tilbage, så der ikke ligger nogen testdata.
+- **Stadig slukket:** `WITHIN_WITHDRAWAL_ENABLED` er `false`. Ingen brugere ser en ændring, og checkout er stadig lukket.

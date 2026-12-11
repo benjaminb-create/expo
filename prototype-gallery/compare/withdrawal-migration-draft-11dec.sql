@@ -1,4 +1,4 @@
--- DRAFT, NOT APPLIED (11 Dec 2026). A4 online withdrawal: storage for the withdrawal statement.
+-- APPLIED 11 Dec 2026 on tdkh as migration "within_withdrawals" (owner: "Create the table"). Was: DRAFT, NOT APPLIED.
 -- Applies to the shared tdkh project (the preview and the live app use the same database), so it runs ONLY after the owner's yes.
 -- Mirrors public.within_record_checkout_consent: private table, insert-only RPC, service role only, database time.
 -- The app side is helpers/withinWithdrawalServer.tsx (WITHDRAWAL_RPC = within_record_withdrawal), OFF behind WITHIN_WITHDRAWAL_ENABLED.
