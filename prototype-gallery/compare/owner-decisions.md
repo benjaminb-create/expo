@@ -1027,3 +1027,9 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Alle 767 testfiler består (39 omgange med 20 filer ad gangen). 0 fejl, og ingen ustabile tests.
 - Kørt mod preview efter dagens ændringer (L4/L5, T3, tablet og Journey-links). Seneste kvalitetstjek er run-11dec-ws6: PASS.
 - Live er ikke rørt. Der udgives ikke uden ejerens ja.
+
+## 11. dec · Plan for oprydning af den gamle forside
+- Ejerens valg: "Plan old-Home cleanup (Recommended)". Det er kun en plan. Ingen kodeændringer, intet slettet.
+- Ca. 21 filer og ca. 950 linjer bruges kun af de gamle forsider, som aldrig vises i produktion.
+- Vigtige fund: knappen "få Orion til at glemme" (privatliv) og flytningen af gæstelys fra First Light ind på kontoen findes kun på den gamle forside og kan ikke nås i produktion.
+- Detaljer og forslag til rækkefølgen: old-home-cleanup-plan-11dec.md. Hvert trin venter på ejerens ja.
