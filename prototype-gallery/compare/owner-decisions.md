@@ -1300,3 +1300,18 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Test:** 2 nye testfiler var røde først og er grønne nu. 4 gamle testfiler har fået et svar på det nye kald. Fuld kørsel: 786 af 786 grønne. Typecheck er ren, og der er lavet checkpoint.
 - **Uændret:** Intet er udgivet. Stripe er kun kaldt af falske test. Databasen er ikke ændret. Køen og triggeren fra tjekket står stadig.
 - **Næste i rækken (venter på ejerens valg):** C (webhook-sikkerhedsnet), fortrydelsesknappen, App Store-trinet for web-medlemmer og fornyelsesmailen i 14-dages fristen.
+
+### 11. dec 2026: Sikkerhedsnet i Stripe-webhooken for slettede konti (kun preview)
+
+- **Ejerens valg:** "C: Webhook safety net (Recommended)".
+- **Bygget:** Webhooken plejede at ignorere hændelser for en slettet konto uden at sige noget. Nu gør den 3 ting. Den spørger først Supabase Auth, om kontoen virkelig er slettet. Er den det, opsiger den et WITHIN-medlemskab, der stadig er åbent, med det samme. Og den skriver en ALERT.
+- **Penge:** Er der trukket penge, kommer der en ekstra ALERT om, at refusionen skal besluttes i hånden. Der refunderes aldrig automatisk.
+- **Sikkerhed:**
+  - Findes kontoen stadig, opsiges intet.
+  - Er svaret uklart, beder webhooken Stripe om at prøve igen senere.
+  - Kun live WITHIN-abonnementer, der tilhører netop den slettede bruger, kan opsiges.
+  - Nøglen er den samme som i A, så intet opsiges to gange.
+  - Betalingsregistret får intet skrevet.
+- **Test:** Den nye testfil var rød først og er grøn nu. 19 relaterede testfiler er grønne, og typecheck er ren. Der er lavet checkpoint.
+- **Uændret:** Intet er udgivet. Stripe og Supabase er kun kaldt af falske test. Databasen er ikke ændret. Intet er synligt for brugerne, så der er ikke taget billeder.
+- **Vigtigt hul:** ALERT-linjerne havner kun i serverloggen. Ingen får besked automatisk, før der er valgt en måde at blive varslet på.

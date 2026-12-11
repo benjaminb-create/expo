@@ -272,3 +272,20 @@ Claude har kørt SELECT-forespørgsler på Supabase-projektet tdkh. Intet er æn
 | Billede | `screens/payment-11dec/8-deletion-billing-failed-en.png` |
 | Ikke gjort | Intet er udgivet. Stripe er kun kaldt af falske test. Køen `lifecycle_billing_outbox` og triggeren er urørt: når B eller C bygges senere, tæller et abonnement, der allerede er opsagt, som færdigt. |
 | Stadig åbent | C (webhooken opsiger og alarmerer, hvis en slettet bruger trækkes). Oprydningen efter 14 dage tjekker stadig ikke Stripe. Trinet "App Store eller Google Play" vises stadig for web-medlemmer (fund 2.6). |
+
+## 8) Status efter ejerens valg C (11. dec, kun preview)
+
+| Del | Status |
+|---|---|
+| Hvor | Stripe-webhooken (`origin-bundle-events`), kun i det tilfælde, hvor ejeren af abonnementet ikke findes i vores betalingsregister (`owner_not_found`). Alle andre hændelser kører som før. |
+| 1. Er kontoen virkelig slettet? | Serveren spørger Supabase Auth. Kun svaret "user_not_found" tæller som bevis. Ethvert andet svar (fejl, timeout, en anden 404) giver 503, så Stripe sender hændelsen igen senere. Intet opsiges. |
+| 2. Kontoen findes stadig | Intet opsiges. Der skrives en ALERT om, at betalingsregistret mangler for en konto, der findes. |
+| 3. Kontoen er slettet, abonnementet er stadig åbent | Abonnementet opsiges med det samme (`invoice_now=false`, `prorate=false`). Den faste nøgle er den samme som i A, så A og C aldrig opsiger to gange. Der skrives en ALERT. |
+| 4. Der er trukket penge (`invoice.paid`) | Endnu en ALERT siger, at en slettet konto er blevet trukket, og at refusionen skal besluttes i hånden i Stripe. **Der refunderes ikke automatisk.** |
+| Kun WITHIN-medlemskaber | Serveren opsiger kun et abonnement, der er live, har et `sub_`-id, tilhører netop den slettede bruger og har WITHIN's katalogversion. Alt andet opsiges ikke, men får en ALERT. |
+| Allerede opsagt | Ingen handling. Der kommer kun en ALERT, hvis der blev trukket penge. |
+| Registret | Webhooken skriver stadig intet i betalingsregistret for en slettet bruger. |
+| ALERT-linjerne | De nævner kun Stripes hændelses-id og -type. Der står ingen bruger-, kunde- eller abonnements-id i dem. |
+| Test | Den nye testfil var rød først og er grøn nu. Den gamle webhook-test har fået et svar fra Supabase Auth i sit falske netværk. 19 relaterede testfiler er grønne, og typecheck er ren. |
+| Ikke gjort | Intet er udgivet. Stripe og Supabase er kun kaldt af falske test. Databasen er ikke ændret. |
+| Stadig åbent | **ALERT-linjerne havner kun i serverloggen. Ingen får besked automatisk** (spørgsmål 5). Oprydningen efter 14 dage tjekker stadig ikke Stripe. |
