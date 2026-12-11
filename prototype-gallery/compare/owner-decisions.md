@@ -1131,3 +1131,11 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Test:** `controlRoomNameAsk.spec.tsx` har 6 tests. Den var rød før ændringen og grøn efter. 12 relaterede spec-filer er grønne, og typecheck er ren. Quality gate ws11: PASS (13 sider, 0 blokerende).
 - **Rettet under vejs:** formularen stak ud over menuens kant på en telefon. Det er rettet og tjekket i preview. Se `home-orion-name-ask-11dec.png`.
 - **Rører ikke:** krise/sikkerhed, Orion-chat, support og betaling.
+
+## 11. dec. – Privatlivsfejl: gemte ting i My Journey følger kontoen
+- **Ejerens valg:** "Fix privacy bug first" (før hul C).
+- **Fejlen:** My Journey (/arrive) huskede, hvem der var logget ind, da siden åbnede. Hvis man skiftede konto eller loggede ud uden at forlade siden, blev den forrige persons gemte tanker og kort stående under "Saved". Lydbogens "In progress" havde samme fejl.
+- **Rettet (kun preview):** "Saved" og "In progress" følger nu den konto, der er logget ind. Ved kontoskift eller log ud forsvinder den forrige persons ting med det samme, og kun den nye persons egne ting vises.
+- **Ingen ny tekst og intet nyt design.** Intet slettes; dataene ligger stadig på enheden under den rigtige konto.
+- **Test:** `controlRoomJourneySwitch.spec.tsx` har 2 tests (kontoskift og log ud). Den var rød før ændringen og grøn efter. 15 relaterede spec-filer er grønne, og typecheck er ren. Quality gate ws12: PASS (13 sider, 0 blokerende).
+- **Rører ikke:** krise/sikkerhed, Orion-chat, support og betaling.
