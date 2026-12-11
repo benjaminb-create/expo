@@ -35,6 +35,7 @@
 
 12. `/arrive`: knappen "Stage 1 · Arrive" er let at ramme med tommelfingeren og folder lektionerne ud.
 13. Åbn dagens lektion, gå to trin frem, luk appen helt og åbn den igen. "Fortsæt hvor du slap" fører dig tilbage til samme trin.
+13b. Skriv `/my-journey` i adressen. Du lander på Min rejse (`/arrive`) og ikke på en gammel eller tom side. Det samme gælder knappen "Continue WITHIN" i Orion, hvis den vises.
 
 ## 5. Orion: chat
 
