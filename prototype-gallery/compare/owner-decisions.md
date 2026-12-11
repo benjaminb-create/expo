@@ -1072,3 +1072,23 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Rød/grøn: Test-runneren indlæser ikke CSS, så margenen er målt i den rigtige preview-browser (measure-about.js). Før: overskrift 25 px, delene 1 px (rød). Efter: alle 25 px i begge sider (grøn). 4 relaterede testfiler består.
 - Floot-checkpoint: "About Orion sheet keeps the header's 24px side margin". Skærmbillede: profile-about-orion-sheet-margin-11dec.png.
 - Kvalitetstjek run-11dec-ws9 (efter begge ændringer): PASS (13 sider, 0 blokerende).
+
+## 11. dec · Gamle forsiders tests: kort, og enhedsmærket ved login rettet
+- Ejerens valg: "Move old-Home specs (Recommended)" og bagefter "Move tests + fix device mark (Recommended)".
+- Kortet (old-home-spec-map-11dec.md) viser, hvad der sker med hver test af de gamle forsider:
+  - 30 flyttes til kontrolrummet.
+  - 11 er allerede dækket.
+  - 96 forsvinder sammen med de gamle forsider.
+  - Der er 8 huller (funktioner uden plads i kontrolrummet).
+- Hul 1 er rettet nu, fordi det var en fejl. Den gamle forside markerede enheden som "brugt med login", men kontrolrummet gjorde det ikke. Derfor kunne en udlogget besøgende på en brugt enhed blive sendt til First Light i stedet for /start. Nu markerer kontrolrummets Home enheden for loggede ind, og en gæst markerer intet. Ingen synlig ændring og ingen ny tekst.
+- Test først: controlRoomDeviceMark var rød (null i stedet for "1") og er nu grøn. 7 relaterede testfiler består.
+- Floot-checkpoint: "Control-room Home marks the device as used signed in (as the old Home did)".
+- De andre 7 huller tages med ejeren ét ad gangen:
+  1. Stille minut på Home
+  2. Orions navnespørgsmål og "velkommen tilbage"
+  3. Medlemskabs-fortsættelse
+  4. Gemte kort
+  5. Sprog på Home
+  6. Test af den nye fanebjælke
+  7. Profilinvitation
+- De flyttede tests skrives som nye kontrolrums-testfiler. De gamle tests bliver stående, indtil de gamle forsider fjernes.
