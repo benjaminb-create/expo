@@ -837,3 +837,28 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Intet er slettet.** Det venter på ejerens ja.
 - **Oprydning:** den midlertidige scanner er slettet igen fra preview.
 - **Live:** intet er ændret på live.
+
+## 11. dec: Ubrugt kode slettet (A + B + C)
+
+- **Ejerens valg:** "Delete A + B + C", efter at ejeren havde fået forklaret, hvad gruppe C er.
+- **Slettet i preview, 43 filer i alt:**
+  - A: 11 dele fra det gamle RESET-forløb.
+  - B: 7 ubrugte egne komponenter.
+  - C: 25 ubrugte standard-byggeklodser fra Floot.
+  - Floot sletter de tilhørende CSS-, eksempel- og testfiler sammen med dem.
+- **Beholdt:**
+  - De gamle versioner af vilkår og privatlivspolitik, som dokumentation for hvad tidligere brugere har sagt ja til. Det er advokatens beslutning.
+  - `withinTestBillingStore`, fordi betaling er parkeret.
+- **Checkpoints:**
+  - Før: "Before removing unused code (A+B+C)".
+  - Efter: "Removed 43 unused files".
+- **Test først:** en test, der skulle kræve, at filerne var væk, var rød før sletningen, som den skulle være. Den kunne bare aldrig blive grøn.
+  - Årsagen er, at Floots testmiljø har en kopi af kildekoden, som får nye og ændrede filer, men aldrig ser sletninger.
+  - En test baseret på filer kan derfor ikke bevise en sletning. Testen er fjernet igen i stedet for at efterlade en test, der altid er rød.
+- **Tjek i stedet:**
+  - Floots filliste bekræfter, at alle 43 filer er væk, og at de beholdte filer stadig findes.
+  - Typecheck af den kode, der sendes ud, er ren.
+  - Scanningen viste i forvejen, at ingen testfil importerede de slettede filer.
+  - Kvalitetstjekket på preview, som bygges ud fra den aktuelle kode, er PASS på 13 sider med 0 blokerende fejl. Tallene er de samme som før sletningen.
+  - Rapport: `gates/run-11dec-deadcode-report.json`. Den er tjekket for tokens og koder, og der er 0 fund.
+- **Live:** intet er ændret på live. Det sker først ved næste publicering, og den kræver ejerens ja.

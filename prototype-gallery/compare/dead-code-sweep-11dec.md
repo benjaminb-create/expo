@@ -1,4 +1,4 @@
-# Oprydning af ubrugt kode, 11. dec. Kun en liste: intet er slettet
+# Oprydning af ubrugt kode, 11. dec.
 
 ## Sådan er listen lavet
 
@@ -43,3 +43,9 @@ Den hører til betaling, som er parkeret.
 Det er mest test-fixtures, og det er i orden.
 
 **Anbefaling:** ingen ændring nu. Det kræver en gennemgang fil for fil.
+
+## Udført samme dag
+
+- **Ejerens valg:** "Delete A + B + C".
+- **Slettet i preview:** de 43 filer i gruppe A, B og C. Floot sletter samtidig de tilhørende CSS-, eksempel- og testfiler.
+- **Beholdt:** gruppe D (de gamle juridiske tekster) og E (`withinTestBillingStore`).
