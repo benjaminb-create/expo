@@ -1166,3 +1166,13 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Test:** `controlRoomJourneyCardOpen.spec.tsx` har 3 tests. Den var rød før ændringen og grøn efter. 15 relaterede spec-filer er grønne, og typecheck er ren. Quality gate ws13: PASS (13 sider, 0 blokerende). Se `journey-saved-card-open-11dec.png` og `journey-saved-card-back-11dec.png`.
 - **Kendt lille ting:** en tynd guldlinje omkring kortet ses stadig. Den er kun kosmetisk.
 - **Rører ikke:** krise/sikkerhed, Orion-chat, support og betaling.
+
+## 11. dec. – Betaling: boksen om "ufærdige apps" fjernet fra købet
+- **Ejerens valg:** "Remove the box entirely".
+- **Bygget (kun preview):** Købstrinnet har ikke længere afkrydsningen om, at BREATH, PERFORMANCE og CONNECT ikke er med. Tilbage er 18+-bekræftelsen og de to bekræftelser om straks levering (fortrydelsesret). Bestil-knappen åbner, når de tre er sat. Ingen anden ORIGIN-app nævnes ved købet, på alle fire sprog.
+- **Server og samtykke:** Serveren tager ikke længere imod de gamle felter. Det gemte samtykke får versionen `checkout-disclosures-4.3-20261126`. Databasen krævede aldrig boksen, så købet virker uden den. Kvitteringsmailen godtager stadig samtykker gemt før i dag.
+- **Medlemskabssiden i preview** nævner allerede kun WITHIN (vilkår v9). Den udgivne app er ældre og ændres først ved udgivelse.
+- **Uændret:** et internt teknisk id hedder stadig `origin-four-apps-20261108-v1`. Det ses ikke af brugeren; at ændre det kræver en ændring på serveren og hører til et senere trin.
+- **Test:** ny `withinCheckoutNoAppsBox.spec.tsx` med 5 tests. Den var rød før ændringen og grøn efter. 6 ældre spec-filer er rettet til den nye regel: withinCheckoutDisclosures, withinCheckoutConsentNb, originBundleBillingServer, originBundleWebhookDahlia, withinCheckoutGateBatch og membershipPageCut. I alt 15 betalings-spec-filer er grønne, og typecheck er ren. Quality gate ws14: PASS (13 sider, 0 blokerende).
+- **Intet live ændret:** checkout er stadig lukket. Ingen Stripe-kald, ingen priser rørt.
+- **Rører ikke:** krise/sikkerhed, Orion-chat og support.
