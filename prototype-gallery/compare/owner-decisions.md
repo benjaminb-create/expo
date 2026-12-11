@@ -725,3 +725,22 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - Det gælder alle 4 sprog, både med åben og med lukket checkout.
 - **Test:** ny test `orionMembershipCardTitle` (rød → grøn). 16 relaterede testfiler er grønne, og typecheck er ren.
 - **Preview-tjek:** testkontoen ser nu kortet med sætningen én gang. Se `p7-orion-card-after-11dec.png`. Før-billedet er `p7-orion-after-11dec-empty.png`.
+
+## 11. dec. 2026: Fuld testkørsel og kvalitetskontrol før Orions iPhone-test
+
+**Ejerens valg:** "Full suite + quality gate (Recommended)".
+
+- **Specsuiten:** 777 af 777 testfiler er grønne, kørt i 39 batches.
+  - 2 testfiler (`withinResetMigration` og `withinReturnOriginalAudio`) ramte tidsgrænsen på 2 sekunder, mens 9 batches og kvalitetskontrollen kørte samtidig på maskinen.
+  - Kørt alene bestod begge. Ingen kode er ændret.
+- **Kvalitetskontrol `run-11dec-final`:** PASS, 13 sider og 0 blokerende fejl.
+  - axe fandt 0 tilgængelighedsfejl.
+  - Ingen side scroller sidelæns.
+  - Forskellen er størst på Hjem (2.1) som før og 0.3 på /orion, hvilket svarer til dagens rettelse af medlemskortet.
+  - Rapporten ligger i `gates/run-11dec-final-report.json`.
+- **Plan-10dec:** fasetabellen er opdateret. Fase 1-6 er færdige, og koden til fase 7 er færdig.
+- **Tilbage i fase 7 (kan ikke bygges af Claude):**
+  - Orion (Grok) kører enhedstjeklisten på iPhone.
+  - Advokaten læser vilkår v9.
+  - Publicering sker kun med ejerens udtrykkelige ja.
+  - Betaling er stadig parkeret.
