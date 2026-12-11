@@ -612,3 +612,20 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Floot-checkpoint: "Phase 7: remove the parked OpenAI bridge and dev routes".
 - **Kvalitetstjek efter oprydningen:** GATE: PASS. Alle 13 sider er rene i axe, ingen har sidescroll, og alle afviger 0 % fra baseline. Oprydningen har altså ikke ændret noget synligt.
 - Skærmbilleder: p7-cleanup-before/after-11dec-orion.png.
+
+## 11. dec. 2026: fase 7, punkt 8: gamle Min rejse slettet
+
+- Ejerens valg: "Delete it now".
+- **Hvad er ændret:** `pages/my-journey.tsx` sender nu bare videre til `/arrive` (ny Journey). Den gamle side og dens CSS er væk. Alle links i appen, som pegede på `/my-journey`, peger nu på `/arrive`: fanebjælken, Orions "Fortsæt WITHIN", Daily, Indstillinger, konto-sider, dag 28 i RESET, breve og login-tilbagehop. Gamle links og deep links virker stadig, fordi de sendes videre.
+- **Test først:** `myJourneyRemoved.spec` fejlede først og er nu grøn. Den tjekker, at `/my-journey` lander på `/arrive` med og uden kontrolrum, og at Orions handling peger på `/arrive`.
+- **Specs:** 44 spec-filer nævnte `/my-journey`, og alle er grønne nu. Forventede links er ændret til `/arrive`.
+  - 10 tests, der kun tjekkede den gamle sides indhold, er slettet. Det samme gælder filen `withinRecentDestinations.spec`.
+  - Adfærd, som stadig findes, er testet direkte på komponenten: G1b-næste skridt, WHO-5-kortet og gemte øvelser.
+  - Der blev ikke fundet nogen fejl i selve appen.
+- **Bemærk:** `UniverseJourney`, `Who5TrendCard` og journey-tilstanden i `WithinNextStep` bruges ikke længere af nogen side. De kan fjernes i en senere oprydning.
+- **Kvalitetstjek:** GATE: PASS. Alle 13 sider er rene i axe, ingen har sidescroll, og alle afviger 0 % fra baseline.
+  - En tidligere kørsel viste 16 % afvigelse på /membership. Det skyldtes, at billedet blev taget, mens siden stadig indlæste ("Opening your ORIGIN account..."). Det var altså ikke en fejl i appen.
+- Floot-checkpoints:
+  - "Phase 7: old My Journey page removed, links point to /arrive"
+  - "Phase 7: specs updated after old My Journey removal (all green)"
+- Skærmbilleder: p7-mj-before-11dec-old-my-journey.png og p7-mj-after-11dec-arrive.png.
