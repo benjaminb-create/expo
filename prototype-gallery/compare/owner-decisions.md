@@ -862,3 +862,18 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - Kvalitetstjekket på preview, som bygges ud fra den aktuelle kode, er PASS på 13 sider med 0 blokerende fejl. Tallene er de samme som før sletningen.
   - Rapport: `gates/run-11dec-deadcode-report.json`. Den er tjekket for tokens og koder, og der er 0 fund.
 - **Live:** intet er ændret på live. Det sker først ved næste publicering, og den kræver ejerens ja.
+
+## 11. dec: Sikkerhedslinket "Help & support" er nu let at ramme
+
+- **Ejerens valg:** "Fix clarity tap target".
+- **Hvad var galt:** linket "Help & support" i linjen "stop her, hvis det bliver tungere" var kun 20 px højt. Det er for lille at ramme med en finger. Det var den sidste fejl i kvalitetstjekket.
+- **Rettelse:** linket fylder nu mindst 44 px i højden. Negative marginer tager den ekstra højde tilbage, så sætningen og linjeafstanden ikke flytter sig.
+  - Linjen findes ét sted i koden (`WithinStopLine`), så rettelsen virker på alle 6 skærme, der bruger den: Klarhed, Return to Yourself, workshops, Academy og et Moment.
+- **Test først:** en ny test i `phase6GateFixes` kræver et trykfelt på 44 px og uændret linjeafstand. Den var rød før rettelsen og er grøn nu.
+- **Tjek:**
+  - De 8 testfiler, der bruger linket, er grønne.
+  - Typecheck er ren.
+  - Kvalitetstjekket på preview er PASS på 13 sider med 0 blokerende fejl og 0 små trykflader på alle sider. Det er første gang, kvalitetstjekket er helt rent.
+  - Klarhedssiden har 0 % visuel forskel, så intet synligt har flyttet sig, og der er ikke noget nyt skærmbillede at gemme.
+  - Rapport: `gates/run-11dec-tap-report.json`. Den er tjekket for tokens og koder, og der er 0 fund.
+- **Live:** intet er ændret på live.
