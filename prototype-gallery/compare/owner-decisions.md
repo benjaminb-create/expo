@@ -936,3 +936,9 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Krise, Orion, support og betaling er ikke rørt (tjekket med søgning).
 - E5 er IKKE bygget: Claude fandt en fejl i sit eget forslag. Forsidens rigtige tekst i dag er en anden end den, der stod i dokumentet. Det kræver ejerens svar.
 - Floot-checkpoint: "Universe error states E1–E4 with approved texts".
+
+## 11. dec — E5 tekst valgt
+
+- Ejerens valg: "Keep today's words (Recommended)".
+- Hvad: "Some of your saved practices didn't load." Hvorfor: "The connection most likely dropped. Nothing is lost." Nu: "Try again." På 4 sprog (DA: "Noget af det, du har gemt, blev ikke hentet." / "Forbindelsen faldt sandsynligvis ud. Intet er gået tabt." / "Prøv igen.").
+- Rolig rolle for skærmlæsere (status, ikke alarm).
