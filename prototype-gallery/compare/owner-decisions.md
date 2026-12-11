@@ -826,3 +826,14 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - Én lille trykflade på `/clarity-preview` er stadig kendt og ikke blokerende.
 - **Rapport:** `gates/run-11dec-cleanup-report.json`. Den er tjekket for tokens og koder, og der er 0 fund.
 - **Live:** intet er ændret på live.
+
+## 11. dec: Tjek af ubrugt kode, kun en liste
+
+- **Hvorfor:** ejeren valgte "Dead code sweep" og sagde "Gå videre imens".
+- **Hvad er gjort:** hele preview-projektet er scannet for filer, som intet i appen bruger. Hver kandidat er bagefter tjekket for skjulte henvisninger.
+- **Liste og anbefalinger:** se `dead-code-sweep-11dec.md`.
+  - Gruppe A (det gamle RESET-forløb, 11 filer) og gruppe B (7 egne komponenter): anbefaling er at slette dem.
+  - Gruppe C (standard-UI), D (gamle juridiske tekster) og E (betaling): anbefaling er at beholde dem.
+- **Intet er slettet.** Det venter på ejerens ja.
+- **Oprydning:** den midlertidige scanner er slettet igen fra preview.
+- **Live:** intet er ændret på live.
