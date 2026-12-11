@@ -575,3 +575,12 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - Fund 2: på `/support` er nummerknapperne i teksten (112, 911, 999, 000, call, text, 988) 36 px høje. Planens mål (R1) er mindst 44 px på krisesiden. WCAG-minimum er 24 px.
   - Fund 3: på `/arrive` er knappen "Stage 1 · Arrive" 30 px høj.
 - Ingen kode er ændret i dette trin. Rettelserne afventer ejerens valg.
+
+## 11. dec. 2026: fase 6, de tre fund er rettet
+
+- Ejerens valg: "Fix all three (Recommended)".
+- **Test først:** den nye `helpers/phase6GateFixes.spec.tsx` fejlede først, fordi linket ikke havde nogen understregning. Nu er den grøn. Den kører sammen med 3 relaterede specs for krisesiden og Arrive, så 4 er grønne. Typecheck er ren. Højden på knapperne kan jsdom ikke se, så den er målt i browseren med kvalitetstjekket.
+- **Rettelse 1:** i stop-linjen (`components/WithinStopLine.tsx`) er linket "Help & support" nu altid understreget. Understregningen er sat direkte på linket, så ingen fælles stil kan fjerne den. Teksten er uændret.
+- **Rettelse 2:** på `/support` er nummerknapperne inde i teksten (112, 911, 999, 000, call, text, 988) nu mindst 44 px høje i stedet for 36 px (`components/WithinHumanSupport.module.css`). Teksterne er uændrede.
+- **Rettelse 3:** knappen "Stage 1 · Arrive" i Min rejse er nu mindst 44 px høj i stedet for 30 px (`components/ControlRoomJourney.module.css`). Udseendet er det samme.
+- Floot-checkpoint: "Phase 6: three quality-gate fixes".
