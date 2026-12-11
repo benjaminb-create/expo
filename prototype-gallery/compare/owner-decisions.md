@@ -977,3 +977,9 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Kendt problem (fandtes også før): i den korte profil ruller siden ned til overskriften, så stjernerne over den gemmer sig under topbjælken.
 - Test først (rød, så grøn). 20 relaterede testfiler består, og typecheck er ren. Kvalitetstjek run-11dec-ws2: PASS (13 sider, 0 blokerende).
 - Floot-checkpoint: "Star progress in profile questions and learning view". Skærmbilleder: universe-progress-profile-full-11dec.png og universe-progress-profile-quick-11dec.png.
+
+## 11. dec · Profilens stjerner bliver synlige
+- Ejerens valg: "Fix the hidden stars (Recommended)".
+- Med universet slået til ruller spørgsmålsvisningen nu til toppen af kortet, med plads til topbjælken, i stedet for til overskriften. Stjernerne kan derfor ses. Fokus til skærmlæsere er stadig på spørgsmålet.
+- Test først (rød, så grøn). 5 relaterede testfiler består, og typecheck er ren. Kvalitetstjek run-11dec-ws3: PASS (13 sider, 0 blokerende).
+- Floot-checkpoint: "Profile questions keep their stars in view". Skærmbilledet universe-progress-profile-quick-11dec.png er opdateret.
