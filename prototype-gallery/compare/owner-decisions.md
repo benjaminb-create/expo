@@ -1033,3 +1033,13 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Ca. 21 filer og ca. 950 linjer bruges kun af de gamle forsider, som aldrig vises i produktion.
 - Vigtige fund: knappen "få Orion til at glemme" (privatliv) og flytningen af gæstelys fra First Light ind på kontoen findes kun på den gamle forside og kan ikke nås i produktion.
 - Detaljer og forslag til rækkefølgen: old-home-cleanup-plan-11dec.md. Hvert trin venter på ejerens ja.
+
+## 11. dec · "About Orion" med navn og "Forget these" ligger nu i Profilen
+- Ejerens valg: "Move About Orion + forget (Recommended)" og "Profile, by privacy (Recommended)".
+- Profilens gruppe "Orion AI" har fået rækken "About Orion" mellem "Memory & privacy" og "Report a problem". Den åbner det samme ark som på den gamle forside, med samme tekster: åbn chatten, dit navn (valgfrit), hvad Orion husker og "Forget these".
+- Ingen ny tekst. "About Orion" er det godkendte navn fra arket.
+- Privatliv: når man åbner Profilen eller arket, gemmes der intet om besøget og intet om, hvad himlen viste. Det sker stadig kun på forsiden. Kun det, man selv trykker på (gem navn, fjern navn, glem), bliver gemt.
+- "Forget these" sletter navn og seneste ord og lader himlen være som den er. Det er testet.
+- Til senere (ikke rettet): arkets indhold går helt ud til kanten uden luft i siderne. Sådan var det også på den gamle forside.
+- Test først (rød, så grøn). 13 relaterede testfiler består (ny: controlRoomAboutOrion), og typecheck er ren. Kvalitetstjek run-11dec-ws7: PASS (13 sider, 0 blokerende).
+- Floot-checkpoints: "Profile: About Orion (name and Forget these) reachable from the control room" og "About Orion row matches the links beside it". Skærmbilleder: profile-about-orion-row-11dec.png og profile-about-orion-sheet-11dec.png.
