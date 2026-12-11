@@ -1139,3 +1139,8 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Ingen ny tekst og intet nyt design.** Intet slettes; dataene ligger stadig på enheden under den rigtige konto.
 - **Test:** `controlRoomJourneySwitch.spec.tsx` har 2 tests (kontoskift og log ud). Den var rød før ændringen og grøn efter. 15 relaterede spec-filer er grønne, og typecheck er ren. Quality gate ws12: PASS (13 sider, 0 blokerende).
 - **Rører ikke:** krise/sikkerhed, Orion-chat, support og betaling.
+
+## 11. dec. – Hul C: betalt fortsættelse fra det gamle Hjem
+- **Ejerens valg:** "Lad payment now" – betalingen bliver liggende.
+- **Betyder:** Ingen ændring i adgang, pris eller checkout. Kontrolrummet får ikke en vej til betaling nu. Hullet tages op igen, når ejeren åbner for betaling (opgave 35 er stadig parkeret).
+- **Hul D, mulighed 1** (gemte kort følger kontoen i My Journey) er dermed allerede bygget med privatlivsrettelsen ovenfor.
