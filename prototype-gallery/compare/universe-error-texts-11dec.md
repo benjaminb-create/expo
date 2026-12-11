@@ -1,6 +1,6 @@
 # Fejl-tilstande i universet: tekstforslag til godkendelse (11. dec.)
 
-Status: **godkendt 11. dec.** E1–E4 er bygget i preview. E5 venter (se rettelsen under E5).
+Status: **godkendt 11. dec.** E1–E5 er bygget i preview. E5 bruger forsidens nuværende ord (ejerens valg, se owner-decisions.md).
 
 Hver fejl får tre linjer: **hvad** skete, **hvorfor** (det mest sandsynlige), og **hvad du kan gøre nu**.
 

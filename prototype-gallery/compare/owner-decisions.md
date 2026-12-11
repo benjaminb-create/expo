@@ -942,3 +942,11 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Ejerens valg: "Keep today's words (Recommended)".
 - Hvad: "Some of your saved practices didn't load." Hvorfor: "The connection most likely dropped. Nothing is lost." Nu: "Try again." På 4 sprog (DA: "Noget af det, du har gemt, blev ikke hentet." / "Forbindelsen faldt sandsynligvis ud. Intet er gået tabt." / "Prøv igen.").
 - Rolig rolle for skærmlæsere (status, ikke alarm).
+
+## 11. dec — Fejl-tilstand E5 bygget
+
+- Næste skridt på forsiden: "Some of your saved practices didn't load." / "The connection most likely dropped. Nothing is lost." / "Try again." på 4 sprog, som rolig status (ikke alarm). Bygget i preview bag universe-flaget.
+- Den eksisterende test (withinPlainCopyScreens) blev opdateret til den nye form først, og den fejlede, før koden blev ændret.
+- 28 relaterede testfiler er grønne, typecheck er rent, og kvalitetstjekket bestod (gates/run-11dec-us3-report.json).
+- Alle fem fejl-tilstande (E1–E5) er nu bygget.
+- Floot-checkpoint: "Universe error state E5: next step on Home".
