@@ -1248,3 +1248,12 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - `withinUniverseHome`: testen "intet streak- eller fraværssprog" fanger ordet "missed" i refleksionskortet "I can tell a friend I missed them." Det ligner en falsk alarm, men det er din beslutning, om kortteksten eller testen skal ændres.
 - `withinInstructionFilm`: en afspillertest ("Expected 0 to be greater than 0"). Den skal undersøges.
 - 5 gamle kopier i `static/__dev/parked/` kan ikke køres af testmotoren. Det er forventet.
+
+### 11. dec 2026: Bestillingsknappen holder sig inden for kortet (kun preview)
+
+- **Ejerens valg:** "Fix the order button".
+- **Årsag:** Knappens tekst stod altid på én linje. Derfor blev knappen 331 px bred i et kort med 300 px plads på en 390 px telefon.
+- **Rettet:** Knappen er nu højst lige så bred som kortet, teksten deler sig pænt på to linjer, og knappen er mindst 48 px høj. Teksten er uændret.
+- **Test:** Den nye test `withinCheckoutPayFit` var rød først og er grøn nu. 13 andre test af købstrinnet er grønne, og typecheck er ren. Målt i en rigtig browser passer knappen på 320, 375, 390 og 430 px. Billedet er `screens/payment-11dec/7-order-button-fits-390.png`.
+- **Uændret:** Køb er stadig lukket. Intet er udgivet, og Stripe er ikke rørt.
+- **Lille ting set:** Knappen står tæt op ad linjen "See Terms." over den. Den er ikke rettet.
