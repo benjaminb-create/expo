@@ -965,3 +965,15 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Skærmlæsere hører: "Week 1: 0 of 6 lessons done. 0 of 36 in Stage 1." Stage 1-kortet viser stadig "x of 36 done".
 - Test først (rød, så grøn). 10 relaterede testfiler består, og typecheck er ren. Kvalitetstjek run-11dec-ws1: PASS (13 sider, 0 blokerende).
 - Floot-checkpoint: "My Journey: this week's stars replace the 0/36 ring". Skærmbillede: universe-progress-week-stars-11dec.png.
+
+## 11. dec · Stjerne-fremskridt i profilen og læringsvisningen
+- Ejerens valg: "Build both as shown (Recommended)". Forslaget ligger i universe-progress-p3-p5-11dec.png.
+- Én fælles komponent (UniverseStepStars) bruges nu tre steder: ugens stjerner på "Min rejse", profilens spørgsmål og læringsvisningen.
+- Profil, kort udgave: 6 stjerner og "Question x of 6".
+- Profil, fuld udgave: stjerner for kapitlet man er i (3–10), 7 prikker for kapitlerne og "Question x of y in this chapter". Skærmlæsere hører også det samlede tal ("Question 1 of 41. Chapter 1 of 7, question 1 of 3.").
+- Læringsvisning: én stjerne pr. session, tændt når den er markeret som læst, når der er højst 12 sessioner. Ellers bliver bjælken. Teksten bliver stående.
+- Quest-verdenen er uændret, fordi den allerede er en sti med ét sted pr. session.
+- Kun med universet slået til. Med det slået fra er bjælkerne som før.
+- Kendt problem (fandtes også før): i den korte profil ruller siden ned til overskriften, så stjernerne over den gemmer sig under topbjælken.
+- Test først (rød, så grøn). 20 relaterede testfiler består, og typecheck er ren. Kvalitetstjek run-11dec-ws2: PASS (13 sider, 0 blokerende).
+- Floot-checkpoint: "Star progress in profile questions and learning view". Skærmbilleder: universe-progress-profile-full-11dec.png og universe-progress-profile-quick-11dec.png.
