@@ -1057,7 +1057,7 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Ejerens valg: "Move letters notice (Recommended)", "Letters in My Journey (Recommended)", "Card at the end (Recommended)" og "Home, under greeting (Recommended)".
 - Fundet: brevskærmen ("A letter to myself") fandtes, men lå ikke på nogen side. Brevene kunne derfor hverken skrives eller åbnes i appen.
 - My Journey slutter nu med et glaskort, som indeholder den eksisterende brevskærm (efter "Saved"). Kortet har id "letters".
-- Home viser en stille linje under hilsenen, når et brev er klar og ikke åbnet: "A letter from you is ready" / "{n} letters from you are ready" + "Open in My Journey →". Linjen fører til /arrive#letters.
+- Home viser en stille linje under hilsenen, når et brev er klar og ikke åbnet: "A letter from you is ready to open." / "{n} letters from you are ready to open." + "Open in My Journey →". Linjen fører til /arrive#letters.
   - Linjen tæller kun. Den viser aldrig brevets ord eller dato.
   - Den vises kun for loggede ind og er tavs ved fejl.
   - Teksten er den godkendte fra den gamle forside. Der er ingen ny tekst.
