@@ -877,3 +877,16 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - Klarhedssiden har 0 % visuel forskel, så intet synligt har flyttet sig, og der er ikke noget nyt skærmbillede at gemme.
   - Rapport: `gates/run-11dec-tap-report.json`. Den er tjekket for tokens og koder, og der er 0 fund.
 - **Live:** intet er ændret på live.
+
+## 11. dec: Gennemgang af kode, der kun bruges af tests (gruppe F)
+
+- **Hvorfor:** ejeren valgte "Review test-only code".
+- **Hvad er gjort:** ca. 62 filer er sorteret i fire grupper. Se `test-only-code-review-11dec.md`.
+  - F1, med vilje (8): behold.
+  - F2, hjælpefiler til tests (14): behold.
+  - F3, bygget, men aldrig koblet på (ca. 10): ejeren skal beslutte.
+  - F4, gamle rester (ca. 30): slet i en senere, omhyggelig omgang.
+- **Vigtigste fund:**
+  - De fire universe-tilstande (tom side, fejl, indlæser og fremdrift) fra den godkendte prototype er bygget og testet, men appen bruger dem ikke.
+  - Det samme gælder Orions rundvisning og skærmen til "brev til dig selv".
+- **Intet er slettet eller ændret.** Live er ikke rørt.
