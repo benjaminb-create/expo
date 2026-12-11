@@ -664,3 +664,21 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - To tests, der kun prøvede journey-tilstanden, er slettet.
   - Journey-delene er fjernet fra 7 andre tests. Kontrollen af, at gemte øvelser holdes adskilt mellem konti, er bevaret.
 - **Kontrol:** typecheck er ren, alle berørte tests er grønne, og kvalitetskontrollen run-11dec-dead bestod (PASS, 13 sider). Hjem ser ud som før.
+
+## 11. dec. 2026: Skjulte løfter om BREATH, PERFORMANCE og CONNECT fjernet + fuld testkørsel
+
+**Ejerens valg:** "Remove hidden promises + full suite (Recommended)".
+
+- **Hvad var problemet:** appen viste allerede kun WITHIN-linjen, men den gamle tekst "alle fire ORIGIN-apps" lå stadig i kildeteksten på 4 sprog. Den blev kun overskrevet, når appen startede.
+- **Rettet i `withinEntryCopy` (da/en/es/de):**
+  - `offerBody` med fire-app-løftet er slettet. Den blev ikke brugt nogen steder.
+  - Velkomstslide 3 og `details4App` har nu WITHIN-linjen direkte i kilden.
+  - FAQ-spørgsmålet "Får jeg BREATH, PERFORMANCE og CONNECT?" er tømt.
+- **Tests:**
+  - Ny test `noOtherAppsPromise` gennemgår al medlemskabstekst på 4 sprog (rød → grøn).
+  - 3 tests, der pegede på den slettede tekst, er rettet.
+- **Kontrol:**
+  - Hele testsuiten: 775 af 775 testfiler grønne.
+  - Typecheck er ren.
+  - Kvalitetskontrollen run-11dec-promise bestod (PASS, 13 sider). /membership er uændret (diff 0), som forventet.
+- **Ikke rørt, kræver ejerens beslutning:** Profilens APPS-række viser BREATH, PERFORMANCE og CONNECT som "Coming soon" (ejerens valg 9. dec.). Orion-velkomsten nævner også BREATH og PERFORMANCE.
