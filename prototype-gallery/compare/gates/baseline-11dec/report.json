@@ -5,7 +5,7 @@
   "sideways": false,
   "scrollWidth": 390,
   "smallTargets": [],
-  "diffPercent": null
+  "diffPercent": 0
  },
  {
   "page": "out /account",
@@ -13,7 +13,7 @@
   "sideways": false,
   "scrollWidth": 390,
   "smallTargets": [],
-  "diffPercent": null
+  "diffPercent": 0
  },
  {
   "page": "out /account-create",
@@ -21,7 +21,7 @@
   "sideways": false,
   "scrollWidth": 390,
   "smallTargets": [],
-  "diffPercent": null
+  "diffPercent": 0
  },
  {
   "page": "in /",
@@ -29,17 +29,15 @@
   "sideways": false,
   "scrollWidth": 390,
   "smallTargets": [],
-  "diffPercent": null
+  "diffPercent": 0
  },
  {
   "page": "in /arrive",
   "axe": [],
   "sideways": false,
   "scrollWidth": 390,
-  "smallTargets": [
-   "button \"Stage 1 · Arrive\" 242x30"
-  ],
-  "diffPercent": null
+  "smallTargets": [],
+  "diffPercent": 2
  },
  {
   "page": "in /programmes",
@@ -47,7 +45,7 @@
   "sideways": false,
   "scrollWidth": 390,
   "smallTargets": [],
-  "diffPercent": null
+  "diffPercent": 0
  },
  {
   "page": "in /kompasset",
@@ -55,7 +53,7 @@
   "sideways": false,
   "scrollWidth": 390,
   "smallTargets": [],
-  "diffPercent": null
+  "diffPercent": 0
  },
  {
   "page": "in /orion",
@@ -63,23 +61,15 @@
   "sideways": false,
   "scrollWidth": 390,
   "smallTargets": [],
-  "diffPercent": null
+  "diffPercent": 0
  },
  {
   "page": "in /support",
   "axe": [],
   "sideways": false,
   "scrollWidth": 390,
-  "smallTargets": [
-   "a \"112\" 48x36",
-   "a \"911\" 48x36",
-   "a \"999\" 52x36",
-   "a \"000\" 53x36",
-   "a \"call\" 48x36",
-   "a \"text\" 51x36",
-   "a \"988\" 52x36"
-  ],
-  "diffPercent": null
+  "smallTargets": [],
+  "diffPercent": 2.2
  },
  {
   "page": "in /membership",
@@ -87,27 +77,17 @@
   "sideways": false,
   "scrollWidth": 390,
   "smallTargets": [],
-  "diffPercent": null
+  "diffPercent": 0
  },
  {
   "page": "in /clarity-preview",
-  "axe": [
-   {
-    "id": "link-in-text-block",
-    "impact": "serious",
-    "nodes": 1,
-    "help": "Links must be distinguishable without relying on color",
-    "targets": [
-     "a[href=\"/support?level=support_route\"]"
-    ]
-   }
-  ],
+  "axe": [],
   "sideways": false,
   "scrollWidth": 390,
   "smallTargets": [
    "a \"Help & support\" 113x20"
   ],
-  "diffPercent": null
+  "diffPercent": 0
  },
  {
   "page": "in /family-relationships",
@@ -115,7 +95,7 @@
   "sideways": false,
   "scrollWidth": 390,
   "smallTargets": [],
-  "diffPercent": null
+  "diffPercent": 0
  },
  {
   "page": "in /account",
@@ -123,6 +103,6 @@
   "sideways": false,
   "scrollWidth": 390,
   "smallTargets": [],
-  "diffPercent": null
+  "diffPercent": 0
  }
 ]

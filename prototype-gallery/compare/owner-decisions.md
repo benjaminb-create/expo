@@ -584,3 +584,7 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Rettelse 2:** på `/support` er nummerknapperne inde i teksten (112, 911, 999, 000, call, text, 988) nu mindst 44 px høje i stedet for 36 px (`components/WithinHumanSupport.module.css`). Teksterne er uændrede.
 - **Rettelse 3:** knappen "Stage 1 · Arrive" i Min rejse er nu mindst 44 px høj i stedet for 30 px (`components/ControlRoomJourney.module.css`). Udseendet er det samme.
 - Floot-checkpoint: "Phase 6: three quality-gate fixes".
+- **Kvalitetstjek efter rettelserne:** GATE: PASS. Alle 13 sider er rene i axe, og ingen har sidescroll. /support og /arrive har nu 0 trykflader under 44 px. De afviger 2,2 % og 2 % fra baseline, fordi knapperne er blevet højere. Alle andre sider er uændrede (0 %).
+  - Tilbage står kun linket "Help & support" midt i sætningen på /clarity-preview (20 px højt). Det er et link inde i løbende tekst, og den slags er undtaget fra WCAG's krav om trykflader. Derfor blokerer det ikke.
+- Baseline er opdateret med den nye kørsel (`gates/baseline-11dec`).
+- Skærmbilleder: p6-fix-before/after-11dec-support, -arrive og -clarity-preview.
