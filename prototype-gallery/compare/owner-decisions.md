@@ -1224,3 +1224,12 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Forbedret (kun preview):** fejlbeskeden siger nu, hvor mange priser der passer, fx `monthly:price_count:0` eller `:2`. Ved fejl skriver serveren et sikkert resumé af testkataloget i loggen: beløb, valuta, interval, entitlement, moms og tilstand. Den skriver aldrig pris-id'er, nøgler eller kundedata. Næste fejl kan derfor findes med det samme.
 - **Test:** 2 nye tests var røde først (manglende funktion) og er grønne nu. `withinStripeTestCatalog` og `flootAppExports` er grønne, og typecheck er ren.
 - **Ingen live Stripe:** ingen skrivning og ingen live-nøgle er brugt. Den udgivne app får forbedringen først ved næste udgivelse.
+
+### 11. dec 2026: Skærmbilleder af købstrinnet og fortrydelsessiden
+
+- **Ejerens valg:** "Show me screenshots". Intet er ændret.
+- **Mappe:** `screens/payment-11dec/` med 4 billeder og en README med fund og de danske tekster.
+- **Sådan:** Købstrinnet blev vist åbent ved, at testbrowseren lokalt fik svaret "køb er åbent". Alle kald til betaling og fortrydelse var blokeret, og der gik ingen af sted.
+- **Fund 1:** Dansk vises ikke i appen. Det skyldes A8 (8. dec): appen er engelsk for alle. De danske tekster ligger klar i koden.
+- **Fund 2:** Afkrydsningsfelterne er små standardfelter (under 44 px), og teksten står under feltet i stedet for ved siden af det.
+- **Fund 3:** Fortrydelse "slået til" kan kun vises med en kodeændring, fordi den styres af en fast værdi i koden.
