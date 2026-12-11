@@ -1257,3 +1257,10 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Test:** Den nye test `withinCheckoutPayFit` var rød først og er grøn nu. 13 andre test af købstrinnet er grønne, og typecheck er ren. Målt i en rigtig browser passer knappen på 320, 375, 390 og 430 px. Billedet er `screens/payment-11dec/7-order-button-fits-390.png`.
 - **Uændret:** Køb er stadig lukket. Intet er udgivet, og Stripe er ikke rørt.
 - **Lille ting set:** Knappen står tæt op ad linjen "See Terms." over den. Den er ikke rettet.
+
+### 11. dec 2026: De 2 røde test er stabile igen (kun testfiler, ingen app-kode)
+
+- **Ejerens valg:** "Fix the 2 red tests" og "Keep card, fix the test".
+- **Forsidetesten (`withinUniverseHome`):** Kortene blandes tilfældigt, og når kort 32 ("I can tell a friend I missed them.") lå øverst, slog forbuddet mod "missed" alarm. Testen kører nu altid med kort 32 øverst. Det gav rødt hver gang, før testen blev rettet. Forbuddet mod fraværssprog som "streak", "missed" og "we miss you" gælder nu appens egne tekster og ikke kortenes citater. Kortteksten er uændret. Testen er grøn.
+- **Filmtesten (`withinInstructionFilm`):** Testen startede anden lyd, før videoen var klar til at reagere. Den venter nu på det, ligesom en anden test i samme fil allerede gjorde. Fejlen kunne ikke genskabes på kommando, fordi den kun opstod af og til. Testen er grøn.
+- Typecheck er ren, og der er lavet checkpoint. Der er ikke ændret noget i appens kode.
