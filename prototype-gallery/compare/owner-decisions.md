@@ -1276,3 +1276,4 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   4. Koden kan ikke refundere i dag.
   5. En delvis refusion lukker ikke adgangen.
 - **Anbefaling i planen:** Mulighed D. Fuld refusion ved første køb, pro rata ved senere køb og ved årsfornyelse, og ingen refusion ved månedsfornyelse. Venter på ejerens valg.
+- **Ejerens valg (11. dec):** "D: Mix". Ved første køb pr. konto giver vi fuld refusion inden for 14 dage. Ved senere køb og ved årsfornyelse refunderer vi pro rata pr. brugt dag, når man fortryder inden for 14 dage. Ved månedsfornyelse refunderer vi ikke, men man kan opsige til periodens udløb. Valget gælder planen og vilkår v9. Der er ingen kode endnu: advokaten skal se det først, og koden kræver et nyt ja.

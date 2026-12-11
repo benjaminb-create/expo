@@ -1,6 +1,6 @@
 # Plan: regel for tilbagebetaling ved fortrydelse — ORIGIN WITHIN-medlemskab
 
-**Status:** UDKAST. Kun en plan. Intet er ændret i kode, vilkår, Stripe, database eller e-mail.
+**Status:** Ejeren valgte **Mulighed D** den 11. december 2026. Det er stadig kun en plan. Intet er ændret i kode, vilkår, Stripe, database eller e-mail. Advokaten skal se det sammen med vilkår v9, og koden bygges først efter et nyt ja.
 **Dato:** 11. december 2026.
 **Til:** ejeren (beslutning) og advokaten (gennemgang af vilkår v9).
 **Er ikke juridisk rådgivning.** Hvor vi er usikre, står det.
