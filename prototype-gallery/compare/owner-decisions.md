@@ -1008,3 +1008,16 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - Fund: i produktion er kontrolrummet altid slået til, og dets bjælke har kun Home Screen, Orion AI og My Journey. Dagens rytme (Today-tjeklisten), Himlen, Kompas-tjek ind, Observatoriet og Explore har derfor ingen direkte vej fra kontrolrummet.
 - L5 og T3 fra i dag ses kun på den gamle forside. L4 virker, men Himlen kan ikke nås.
 - Detaljer: old-home-only-map-11dec.md. Venter på ejerens beslutning, før der udgives.
+
+## 11. dec · Tabletten åbner Today, og My Journey får links til de steder, bjælken ikke når
+- Ejerens valg: "Tablet + Journey links (Recommended)".
+- Tabletten i kontrolrummet hed før "Tablet" og viste kun en toast ("your day opens here"). Nu hedder den "Today" for skærmlæsere og åbner dagens tjekliste (den samme Today-liste som på den gamle forside) i et ark. Den gamle toast-tekst er fjernet.
+- My Journey har fået en stille liste med tekstlinks lige under "Always open". Teksterne er allerede godkendte:
+  - "Your sky" fører til Himlen (kun for loggede ind, da en gæst ikke har nogen himmel endnu).
+  - "Check in with the Compass" fører til Kompasset.
+  - "Go up to the Observatory" fører til Observatoriet. Linket vises kun om aftenen fra 20 til 06 og følger dermed aftenreglen fra 6. dec.
+  - "More to explore" fører til Explore (/programmes).
+- NY TEKST til godkendelse: listen hedder "Places" for skærmlæsere. Det ord ses ikke på skærmen.
+- Linkene ligger i rækker på 44 px. Første version lå under sidens mørke skygge og var for svag, så den er rettet, før skærmbilledet blev taget.
+- Test først (rød, så grøn). 10 relaterede testfiler består (kontrolrum, Journey, chrome, pakke A, universe-tilstande, kildelæk, Observatoriet, én Orion, P1), og typecheck er ren. Kvalitetstjek run-11dec-ws6: PASS (13 sider, 0 blokerende).
+- Floot-checkpoint: "Tablet opens Today; My Journey links to Sky, Compass, Observatory (evening) and Explore". Skærmbilleder: control-room-tablet-today-11dec.png og journey-places-links-11dec.png (taget kl. 14, så Observatoriet vises ikke).
