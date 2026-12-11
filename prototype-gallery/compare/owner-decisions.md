@@ -693,3 +693,23 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Test:** ny test i `withinOrionWelcome` (rød → grøn). 20 relaterede testfiler er grønne, og typecheck er ren.
 - **Screenshot:** `p7-welcome-after-11dec-profile.png`, logget ind som testkontoen. Der er intet før-billede; før-teksten står ovenfor.
 - **Fundet, ikke rørt (kræver ejerens beslutning):** Orions øvrige tekster i `helpers/orionCopy.tsx` nævner stadig "WITHIN, BREATH, PERFORMANCE og RESET". Det drejer sig om 3 tekster på hvert af de 4 sprog.
+
+## 11. dec. 2026: Orions chattekster nævner kun WITHIN
+
+**Ejerens valg:** "Fix all three (Recommended)".
+
+- **Rettet i `helpers/orionCopy.tsx`:** de 3 tekster er rettet på alle 4 sprog (da/en/es/de). Knappernes navne er uændrede.
+- **Den tomme chats undertekst:**
+  - **Før:** "… og valg mellem WITHIN, BREATH, PERFORMANCE og RESET …"
+  - **Efter:** "Rolig vejledning til mønstre og næste skridt i WITHIN — aldrig diagnose eller akut hjælp."
+- **Startknappen "Vælg hvor du skal hen", den tekst Orion får:**
+  - **Før:** "Hjælp mig med at vælge mellem WITHIN, BREATH, PERFORMANCE og RESET …"
+  - **Efter:** "Hjælp mig med at finde, hvor i WITHIN jeg skal hen med det, jeg har brug for lige nu. …"
+- **Teksten for ikke-loggede:** slutter nu med "… ét klart næste skridt i WITHIN."
+- **Test:**
+  - Ny test `orionCopyWithinOnly` gennemgår ALLE Orions tekster på 4 sprog for BREATH, PERFORMANCE, CONNECT og RESET (rød → grøn).
+  - 25 relaterede testfiler er grønne, og typecheck er ren.
+- **Preview-tjek:**
+  - Testkontoen er ikke medlem. /orion viser derfor kortet "Orion AI is part of membership" i stedet for den tomme chat, og de 3 tekster kan ikke ses live med den konto.
+  - Siden nævner ingen andre apps. Se `p7-orion-after-11dec-empty.png`.
+- **Fundet, ikke rørt:** på medlemskortet står samme sætning to gange, både som overskrift og som brødtekst ("Orion AI is part of membership").
