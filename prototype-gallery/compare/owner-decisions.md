@@ -1488,3 +1488,19 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Skærmbilleder:** `screens/order-spacing-12dec/` med før og efter. Køb blev kun åbnet i testbrowseren, og alle betalingskald var blokeret. Der blev ikke trykket på knappen.
 - **Uændret:** Køb er stadig lukket for kunderne. Intet er udgivet, og Stripe er ikke rørt.
 - **Kvalitetstjek:** Gate ws24 bestod med 13 sider og 0 blokerende fejl (`gates/run-12dec-ws24`). Floot-checkpoint: "Room above the order button".
+
+### 12. dec 2026: Plan for, hvem der må fortryde
+
+- **Ejerens valg:** "Plan: only buyers withdraw (Recommended)".
+- **Fil:** `withdrawal-eligibility-plan-12dec.md`. Kun en plan. Der er intet ændret i kode, database, Stripe eller vilkår.
+- **Fund (kun læst):**
+  - Serveren tjekker kun login.
+  - `within_withdrawals` har ingen regel mod dubletter og har 0 rækker.
+  - Et gennemført webkøb kan ses i `within_confirmation_emails` (2 test-rækker).
+- **Valgmuligheder:**
+  - A: som i dag.
+  - B: kun konti med et webkøb, og du bedømmer fristen.
+  - C: B plus automatisk frist på 14 dage.
+  - D: højst én fortrydelse pr. køb.
+- **Anbefaling:** B + D. Fejler tjekket, tager serveren imod alligevel, så en lovlig fortrydelse aldrig bliver blokeret. C frarådes, indtil advokaten har set det (§ 20 a).
+- **Kræver:** Dit ja til at bygge, dit ja til 1 databasefunktion og 1 kolonne med en regel mod dubletter, og godkendelse af én ny tekst på EN og DA.
