@@ -1423,6 +1423,7 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - Kildekoden og en kopi af SQL'en ligger i `edge-functions/within-billing-alerts/`. 8 lokale test er grønne (`node --test`). Testene blev skrevet lige efter koden, ikke før.
   - Et kald med forkert nøgle gav 401 (tjekket).
 - **Testmailen:** Én række `routing_test` blev sendt kl. 01:50 dansk tid. Funktionen svarede 200 og "sent", og rækken blev markeret som sendt. Emne: "[Warning] ORIGIN billing: Test of the billing alert route". Der er ikke sendt andre mails.
+- **Modtaget (bekræftet af ejeren 12. dec):** Ejeren sendte et skærmbillede fra telefonen. Mailen fra "ORIGIN billing" kom kl. 01:50 og ligger i indbakken, ikke i spam. Teksten er som planlagt: hvad, hvorfor, hvad du skal gøre, og "no reference, reason setup". Hele vejen virker altså: tabel, funktion, Resend og din indbakke.
 - **Job:** `within-billing-alerts` kører hvert 10. minut (migration `within_billing_alerts_cron`). Det ligger ved siden af Orions job, som er uændret. Første kørsel kl. 02:00 dansk tid svarede 200: 0 ventende og ingen mail. Orions job kørte normalt i samme minut.
 - **Kvalitetstjek:** Gate ws22 bestod med 13 sider og 0 blokerende fejl (`gates/run-12dec-ws22`). Der er ingen nye skærmbilleder, for intet synligt er ændret.
 - **Appen (Floot preview), test først:**
