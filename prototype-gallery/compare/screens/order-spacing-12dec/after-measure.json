@@ -1,0 +1,20 @@
+[
+ {
+  "file": "after-order-row-390.png",
+  "width": 390,
+  "textToButton": 20,
+  "hitAreaToButton": 6,
+  "buttonInsideCard": true,
+  "axe": [],
+  "blockedCalls": 0
+ },
+ {
+  "file": "after-order-row-320.png",
+  "width": 320,
+  "textToButton": 20,
+  "hitAreaToButton": 6,
+  "buttonInsideCard": true,
+  "axe": [],
+  "blockedCalls": 0
+ }
+]

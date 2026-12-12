@@ -1471,3 +1471,20 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Kvalitetstjek:** Gate ws23 bestod med 13 sider og 0 blokerende fejl (`gates/run-12dec-ws23`).
 - **Fortryd:** Sæt flaget til `false` igen, eller gendan Floot-checkpointet før "Withdrawal button turned on (preview)".
 - **Stadig åbent:** Hvem tager over, når du er væk? En fortrydelse skal behandles, og en refusion skal ske inden for 14 dage.
+
+### 12. dec 2026: Luft over bestillingsknappen (kun preview)
+
+- **Ejerens valg:** "Fix spacing above order button". Dette er den lille ting, der blev set 11. dec.
+- **Årsag:** Knappen stod lige under linjen "See Terms.". Linkets trykflade er 44 pt høj og rækker 14 px ned under teksten, så den gik ind over knappen. Det gav risiko for at trykke forkert.
+- **Rettet:**
+  - Der er nu 20 px luft over bestillingsknappen, og trykfladen slutter 6 px før knappen.
+  - Når to bestillingsknapper står under hinanden, er der 12 px mellem dem.
+  - Teksten er uændret, og der er ikke ændret i farver eller i knappens størrelse.
+  - Fil: `components/WithinCheckoutDisclosure.tsx`.
+- **Test:**
+  - Den nye test i `withinCheckoutPayFit` var rød først (forventede 20 px, fik ingen) og er grøn nu.
+  - 15 andre testfiler for købstrinnet og medlemssiden er grønne, og typecheck er ren.
+  - Målt i en rigtig browser: 20 px fra tekst til knap ved både 390 og 320 px. Knappen er inden for kortet, og tilgængelighedstjekket fandt ingen fejl.
+- **Skærmbilleder:** `screens/order-spacing-12dec/` med før og efter. Køb blev kun åbnet i testbrowseren, og alle betalingskald var blokeret. Der blev ikke trykket på knappen.
+- **Uændret:** Køb er stadig lukket for kunderne. Intet er udgivet, og Stripe er ikke rørt.
+- **Kvalitetstjek:** Gate ws24 bestod med 13 sider og 0 blokerende fejl (`gates/run-12dec-ws24`). Floot-checkpoint: "Room above the order button".
