@@ -1343,6 +1343,7 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - `helpers/withinAccountData.spec.tsx` forventede stadig det gamle flueben og fejlede. Claude har rettet testen, så den nu forventer, at der ikke er noget flueben, og at DELETE er nok til at bruge knappen. Nu er 11 relaterede testfiler grønne.
   - Typecheck er ren.
 - **Billede:** `screens/payment-11dec/9-deletion-step-ios-en.png`. Siden kørte som iOS og viste kun Stripe-teksten. Testkontoen blev vist som medlem kun i browseren. Knappen "Schedule deletion in 14 days" blev aldrig trykket, og der gik ingen sletteanmodning eller Stripe-kald afsted.
+- **Samlet kontrol af de 4 sideopgaver:** Fuld kørsel: 788 af 788 grønne (`gates/full-suite-11dec-side-tasks.md`). Kvalitetstjekket ws21 er bestået på 13 sider, og der er lavet checkpoint i Floot.
 - **Uændret:** Intet er udgivet. Stripe, Supabase og databasen er ikke rørt.
 - **Lille unøjagtighed:** Gamle WITHIN-adgange (legacy) uden Stripe-abonnement ser også Stripe-teksten. Det er ufarligt, fordi adgangen alligevel ender med kontoen.
 
@@ -1354,5 +1355,51 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   2. Der er også en ekstra kontrol. Før mailen sendes, læser serveren kontoens status i tabellen `origin_account_lifecycle` med en ren læsning. Står kontoen som "venter på sletning", "slettes" eller "sletning ikke færdig", sendes intet. Loggen får en linje uden bruger-id.
 - **Ved tvivl sendes intet:** Kan status ikke læses, eller er den ukendt, sendes der ingen mail. Det tælles som en fejl med den sædvanlige ALERT. Kontrollen sker, før perioden reserveres, så en konto, der bliver gendannet, får mailen ved næste daglige kørsel.
 - **Test:** Der er 8 nye test i fornyelsesmailens testfil. 7 af dem var røde først. Testen for valg A var grøn fra starten, fordi den låser noget fast, der allerede virker. Jobbets testfil har 4 nye test, som alle var røde først. Nu er begge testfiler grønne, og typecheck er ren for de 4 filer. Claude har kørt testene og typecheck igen og tjekket i databasen, at tabellen kun kan indeholde de 3 slettestatusser. Ingen række betyder derfor en aktiv konto.
+- **Samlet kontrol af de 4 sideopgaver:** Fuld kørsel: 788 af 788 grønne (`gates/full-suite-11dec-side-tasks.md`). Kvalitetstjekket ws21 er bestået på 13 sider, og der er lavet checkpoint i Floot.
 - **Uændret:** Fornyelsesmailen er stadig slået fra, og jobbet er stadig ikke registreret. Databasen er ikke ændret: ingen ny tabel og ingen ny funktion. Stripe, Supabase og mail er kun kaldt af falske test. Intet er udgivet, og intet er synligt for brugerne, så der er ikke taget billeder.
 - **Åbent punkt:** Fejl-ALERT'en for fornyelsesmailen viser stadig bruger-id'et, ligesom de gamle fejl gjorde. Den nye linje for en overspringning har intet bruger-id.
+
+### 11. dec 2026: Mailen "medlemskab afsluttet" når aldrig en konto, der er ved at blive slettet (kun preview)
+
+- **Ejerens valg:** "Fix 'membership ended' mail text".
+- **Problemet:** Mailen siger "Din konto, dine noter og RESET er der stadig". Efter valg A opsiger en kontosletning web-medlemskabet i Stripe. Stripe sender så `customer.subscription.deleted`, mens kontoen er i sine 14 dage, og webhooken ville sende netop den mail. Mailens afsender er slået fra, så ingen har fået den.
+- **Rettet:** Teksten er ikke ændret. Det er 03's tekst på alle 4 sprog. I stedet går mailen nu kun til en konto, der er bekræftet aktiv. Det sikres af to kontroller:
+  1. Stripe-hændelsen bærer nøglen fra det kald, der opsagde medlemskabet. Sletning bruger `within-deletion-cancel-…` (valg A og C) eller `origin-lifecycle-…-cancel_now` (outboxen). Ser serveren en af dem, sendes intet, og der laves ikke flere opslag.
+  2. Ellers læser serveren kontoens status i tabellen `origin_account_lifecycle`. Det er en ren læsning af én bruger. Kun "ingen række" betyder en aktiv konto og giver mail. "Venter på sletning", "slettes" og "sletning ikke færdig" giver ingen mail.
+- **Ved tvivl sendes intet:** Kan status ikke læses, sendes der ingen mail, og loggen får linjen `account_state_unknown` uden bruger-id. Mailen ændrer aldrig adgangen eller webhookens svar.
+- **Filer:** `helpers/originLifecycleEmail.tsx` (to nye funktioner), `helpers/originBundleBillingServer.tsx` (nøglen sendes videre, kontrollen i `notifyLifecycle` og en ren læsning af kontostatus) og den nye testfil `helpers/withinMembershipEndedDeletion.spec.tsx`.
+- **Test:**
+  - Den nye testfil var rød først. Først kunne den ikke bygges, fordi funktionerne ikke fandtes. Da funktionerne fandtes, var de 4 webhook-test røde: mailen nåede frem til afsenderen ("disabled" i stedet for "account_deletion").
+  - Nu er de 7 test grønne. 18 relaterede testfiler er grønne, og typecheck er ren.
+  - Claude har tjekket i databasen med en ren læsning, at tabellen kun kan indeholde de 3 slettestatusser.
+- **Samlet kontrol af de 4 sideopgaver:** Fuld kørsel: 788 af 788 grønne (`gates/full-suite-11dec-side-tasks.md`). Kvalitetstjekket ws21 er bestået på 13 sider, og der er lavet checkpoint i Floot.
+- **Uændret:**
+  - Afsenderen er stadig slået fra (`LIFECYCLE_EMAIL_SENDER_ENABLED = false`).
+  - Stripe-kaldet i valg A er ikke ændret: samme parametre og samme nøgle.
+  - Ingen ændring i databasen (ingen DDL).
+  - Stripe, Supabase og mail er kun kaldt af falske test. Intet er udgivet.
+- **Lille konsekvens:** Hvis kontostatus ikke kan læses, får et medlem med en helt normal afslutning heller ingen mail. Det står i loggen.
+
+### 11. dec 2026: Forældede kommentarer om betaling er rettet (kun preview)
+
+- **Ejerens valg:** "Clean stale billing comments".
+- **Rettet:** Kun kommentarer er ændret. Hver kommentar er tjekket mod koden først.
+  - `helpers/originLifecycleBillingProcessor.tsx` l. 2-5. Kommentaren sagde "behind LIFECYCLE_BILLING_OUTBOX_ENABLED=false", men kontakten står på `true`. Nu står der:
+    - Kontakten er `true` og slår slettetekst for `cancel_now` til.
+    - Intet job eller endpoint kalder endnu `runLifecycleBillingBatch`, så intet behandler outboxen i dag.
+    - Den forældede linjehenvisning (`:27`) er erstattet af "stripe() i originBundleBillingServer.tsx".
+  - `helpers/withinCheckoutDisclosures.tsx`:
+    - l. 8 og 11-13. "Checkout stays OFF" og "shipped default is OFF" er erstattet. Nu står der, at `CHECKOUT_UI_ENABLED` er `true`, og at serverens `checkout_enabled` holder købet lukket. Indstillingen var `false` den 11. dec, læst i databasen.
+    - Linjen om testenes `checkoutUi` siger nu, at den bruges til både TIL og FRA.
+  - Samme fil, l. 15-16. En kort note siger, at tokenet `origin-four-apps-20261108-v1` er internt, at navnet er historisk, og at en omdøbning er et senere servertrin. Selve tokenet er ikke ændret.
+  - Samme fil, l. 46. Bekræftelsesmailen stod som "OFF". Nu står der, at dens kontakt er TIL, og at afsendelse kræver `RESEND_API_KEY`.
+  - `helpers/withinConfirmationEmail.tsx` l. 10-12. "OFF: WITHIN_CONFIRMATION_EMAIL_ENABLED=false …" er erstattet. Nu står der:
+    - Kontakten er `true`.
+    - Mailen kører kun efter et gennemført køb.
+    - Uden `RESEND_API_KEY` sendes intet. Der logges en ALERT, og Stripe beder om et nyt forsøg.
+    - Afsendertilstanden er "fallback".
+  - `helpers/withinDeletionSubscription.tsx` l. 5-9 (rettet af Claude bagefter). Kommentaren sagde, at sletning sætter `cancel_at_period_end`, og at serverændringen "NOT deployed". Nu står der, at slettetrinet viser teksten om straks-opsigelse, fordi serveren opsiger Stripe-medlemskabet, før sletningen planlægges (valg A). Butiksadvarslen vises kun, hvis `WITHIN_STORE_PURCHASES_ENABLED` slås til.
+  - `helpers/originBundleBillingServer.tsx` l. 267. "OFF until WITHIN_CONFIRMATION_EMAIL_ENABLED" er erstattet af "while … (true in this candidate)". Linjen nævner nu også, at en manglende nøgle beder Stripe om at prøve igen.
+- **Test:** Ingen kode er ændret. De 18 relaterede testfiler er grønne, og typecheck er ren.
+- **Samlet kontrol af de 4 sideopgaver:** Fuld kørsel: 788 af 788 grønne (`gates/full-suite-11dec-side-tasks.md`). Kvalitetstjekket ws21 er bestået på 13 sider, og der er lavet checkpoint i Floot.
+- **Uændret:** Alle kontakter har samme værdi som før. Tokenet er uændret. Intet er udgivet.
