@@ -1439,3 +1439,34 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Vigtigt:** Kun preview skriver til tabellen i dag. Den udgivne app gør det først, når den bliver udgivet igen, og det kræver dit ja.
 - **Sikkerhed:** Supabases sikkerhedsråd viser ingen nye advarsler for de nye funktioner.
 - **Stadig åbent fra planen:** Spørgsmål 3 (hvem tager over, når du er væk? Fortrydelsen har en frist på 14 dage) og spørgsmål 4 (ejersiden til senere).
+- **Hele testpakken (12. dec):** 789 af 789 testfiler er grønne (`gates/full-suite-12dec-alert-routing.md`).
+
+### 12. dec 2026: Fortrydelsesknappen er tændt i preview
+
+- **Ejerens valg:** "Turn on withdrawal button (Recommended)". Knappen ventede på, at alarmer kunne nå frem til dig, og det kan de nu.
+- **Hvad er ændret:** Ét flag i appen, `WITHIN_WITHDRAWAL_ENABLED`, står nu til `true` i `helpers/withinWithdrawal.tsx`. Ellers er intet ændret: server, tabel, mail og alarm var bygget og testet før.
+  - Knappen "Withdraw from contract here" / "Fortryd aftale" vises nu på medlemssiden for et nuværende webmedlem.
+  - Siden `/account-withdraw` viser erklæringen og knappen "Confirm withdrawal" / "Bekræft fortrydelse".
+- **Hvad sker der ved en fortrydelse:**
+  - Erklæringen gemmes i den private tabel med databasens tidspunkt.
+  - Kunden får en kvittering pr. mail.
+  - Der skrives en kritisk alarm (`withdrawal_received`), som du får pr. mail inden for 10 minutter.
+  - Du behandler opsigelse og eventuel refusion i hånden. Der er intet Stripe-kald.
+- **Test først:**
+  - Testene blev rettet, så de forventer flaget tændt, og de var røde først (4 fejl).
+  - Testene for det slukkede flag består stadig, nu med flaget sat eksplicit.
+  - Ny test: et kald uden login bliver afvist (401), før der gemmes eller sendes noget.
+  - Bagefter var de 2 fortrydelses-testfiler grønne, og det var 21 andre relaterede testfiler også (medlemssiden, ordrebekræftelse, alarmer). Typecheck er rent.
+- **Skærmbilleder** (`screens/withdraw-on-12dec/`), alle uden fejl i tilgængelighedstjekket:
+  - Logget ud: man bliver sendt til log ind.
+  - Logget ind: erklæringen og knappen vises.
+  - Medlemssiden for testkontoen, som ikke er medlem: ingen knap, som forventet.
+  - Knappen blev aldrig trykket, og der blev ikke sendt nogen fortrydelse eller mail.
+- **Kun preview:** Den udgivne app er uændret. Ved næste udgivelse følger flaget med, og det kræver dit ja.
+- **Hul, der er fundet (ikke rettet, kræver din beslutning):**
+  - Serveren tjekker kun, at man er logget ind, ikke at man har et medlemskab.
+  - Siden `/account-withdraw` kan åbnes af alle, der er logget ind, også uden medlemskab.
+  - Fristen på 14 dage tjekkes heller ikke automatisk.
+  - Hver forkert fortrydelse giver dig en kritisk mail, som du så må afvise i hånden.
+- **Fortryd:** Sæt flaget til `false` igen, eller gendan Floot-checkpointet før "Withdrawal button turned on (preview)".
+- **Stadig åbent:** Hvem tager over, når du er væk? En fortrydelse skal behandles, og en refusion skal ske inden for 14 dage.
