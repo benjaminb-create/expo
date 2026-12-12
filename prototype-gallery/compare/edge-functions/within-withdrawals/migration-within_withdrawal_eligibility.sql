@@ -1,6 +1,8 @@
 -- Owner decision 12 Dec 2026, "Build B + D" (prototype-gallery/compare/withdrawal-eligibility-plan-12dec.md, section 6).
--- Status 12 Dec 2026: written, NOT applied yet. The apply step on tdkh (shared live Supabase, migration
--- "within_withdrawal_eligibility") was interrupted before it ran. Nothing in the database has changed.
+-- Applied to tdkh (shared live Supabase) on 12 Dec 2026 as migration "within_withdrawal_eligibility", after the owner approved it again
+-- (the first apply step was interrupted before it ran). Checked afterwards in a rolled-back test: a buyer's second withdrawal returns
+-- the first row (existing = true, 1 row); a non-buyer gets a row without a purchase; a wrong language is refused; 0 rows left behind.
+-- Execute: service_role only on both functions. Security advisors: no new finding.
 -- B: one new function that names the latest completed web purchase of an account (service role only).
 -- D: one new column on within_withdrawals with a rule of one withdrawal per account per purchase.
 --    within_record_withdrawal keeps its signature and returns the first row again for the same purchase.

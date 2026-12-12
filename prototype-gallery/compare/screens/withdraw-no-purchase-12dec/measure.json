@@ -1,0 +1,42 @@
+{
+  "results": {
+    "no-purchase-en-390.png": {
+      "exactText": true,
+      "axe": "clean",
+      "confirmButtonsLeft": 0,
+      "mailLink": 1,
+      "formLink": 1,
+      "horizontalOverflow": false
+    },
+    "no-purchase-en-320.png": {
+      "exactText": true,
+      "axe": "clean",
+      "confirmButtonsLeft": 0,
+      "mailLink": 1,
+      "formLink": 1,
+      "horizontalOverflow": false
+    },
+    "no-purchase-da-390.png": {
+      "exactText": false,
+      "axe": "clean",
+      "confirmButtonsLeft": 0,
+      "mailLink": 1,
+      "formLink": 1,
+      "horizontalOverflow": false
+    },
+    "no-purchase-da-320.png": {
+      "exactText": false,
+      "axe": "clean",
+      "confirmButtonsLeft": 0,
+      "mailLink": 1,
+      "formLink": 1,
+      "horizontalOverflow": false
+    }
+  },
+  "guards": {
+    "answeredLocally": 4,
+    "otherWithdrawalCalls": 0,
+    "checkoutAborted": 0,
+    "stripeAborted": 0
+  }
+}

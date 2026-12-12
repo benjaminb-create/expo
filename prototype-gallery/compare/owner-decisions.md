@@ -1517,3 +1517,33 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Nyt fund (ikke rettet, kræver din beslutning):** De 2 alarm-linjer for fortrydelse skriver også bruger-id i loggen: `within_withdrawal_received` og `within_withdrawal_store_failed`. Det er med vilje i dag, fordi du skal kunne finde kunden og behandle fortrydelsen i hånden. Ved `store_failed` findes der ingen række i tabellen, så bruger-id er det eneste spor. Hvis det skal ændres, skal der først findes et andet spor.
 - **Floot-checkpoint:** "Renewal ALERT log without user id".
 - **Kvalitetstjek:** Gate ws25 bestod med 13 sider og 0 blokerende fejl (`gates/run-12dec-ws25`).
+
+### 12. dec 2026: Kun købere kan fortryde online, højst én gang pr. køb (B + D, database og preview)
+
+- **Ejerens valg:** "Build B + D (Recommended)" og derefter "Finish B + D (Recommended)". Databaseændringen blev godkendt i godkendelsesboksen.
+- **Database (fælles Supabase, kørt 12. dec):**
+  - Én ny kolonne `checkout_session_id` på `within_withdrawals` med en regel om, at et køb kun kan stå én gang pr. konto.
+  - Én ny funktion `within_withdrawal_purchase`, der finder kontoens seneste webkøb.
+  - `within_record_withdrawal` gemmer nu købet og siger til, hvis købet allerede har en fortrydelse.
+  - Kun serveren (service_role) må kalde de 2 funktioner. Sikkerhedstjekket fandt ingen nye fejl.
+  - Testet i en transaktion, der altid blev rullet tilbage: køber findes, anden fortrydelse giver samme række, ikke-køber har intet køb. Tabellen har stadig 0 rækker. Orions job 8 og `within-orion-health` er ikke rørt.
+  - SQL: `edge-functions/within-withdrawals/migration-within_withdrawal_eligibility.sql`.
+- **Server (kun preview):**
+  - Er der intet webkøb på kontoen, bliver fortrydelsen ikke gemt, og der sendes hverken mail eller alarm. Brugeren får den nye tekst.
+  - Kan købet ikke tjekkes (database eller Stripe svarer ikke), tager serveren imod alligevel, så en lovlig fortrydelse aldrig bliver blokeret. Alarmen siger så `purchase_unverified`.
+  - Anden fortrydelse på samme køb: brugeren får kvitteringen igen, men der sendes ingen ny mail og ingen ny alarm.
+  - Findes købet kun i Stripe (ikke i databasen), læser serveren det fra Stripe. Den læser kun og skriver intet.
+  - Alarmen `withdrawal_received` har nu købsdatoen med (fx `purchased_2026.12.11`), så du kan bedømme fristen på 14 dage i hånden.
+- **Ny tekst (godkendt i planen):**
+  - EN: "We can't find a web membership purchase on this account. If you bought with another account, write to mail@originwithin.me or use the model withdrawal form in the terms."
+  - DA: "Vi kan ikke finde et køb af webmedlemskab på denne konto. Har du købt med en anden konto, så skriv til mail@originwithin.me, eller brug standardfortrydelsesformularen i vilkårene."
+- **Test:**
+  - Ny testfil `withinWithdrawalEligibility.spec` med 16 tests var rød først og er grøn nu.
+  - 34 testfiler for betaling, medlemskab og fortrydelse er grønne, og typecheck er ren. Hele samlingen på 773 filer er ikke kørt.
+- **Skærmbilleder:** `screens/withdraw-no-purchase-12dec/` (390 og 320 px). Teksten er præcis, tilgængelighedstjekket fandt ingen fejl, og knappen "Confirm withdrawal" er væk. Svaret blev lavet lokalt i testbrowseren, så intet nåede serveren. På dansk viser appen den engelske tekst, fordi appen er engelsk for alle med universet tændt (A8). Den danske tekst er tjekket i testen.
+- **Kendte grænser:**
+  - Reglen om én gang pr. køb gælder i databasen kun for køb, der står i `within_confirmation_emails`. Findes købet kun i Stripe, kan en ny fortrydelse give en ny række og en ny mail.
+  - Alarmens reference er stadig fortrydelsens id, ikke købets `cs_…`. At skifte den kræver en ny udgave af alarm-funktionen (live), og det kræver dit ja.
+- **Uændret:** Knappen er kun tændt i preview. Intet er udgivet, Stripe har kun fået læsekald, og der er ikke sendt mails.
+- **Floot-checkpoint:** "Withdrawal: only buyers, once per purchase (B + D)".
+- **Kvalitetstjek:** Gate ws26 bestod med 13 sider og 0 blokerende fejl (`gates/run-12dec-ws26`).
