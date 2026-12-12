@@ -1548,3 +1548,4 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Uændret:** Knappen er kun tændt i preview. Intet er udgivet, Stripe har kun fået læsekald, og der er ikke sendt mails.
 - **Floot-checkpoint:** "Withdrawal: only buyers, once per purchase (B + D)".
 - **Kvalitetstjek:** Gate ws26 bestod med 13 sider og 0 blokerende fejl (`gates/run-12dec-ws26`).
+- **Hele testpakken (12. dec):** 790 af 790 testfiler er grønne (`gates/full-suite-12dec-b-plus-d.md`).
