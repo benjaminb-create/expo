@@ -1468,5 +1468,6 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - Siden `/account-withdraw` kan åbnes af alle, der er logget ind, også uden medlemskab.
   - Fristen på 14 dage tjekkes heller ikke automatisk.
   - Hver forkert fortrydelse giver dig en kritisk mail, som du så må afvise i hånden.
+- **Kvalitetstjek:** Gate ws23 bestod med 13 sider og 0 blokerende fejl (`gates/run-12dec-ws23`).
 - **Fortryd:** Sæt flaget til `false` igen, eller gendan Floot-checkpointet før "Withdrawal button turned on (preview)".
 - **Stadig åbent:** Hvem tager over, når du er væk? En fortrydelse skal behandles, og en refusion skal ske inden for 14 dage.

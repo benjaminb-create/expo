@@ -1,0 +1,106 @@
+[
+ {
+  "page": "out /start",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "out /account",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "out /account-create",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "in /",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "in /arrive",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "in /programmes",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "in /kompasset",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "in /orion",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "in /support",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "in /membership",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "in /clarity-preview",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "in /family-relationships",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ },
+ {
+  "page": "in /account",
+  "axe": [],
+  "sideways": false,
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "diffPercent": null
+ }
+]
