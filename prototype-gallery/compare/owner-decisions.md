@@ -1403,3 +1403,39 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
 - **Test:** Ingen kode er ændret. De 18 relaterede testfiler er grønne, og typecheck er ren.
 - **Samlet kontrol af de 4 sideopgaver:** Fuld kørsel: 788 af 788 grønne (`gates/full-suite-11dec-side-tasks.md`). Kvalitetstjekket ws21 er bestået på 13 sider, og der er lavet checkpoint i Floot.
 - **Uændret:** Alle kontakter har samme værdi som før. Tokenet er uændret. Intet er udgivet.
+
+### 12. dec 2026: ALERT-linjer når nu frem til ejeren pr. mail (database, ny funktion, job hvert 10. minut og én testmail)
+
+- **Ejerens valg:** "Build ALERT routing (Recommended)". Mulighed 1 fra `alert-routing-plan-11dec.md`. Ja'et dækker 1 privat tabel med tilhørende databasefunktioner, 1 ny edge-funktion (`within-billing-alerts`), 1 fast job hvert 10. minut og 1 testmail til samme adresse som Orions sundhedsmails. Kritiske alarmer sendes straks, og der er 3 timers pause mellem gentagelser. Orions funktion er ikke rørt.
+- **Svar på plan-spørgsmål 1 og 2:** Samme adresse som Orion (`ORION_ALERT_EMAIL`). Kritiske alarmer mailes straks. Advarsler samles og mailes højst hver 3. time.
+- **Database (tdkh, migration `within_billing_alerts`):**
+  - Ny privat tabel `origin_billing_private.billing_alerts` med RLS slået til. Kun service_role kan kalde funktionerne. anon og authenticated har ingen adgang (tjekket).
+  - En række har en fast kode, en reference og en kort årsag. Referencen er et Stripe-id (evt_/sub_/cs_) eller et fortrydelses-id. Der er aldrig bruger-id eller e-mailadresse i tabellen. Databasen afviser andre formater.
+  - Samme kode og reference giver kun én række, så Stripes gentagne forsøg ikke laver dubletter. Alarmer uden reference tælles op på én række.
+  - 4 funktioner: `within_record_billing_alert`, `within_billing_alerts_pending`, `within_billing_alerts_mark_sent` og `within_billing_alerts_authorized`.
+  - De 13 koder og deres alvor er de samme i databasen og i appen (tjekket én for én).
+  - En ny Vault-hemmelighed (`billing_alerts_secret`, 64 tegn) er lavet inde i databasen. Værdien har aldrig forladt den.
+  - Funktionernes opførsel er testet i transaktioner, der blev rullet tilbage: dubletter, optælling, ukendt kode (afvist), forkert reference (droppes), markering som sendt og adgangstjek.
+- **Edge-funktion `within-billing-alerts` (version 1, verify_jwt fra):**
+  - Den tjekker hemmeligheden via databasen, læser de usendte rækker og sender én samlet mail. Mailen er på engelsk og har for hver kode: hvad, hvorfor, hvad du skal gøre, og referencerne.
+  - Rækkerne markeres først som sendt, når Resend har taget imod mailen.
+  - Mailen bruger samme Resend-nøgle, modtager og afsenderdomæne som Orion. Afsenderen er "ORIGIN billing".
+  - Kildekoden og en kopi af SQL'en ligger i `edge-functions/within-billing-alerts/`. 8 lokale test er grønne (`node --test`). Testene blev skrevet lige efter koden, ikke før.
+  - Et kald med forkert nøgle gav 401 (tjekket).
+- **Testmailen:** Én række `routing_test` blev sendt kl. 01:50 dansk tid. Funktionen svarede 200 og "sent", og rækken blev markeret som sendt. Emne: "[Warning] ORIGIN billing: Test of the billing alert route". Der er ikke sendt andre mails.
+- **Job:** `within-billing-alerts` kører hvert 10. minut (migration `within_billing_alerts_cron`). Det ligger ved siden af Orions job, som er uændret. Første kørsel kl. 02:00 dansk tid svarede 200: 0 ventende og ingen mail. Orions job kørte normalt i samme minut.
+- **Kvalitetstjek:** Gate ws22 bestod med 13 sider og 0 blokerende fejl (`gates/run-12dec-ws22`). Der er ingen nye skærmbilleder, for intet synligt er ændret.
+- **Appen (Floot preview), test først:**
+  - Ny `helpers/withinBillingAlerts.tsx`. Den skriver alarmen til tabellen og kaster aldrig fejl. Fejler skrivningen, logges kun koden. Det kunden ser, ændres aldrig.
+  - Koblet på de 5 kilder, og hver kilde venter på skrivningen, før den svarer:
+    - sletning (valg A) og sikkerhedsnettet i webhooken (valg C)
+    - fortrydelse
+    - ordrebekræftelse
+    - fornyelsespåmindelse
+    - betalingsserverens egne ALERT-linjer
+  - De gamle ALERT-linjer i loggen er uændrede.
+  - Den nye testfil `withinBillingAlerts.spec.tsx` var rød først: 7 test om tilkoblingen fejlede. Nu er alle 12 grønne. Det er de 16 relaterede testfiler og typecheck også.
+  - To ældre testfiler talte alarm-skrivningen som en "ukendt skrivning". Nu tæller de den for sig og tjekker også koderne: `withinDeletedOwnerSafetyNet.spec` og `originBundleWebhookDahlia.spec`.
+- **Vigtigt:** Kun preview skriver til tabellen i dag. Den udgivne app gør det først, når den bliver udgivet igen, og det kræver dit ja.
+- **Sikkerhed:** Supabases sikkerhedsråd viser ingen nye advarsler for de nye funktioner.
+- **Stadig åbent fra planen:** Spørgsmål 3 (hvem tager over, når du er væk? Fortrydelsen har en frist på 14 dage) og spørgsmål 4 (ejersiden til senere).
