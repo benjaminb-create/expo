@@ -1504,3 +1504,16 @@ Ejer: der er ingen gæster og ingen gemte brugerdata, kun testkonti. Ingen bevar
   - D: højst én fortrydelse pr. køb.
 - **Anbefaling:** B + D. Fejler tjekket, tager serveren imod alligevel, så en lovlig fortrydelse aldrig bliver blokeret. C frarådes, indtil advokaten har set det (§ 20 a).
 - **Kræver:** Dit ja til at bygge, dit ja til 1 databasefunktion og 1 kolonne med en regel mod dubletter, og godkendelse af én ny tekst på EN og DA.
+
+### 12. dec 2026: Fornyelsespåmindelsens alarm skriver ikke længere bruger-id i loggen (kun preview)
+
+- **Ejerens valg:** "Remove user id from log".
+- **Rettet:** Linjen `ALERT within_renewal_reminder_failed` skriver nu kun abonnementets id (`sub_…`) og årsagen. Bruger-id er fjernet. Med abonnementets id kan du stadig finde medlemmet i Stripe. Fil: `helpers/withinRenewalReminder.tsx`.
+- **Test:**
+  - Den nye test i `withinRenewalReminder.spec` var rød først (fandt `user` i linjen) og er grøn nu.
+  - Testen dækker 3 fejl: mailen kunne ikke sendes, der mangler en mailadresse, og kontoens status kunne ikke læses.
+  - `renewalReminderJob.spec` og `withinBillingAlerts.spec` er også grønne, og typecheck er ren.
+- **Uændret:** Påmindelsen er stadig slukket. Alarmen til din alarm-tabel havde aldrig bruger-id med. Intet synligt er ændret, så der er ingen skærmbilleder.
+- **Nyt fund (ikke rettet, kræver din beslutning):** De 2 alarm-linjer for fortrydelse skriver også bruger-id i loggen: `within_withdrawal_received` og `within_withdrawal_store_failed`. Det er med vilje i dag, fordi du skal kunne finde kunden og behandle fortrydelsen i hånden. Ved `store_failed` findes der ingen række i tabellen, så bruger-id er det eneste spor. Hvis det skal ændres, skal der først findes et andet spor.
+- **Floot-checkpoint:** "Renewal ALERT log without user id".
+- **Kvalitetstjek:** Gate ws25 bestod med 13 sider og 0 blokerende fejl (`gates/run-12dec-ws25`).
